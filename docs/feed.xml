@@ -5,8 +5,15 @@
     <link>https://thevfxsupervisor.com/</link>
     <description>Notes on VFX supervision, breakdowns, budgets and pipeline.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 24 Nov 2026 11:00:09 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 24 Nov 2026 22:06:00 +0000</lastBuildDate>
     <atom:link href="https://thevfxsupervisor.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Agents can message each other now. Keep the file anyway.</title>
+      <link>https://thevfxsupervisor.com/notes/agents-can-message-each-other-keep-the-file-anyway/</link>
+      <guid isPermaLink="true">https://thevfxsupervisor.com/notes/agents-can-message-each-other-keep-the-file-anyway/</guid>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Claude Code sessions can now message each other directly. Why my coordination skill treats that message as a doorbell and keeps the shared folder as the record, and the quiet cost fix that came with it.</description>
+    </item>
     <item>
       <title>My agent sold my old furniture and saved me more than 50 hours</title>
       <link>https://thevfxsupervisor.com/notes/selling-stuff-with-an-agent/</link>
