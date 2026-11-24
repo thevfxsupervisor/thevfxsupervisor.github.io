@@ -14,14 +14,14 @@ if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&matchMedia('(prefers-color-sch
 document.documentElement.dataset.theme=t})();
 </script>
 <title>Every gate is a person, and that is the product</title>
-<meta name="description" content="A generative video pipeline where the tracker is the state machine, a deterministic check can only refuse, and nothing ever self-approves. Drawn.">
+<meta name="description" content="A generative video pipeline where the tracker is the state machine, a deterministic check can only refuse, and nothing approves itself.">
 <link rel="icon" type="image/png" sizes="256x256" href="/static/favicon.png">
 <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
 <link rel="canonical" href="https://thevfxsupervisor.com/notes/every-gate-is-a-person/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="the vfx supervisor">
 <meta property="og:title" content="Every gate is a person, and that is the product">
-<meta property="og:description" content="A generative video pipeline where the tracker is the state machine, a deterministic check can only refuse, and nothing ever self-approves. Drawn.">
+<meta property="og:description" content="A generative video pipeline where the tracker is the state machine, a deterministic check can only refuse, and nothing approves itself.">
 <meta property="og:url" content="https://thevfxsupervisor.com/notes/every-gate-is-a-person/">
 <meta property="og:image" content="https://thevfxsupervisor.com/static/og/every-gate-is-a-person.png">
 <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@ document.documentElement.dataset.theme=t})();
 <meta property="og:image:alt" content="Every gate is a person, and that is the product">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Every gate is a person, and that is the product">
-<meta name="twitter:description" content="A generative video pipeline where the tracker is the state machine, a deterministic check can only refuse, and nothing ever self-approves. Drawn.">
+<meta name="twitter:description" content="A generative video pipeline where the tracker is the state machine, a deterministic check can only refuse, and nothing approves itself.">
 <meta name="twitter:image" content="https://thevfxsupervisor.com/static/og/every-gate-is-a-person.png">
 <link rel="stylesheet" href="/static/style.css?v=9805a787">
   <link rel="alternate" type="application/rss+xml" title="the vfx supervisor" href="https://thevfxsupervisor.com/feed.xml">
@@ -66,26 +66,14 @@ document.documentElement.dataset.theme=t})();
 <hr class="rule">
 <section>
   <div class="wrap prose">
-    <p>Most pipelines built around a generative model do one of two things. They skip review and ship whatever came out, or they bolt on a separate admin tool that nobody on the actual production ever opens. Neither survives contact with a real show.</p>
-<p><a href="/projects/signalbox/">SignalBox</a> takes the third option: make the tool the production already lives in, the tracker, be the trigger and the record.</p>
+    <p>Most pipelines around a generative model either skip review and ship whatever comes out, or bolt on an admin tool nobody on the production ever opens. <a href="/projects/signalbox/">SignalBox</a> does neither. The tool the production already lives in, the tracker, is the trigger and the record.</p>
 <figure><figure class="diagram live"><iframe src="/static/signalbox-architecture.html" title="SignalBox architecture: an operator writes a note and sets a status, a standing service polls the tracker and runs twelve watchers, automatic steps compose and generate, and results publish back as versions awaiting a person." loading="lazy" referrerpolicy="no-referrer"></iframe><p class="diagram-open"><a class="btn btn-b" href="/static/signalbox-architecture.html" target="_blank" rel="noopener">Open the full-screen diagram</a></p></figure></figure>
-<h2>The tracker is the state machine</h2>
-<p>There is no queue and no job file. Every arrow in that picture reads or writes a field in the production tracker. The service polls it rather than being pushed to, runs its watchers in a fixed order, and publishes results back as versions.</p>
-<p>That sounds like a limitation and is actually the whole point. The record of what ran, and of who asked for it, lands in the tool the production already uses. Nobody has to open a second thing, and nobody can quietly run something that leaves no trace where people look.</p>
-<h2>A deterministic check can only refuse</h2>
-<p>Look at the check in the middle of the diagram. It has one arrow out, and it is not an approval.</p>
-<p>It can park the work and say why. It cannot pass anything. Approval only ever comes from a person, at a gate above it. That asymmetry is deliberate: a check that can approve is a check that will eventually approve something wrong, and then you have automation that signed off on itself.</p>
-<p>This replaced a vision model doing quality control. That model measured 38% pass on panels that were correct, because attribute checklists conflate identity with pose and a legitimate close-up crops something out of frame. It got switched off rather than tuned, and what replaced it compares against a reference instead of asking a model for an opinion. <strong>The same discipline a VFX pipeline already applies to every other automated step.</strong></p>
-<h2>The expensive step re-reads the approval</h2>
-<p>One step in that pipeline costs real GPU time. It does not trust the link it was handed. It goes back to the tracker and re-reads the approval on the way in, and refuses before spending anything if it is not a real one.</p>
-<p>That is a small piece of paranoia that has paid for itself. A pipeline that regenerated without asking would be worth less, not more.</p>
-<h2>Provenance reports, it does not block</h2>
-<p>The stored record of what was sent for a shot gets compared against what the model actually received. A disagreement is posted as a note on the version, where a human will see it, rather than into a log nobody reads.</p>
-<p>Note that it reports rather than blocks. A provenance mismatch is a reporting defect, not a reason to throw away a rendered frame. And the record is written by the code that did the sending, because <strong>"the record says we sent it" is not evidence that it was sent.</strong></p>
-<h2>What a production actually buys</h2>
-<p>Every automatic step in this system is automatic. Every gate is a person. The gates are not friction left over from a system that could not be fully automated, they are the product, and the record of who passed which one is the thing a production is actually paying for.</p>
-<p>The code is <a href="https://github.com/thevfxsupervisor/signalbox">public, MIT</a>, including the architecture notes on what each decision cost.</p>
-<p>The team of agents that built it runs on the same principle, drawn out in <a href="/notes/config-in-coordination-out/">config in, coordination out</a>.</p>
+<p><strong>The tracker is the state machine.</strong> There is no queue and no job file. Every arrow in the picture reads or writes a field in the tracker. The service polls it and publishes results back as versions. <strong>A deterministic check can only refuse.</strong> The check in the middle of the diagram can park the work and say why. It cannot pass anything. Approval only comes from a person, at a gate above it. A check that can approve will eventually approve something wrong, and then the automation has signed off on itself.</p>
+<p>This replaced a vision model doing quality control. That model measured 38% pass on panels that were correct, because attribute checklists confuse identity with pose, and a legitimate close-up crops something out of frame. I switched it off rather than tuning it. What replaced it compares against a reference instead of asking a model for an opinion. It is the same discipline a VFX pipeline applies to every other automated step.</p>
+<p><strong>The expensive step re-reads the approval.</strong> One step costs real GPU time. It does not trust the link it was handed. It goes back to the tracker, re-reads the approval, and refuses before spending anything if it is not a real one.</p>
+<p><strong>Provenance reports, it does not block.</strong> The stored record of what was sent for a shot is compared against what the model actually received. A mismatch is posted as a note on the version, where a human will see it. It does not throw away a rendered frame. And the record is written by the code that did the sending, because "the record says we sent it" is not evidence that it was sent.</p>
+<p>Every automatic step is automatic. Every gate is a person. The gates are not friction left over from a system that could not be fully automated. The record of who passed which one is what a production is paying for.</p>
+<p>The code is <a href="https://github.com/thevfxsupervisor/signalbox">public, MIT</a>, including notes on what each decision cost. The team of agents that built it runs on the same principle, drawn out in <a href="/notes/config-in-coordination-out/">config in, coordination out</a>.</p>
   </div>
 </section>
 <section>
@@ -135,7 +123,7 @@ document.documentElement.dataset.theme=t})();
  "@context": "https://schema.org",
  "@type": "BlogPosting",
  "headline": "Every gate is a person, and that is the product",
- "description": "A generative video pipeline where the tracker is the state machine, a deterministic check can only refuse, and nothing ever self-approves. Drawn.",
+ "description": "A generative video pipeline where the tracker is the state machine, a deterministic check can only refuse, and nothing approves itself.",
  "url": "https://thevfxsupervisor.com/notes/every-gate-is-a-person/",
  "datePublished": "2026-09-19",
  "author": {

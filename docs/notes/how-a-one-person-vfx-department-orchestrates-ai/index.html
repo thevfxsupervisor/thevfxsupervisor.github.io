@@ -13,23 +13,23 @@
 if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark'}
 document.documentElement.dataset.theme=t})();
 </script>
-<title>How a one-person VFX department orchestrates AI</title>
-<meta name="description" content="The mechanical half automates. The judgment half stays with the supervisor. Notes on briefing an AI assistant with guardrails on a live production.">
+<title>Automate the mechanical half, keep the judgment half</title>
+<meta name="description" content="How I brief an AI assistant with guardrails on a live production, as a one-person VFX department.">
 <link rel="icon" type="image/png" sizes="256x256" href="/static/favicon.png">
 <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
 <link rel="canonical" href="https://thevfxsupervisor.com/notes/how-a-one-person-vfx-department-orchestrates-ai/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="the vfx supervisor">
-<meta property="og:title" content="How a one-person VFX department orchestrates AI">
-<meta property="og:description" content="The mechanical half automates. The judgment half stays with the supervisor. Notes on briefing an AI assistant with guardrails on a live production.">
+<meta property="og:title" content="Automate the mechanical half, keep the judgment half">
+<meta property="og:description" content="How I brief an AI assistant with guardrails on a live production, as a one-person VFX department.">
 <meta property="og:url" content="https://thevfxsupervisor.com/notes/how-a-one-person-vfx-department-orchestrates-ai/">
 <meta property="og:image" content="https://thevfxsupervisor.com/static/og/how-a-one-person-vfx-department-orchestrates-ai.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="How a one-person VFX department orchestrates AI">
+<meta property="og:image:alt" content="Automate the mechanical half, keep the judgment half">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="How a one-person VFX department orchestrates AI">
-<meta name="twitter:description" content="The mechanical half automates. The judgment half stays with the supervisor. Notes on briefing an AI assistant with guardrails on a live production.">
+<meta name="twitter:title" content="Automate the mechanical half, keep the judgment half">
+<meta name="twitter:description" content="How I brief an AI assistant with guardrails on a live production, as a one-person VFX department.">
 <meta name="twitter:image" content="https://thevfxsupervisor.com/static/og/how-a-one-person-vfx-department-orchestrates-ai.png">
 <link rel="stylesheet" href="/static/style.css?v=9805a787">
   <link rel="alternate" type="application/rss+xml" title="the vfx supervisor" href="https://thevfxsupervisor.com/feed.xml">
@@ -60,23 +60,21 @@ document.documentElement.dataset.theme=t})();
 <section class="hero">
   <div class="wrap">
     <span class="eyebrow">Notes &middot; 2026-07-13</span>
-    <h1 style="margin-top:18px">How a one-person VFX department orchestrates AI</h1>
+    <h1 style="margin-top:18px">Automate the mechanical half, keep the judgment half</h1>
   </div>
 </section>
 <hr class="rule">
 <section>
   <div class="wrap prose">
-    <p>When there is no department behind you, just one person and a schedule, the question is not whether to use an AI assistant. It is where to let it run unattended, and where to keep your hand on the wheel.</p>
-<h2>The mechanical half and the judgment half</h2>
-<p>A film's shot breakdown splits cleanly into two kinds of work. The mechanical half: detecting where the cuts are, reading a burned-in slate, uploading a thumbnail, formatting a row in a spreadsheet. None of that needs a human in the loop once the rules are right, and all of it is exactly what an AI assistant, or a small offline model, does well and tirelessly.</p>
-<p>The judgment half is different. Whether a shot that vanished between cuts is a real drop or a protected shot that never had a slate. Whether two shots that look similar are the same setup re-labelled or two different takes. Which row in a master breakdown a drifted shot code actually belongs to. That is the supervisor's eye, built from doing the job, and it does not delegate cleanly.</p>
-<p>The practical answer, running <a href="/projects/breakdown-studio/">Breakdown Studio</a>'s own pipeline as the example: automate the first half completely, and build the second half as a set of narrow, well-briefed tasks with explicit guardrails, not a single open-ended "figure it out" instruction.</p>
-<h2>Briefed assistants with guardrails</h2>
-<p>A briefed assistant is not a chatbot you paste a spreadsheet into. It is an assistant that opens every session already knowing the rules of the pipeline: what identity means in this system (a slate, never a timecode), what counts as a protected shot, what is allowed to touch the master file and what is not. The brief travels with the project, so the fifth session behaves like the first.</p>
-<p>The guardrails matter more than the intelligence. A rule as simple as "nothing writes to the master without a human sign-off" turns a fast, occasionally wrong assistant into a safe one. A rule like "protected shots never auto-omit" catches the one mistake that would have quietly cost real shots off a budget. The assistant's job is to stage the change and show its work; the sign-off stays with the person whose name is on the delivery.</p>
-<h2>Memory that learns the show</h2>
-<p>The other piece that makes this work over a whole production is memory that survives between sessions and between re-cuts. A decision made once, this shot is intentionally slate-less, this pair of shots always merges, should not have to be re-argued every time the picture changes. Recording that decision against something stable, a slate identity rather than a timecode that moves with every cut, means each new cut only surfaces what actually changed, not the whole film again.</p>
-<p>That is the shape of the method: automate hard, brief narrowly, gate the writes, and give the system a memory that respects how a film cut actually evolves. None of it requires naming the production it was built on. The pattern is the point.</p>
+    <p>With one person and a schedule, the question is not whether to use an AI assistant. It is where to let it run unattended and where to keep my hand on the wheel.</p>
+<p>A film's shot breakdown splits into two kinds of work.</p>
+<p>The mechanical half is detecting where the cuts are, reading a burned-in slate, uploading a thumbnail, formatting a row in a spreadsheet. Once the rules are right, none of it needs me. An assistant or a small offline model does it tirelessly.</p>
+<p>The judgment half is different. Is a shot that vanished between cuts a real drop, or a protected shot that never had a slate? Are two similar shots the same setup re-labelled, or two different takes? Which row in the master breakdown does a drifted shot code belong to? That is the supervisor's eye, built from doing the job. It does not delegate cleanly.</p>
+<p>So I automate the first half completely. I build the second as narrow, well-briefed tasks with explicit guardrails, never one open-ended "figure it out". <a href="/projects/breakdown-studio/">Breakdown Studio</a>'s own pipeline is the example.</p>
+<p><strong>The brief.</strong> My assistant opens every session already knowing the rules: what identity means here (a slate, never a timecode), what counts as a protected shot, what may touch the master file. The brief travels with the project, so the fifth session behaves like the first.</p>
+<p><strong>The guardrails.</strong> They matter more than the intelligence. "Nothing writes to the master without a human sign-off" turns a fast, occasionally wrong assistant into a safe one. "Protected shots never auto-omit" catches the mistake that would have quietly cost real shots off a budget. The assistant stages the change and shows its work. The sign-off stays with the person whose name is on the delivery.</p>
+<p><strong>The memory.</strong> A decision made once, this shot is intentionally slate-less, this pair always merges, should not be argued again at every re-cut. I record it against something stable, a slate identity rather than a timecode that moves with the picture. Each new cut then surfaces only what changed.</p>
+<p>Automate hard, brief narrowly, gate the writes, and give the system a memory that respects how a cut evolves.</p>
   </div>
 </section>
 <section>
@@ -125,8 +123,8 @@ document.documentElement.dataset.theme=t})();
 {
  "@context": "https://schema.org",
  "@type": "BlogPosting",
- "headline": "How a one-person VFX department orchestrates AI",
- "description": "The mechanical half automates. The judgment half stays with the supervisor. Notes on briefing an AI assistant with guardrails on a live production.",
+ "headline": "Automate the mechanical half, keep the judgment half",
+ "description": "How I brief an AI assistant with guardrails on a live production, as a one-person VFX department.",
  "url": "https://thevfxsupervisor.com/notes/how-a-one-person-vfx-department-orchestrates-ai/",
  "datePublished": "2026-07-13",
  "author": {
@@ -166,7 +164,7 @@ document.documentElement.dataset.theme=t})();
   {
    "@type": "ListItem",
    "position": 3,
-   "name": "How a one-person VFX department orchestrates AI",
+   "name": "Automate the mechanical half, keep the judgment half",
    "item": "https://thevfxsupervisor.com/notes/how-a-one-person-vfx-department-orchestrates-ai/"
   }
  ]

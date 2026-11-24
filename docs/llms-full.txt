@@ -295,170 +295,143 @@ Breakdown Studio , open source on GitHub Notes , writing on pipeline and product
 # A clean licence is not clean provenance
 https://thevfxsupervisor.com/notes/a-clean-licence-is-not-clean-provenance/
 
-Before a generative pipeline goes near paid work, someone has to answer two questions. Can we use these models commercially? And can we tell the client the output is free of anyone else's rights?
-We checked every model file in ours. Seventeen of seventeen matched their publisher's published hash, so we knew exactly which files we were running. Sixteen were under a permissive commercial licence. One was research-only.
-That is a clean answer to the first question. It is not an answer to the second, and the gap is easy to miss.
-Only two of the thirteen source repositories shipped a licence file at all. And none of the thirteen disclosed what the model was trained on. A permissive licence on the weights tells you nothing about the training data behind them.
-So the honest claim you can make to a client is narrower than the one they want. Permissive licence, commercial use of the weights granted, no claim asserted over the output, verified by hash. Not "the output is free of third-party rights." That is a legal and indemnity question, and a supervisor who answers it casually is signing something they cannot back.
-One method note, because it nearly went wrong. A quick search through one licence returned the first clause that matched and stopped, missing a clause eleven lines further down. It produced a confident blocker that held up other work for an hour. Read the licence whole. Never grep it.
+Before a generative pipeline goes near paid work, two questions need answers. Can we use these models commercially? And can we tell the client the output is free of anyone else's rights?
+I checked every model file in ours. Seventeen of seventeen matched their publisher's published hash, so I knew exactly which files we were running. Sixteen were under a permissive commercial licence. One was research-only.
+That answers the first question. It does not answer the second, and the gap is easy to miss.
+Only two of the thirteen source repositories shipped a licence file at all. None of the thirteen disclosed what the model was trained on. A permissive licence on the weights tells you nothing about the training data behind them.
+So the honest claim to a client is narrower than the one they want. Permissive licence, commercial use of the weights granted, no claim asserted over the output, verified by hash. Not "the output is free of third-party rights". That is a legal and indemnity question, and a supervisor who answers it casually is signing something they cannot back.
+One method note, because it nearly went wrong. A quick search through one licence returned the first clause that matched and stopped. It missed a clause eleven lines further down, and I raised a confident blocker that held up other work for an hour. Read the licence whole. Never grep it.
 On AI-assisted work, chain of title is part of the deliverable. Knowing exactly where your claim stops is worth more than a confident one.
 
 ---
 # Agents can message each other now. Keep the file anyway.
 https://thevfxsupervisor.com/notes/agents-can-message-each-other-keep-the-file-anyway/
 
-Claude Code sessions can now message each other directly. I still keep every handoff that matters in a file, and today's update to link-session is built around that choice.
-A direct message is fast, and it is fragile. It only reaches a live Claude Code session, one session at a time. It lives only in the receiver's context, so a context compaction can quietly lose it. And if the session is closed, nothing holds the message until it comes back. If the direct message is the only copy of a handover, the handover is gone the moment any of that goes wrong.
-The shared folder has the opposite profile. It works for any agent that can read a file: other providers' command-line agents such as Codex or Gemini CLI, a script, a person. It survives restarts. It supports broadcasts and a handoff and acknowledge lifecycle. It is slower to notice, but nothing falls out of it.
-So link-session now uses both, with a clear job for each. The folder is the record. A direct message is a ping : it wakes one live session and points at the file. Never the only copy of anything that matters.
+Claude Code sessions can now message each other directly. I still keep every handoff that matters in a file, and today's link-session update is built around that.
+A direct message is fast and fragile. It only reaches a live session, one at a time. It sits in the receiver's context, so a compaction can lose it. If the session is closed, nothing holds it. If the message is the only copy of a handover, the handover is gone.
+The shared folder is the opposite. Any agent that can read a file can use it: Codex, Gemini CLI, a script, a person. It survives restarts and supports broadcasts and a handoff-and-acknowledge cycle. It is slower to notice, but nothing falls out.
+So link-session now uses both. The folder is the record. A direct message is a ping. It wakes one live session and points at the file. It is never the only copy of anything that matters.
 Four kinds of peer, four routes:
-Live Claude sessions: ping them, and write a file when it matters. Closed Claude sessions, and other providers' agents with file access: write a file. Chat-only assistants, like ChatGPT in a browser: the skill writes a self-contained, paste-ready block. You carry it across, paste the reply back, and it gets saved to the folder. A person: the same file route.
-The watcher stays on by default. It goes off only while nothing handed over is pending and every peer can be pinged.
-A cost fix, found by using it. The Claude Code watch tool expires every 30 minutes, and each expiry costs the session a full turn even when nothing happened. I measured three silent expiries in 90 minutes. The skill now runs a one-shot background watcher that wakes the session only on a real event, so a quiet channel costs nothing. This is the same lesson as the cheapest message is the one nobody sends , applied to the watcher itself, and it is why the bad monitor was worth writing up.
-How the change was checked. An AI agent drafted it from a written design. A second agent that built none of it was told to break it, and it found 9 problems. Eight were confirmed and fixed, and one was rejected as wrong. The agent that runs my other agents read the final text before it shipped. The repo tests pass (72). The reviewer is the part I would copy: an agent that did not build the thing has no shared assumptions to defend.
-If you run more than one agent, the broader picture is in running AI agents as a coordinated team .
-Get link-session free on GitHub and give your agents a record that survives restarts: github.com/thevfxsupervisor/link-session . More of my work building AI-assisted production pipelines is in my other notes and projects .
+Live Claude sessions: ping them, and write a file when it matters. Closed Claude sessions, and other providers' agents with file access: write a file. Chat-only assistants like ChatGPT in a browser: the skill writes a paste-ready block. You carry it across and paste the reply back, and it gets saved to the folder. A person: the file.
+A cost fix, found by using it. The Claude Code watch tool expires every 30 minutes, and each expiry costs the session a full turn even when nothing happened. I measured three silent expiries in 90 minutes. The skill now runs a one-shot background watcher that wakes the session only on a real event. A quiet channel costs nothing. Same lesson as the cheapest message is the one nobody sends .
+How I checked the change. An agent drafted it from a written design. A second agent that built none of it was told to break it. It found 9 problems. Eight were real and fixed, one was wrong and rejected. The repo tests pass (72). I would copy the reviewer: an agent that did not build the thing has no assumptions to defend.
+More on running several agents: running AI agents as a coordinated team . link-session is free on GitHub: github.com/thevfxsupervisor/link-session .
 
 ---
-# Config in, coordination out: the shape of an agent fleet
+# Drawing your agent fleet shows you what you got wrong
 https://thevfxsupervisor.com/notes/config-in-coordination-out/
 
-I have written here before about the shared folder the agents coordinate through and about keeping a long-running agent current with its own rules . Both of those describe one half. This is what the two halves look like together, and the thing that only becomes obvious when you draw it.
+I have written before about the shared folder the agents coordinate through and keeping a long-running agent current with its own rules . This is both halves in one picture.
 A multi-agent fleet: a pull task keeps every clone current, one shared config directory feeds every seat on a box, and each seat also has its own clone, cursor and hook. On the right, the seats coordinate through four separate channel surfaces. Open the full-screen diagram
-The mistake the picture exists to prevent
-My first attempt at this diagram was wrong, and wrong in an instructive way. I drew the shared machinery, the config directory, the installed commands, the rulebook imports, as a single arrow into one agent. And I drew the one genuinely per-agent mechanism as a single arrow too.
-Read back, that says something false: it says one agent is the hub and the other ten are downstream of it. The label on the arrow said "every seat". The topology said "this seat". When a label and a topology disagree, a reader believes the topology , because the topology is the part they can trace with a finger.
-So the correction is not cosmetic. It is the difference between a peer system and a star.
-Two layers, and they are not the same layer
-Git moves bytes to disk on a schedule. That is one thing, and it is the easy one.
-Getting those bytes into a running agent's head is a completely different thing, and it happens twice, by two different routes:
-Per box. One config directory holds the rulebook imports, the installed commands, and the shared skill. Every agent running on that machine reads the same files at session start. Nobody owns them. If one agent edits those import lines, every other agent on the box silently loses its rulebook, and nothing says so. Per agent. Its own clone, its own read-cursor, its own hook. That is the half that tracks what this particular agent has and has not read.
-Get those two backwards and you will confidently explain a system that does not exist. A pulled clone is not a rule anyone has read.
-There is a sharp edge worth knowing here. My delta checker compares an agent's cursor against its clone's local head, and never fetches. That is deliberate: it reports what the agent has not read, not what the remote has. The consequence is that a clone nobody pulls has a head that never moves, so it reports "nothing new" forever while sitting behind. The thing that tells you about new rules is not a staleness check on your copy , and reading it as one is the trap.
-A channel is only a channel for the machines that can mount it
-The right half of the picture is coordination, and its load-bearing fact is unglamorous: two agents sharing a channel's name do not necessarily share a surface.
-There are four channel surfaces across three different stores. One GPU machine cannot mount the main shared drive at all. The always-on box cannot see the company store. Those two therefore have no common ground whatever, and no amount of correctly addressing a message changes it. Exactly one machine mounts both, which quietly makes it the only relay in the system.
-That is not a permissions bug to route around. It is the topology, and it stays true whether or not the diagram admits it. A request that lands on a surface the recipient cannot reach looks, from the sender's side, exactly like a busy colleague.
-What I would tell someone building this
-Draw it, and then have someone else read the drawing back to you without your commentary. Not to check the facts, which you already believe, but to find out what the shape says. Three quiet errors in mine were only visible that way: the arity lie above, a machine connected to a drive it cannot mount, and a coordination channel with eight arrows in and none out, which is a strange thing to call a channel.
-The diagram is not the system. It is a claim about the system, and claims are worth testing.
-The same discipline applied to a production pipeline rather than a fleet: every gate is a person , on why nothing in SignalBox ever self-approves.
+My first drawing was wrong
+I drew the shared config, the installed commands and the rulebook imports as one arrow into one agent. That says one agent is the hub and the other ten hang off it. The label said "every seat". The shape said "this seat". When a label and a shape disagree, people believe the shape. It is the difference between a peer system and a star.
+Two layers
+Git moves files onto the disk on a schedule. That is the easy part.
+Getting those files into a running agent's head happens by two different routes:
+Per box. One config directory holds the rulebook imports, the installed commands and the shared skill. Every agent on that machine reads the same files at session start. If one agent edits those import lines, every other agent on the box loses its rulebook and nothing tells them. Per agent. Its own clone, its own read-cursor, its own hook. This tracks what that agent has and has not read.
+A pulled clone is not a rule anyone has read.
+One sharp edge: my delta checker compares an agent's cursor to its clone's local head and never fetches. A clone nobody pulls never moves, so it says "nothing new" forever while it falls behind. It is not a staleness check.
+A shared channel name is not a shared surface
+There are four channel surfaces across three stores. One GPU machine cannot mount the main shared drive at all. The always-on box cannot see the company store. Exactly one machine mounts both, so it is quietly the only relay in the system.
+A request that lands where the recipient cannot reach looks, from the sender's side, like a busy colleague.
+If you are building this
+Draw it, then have someone else read the drawing back to you without your commentary. Mine had three quiet errors: the one-arrow hub, a machine connected to a drive it cannot mount, and a "channel" with eight arrows in and none out.
+The diagram is not the system. It is a claim about the system, so test it.
+The same idea in a production pipeline: every gate is a person , on why nothing in SignalBox ever self-approves.
 
 ---
 # Every gate is a person, and that is the product
 https://thevfxsupervisor.com/notes/every-gate-is-a-person/
 
-Most pipelines built around a generative model do one of two things. They skip review and ship whatever came out, or they bolt on a separate admin tool that nobody on the actual production ever opens. Neither survives contact with a real show.
-SignalBox takes the third option: make the tool the production already lives in, the tracker, be the trigger and the record.
+Most pipelines around a generative model either skip review and ship whatever comes out, or bolt on an admin tool nobody on the production ever opens. SignalBox does neither. The tool the production already lives in, the tracker, is the trigger and the record.
 SignalBox architecture: an operator writes a note and sets a status, a standing service polls the tracker and runs twelve watchers, automatic steps compose and generate, and results publish back as versions awaiting a person. Open the full-screen diagram
-The tracker is the state machine
-There is no queue and no job file. Every arrow in that picture reads or writes a field in the production tracker. The service polls it rather than being pushed to, runs its watchers in a fixed order, and publishes results back as versions.
-That sounds like a limitation and is actually the whole point. The record of what ran, and of who asked for it, lands in the tool the production already uses. Nobody has to open a second thing, and nobody can quietly run something that leaves no trace where people look.
-A deterministic check can only refuse
-Look at the check in the middle of the diagram. It has one arrow out, and it is not an approval.
-It can park the work and say why. It cannot pass anything. Approval only ever comes from a person, at a gate above it. That asymmetry is deliberate: a check that can approve is a check that will eventually approve something wrong, and then you have automation that signed off on itself.
-This replaced a vision model doing quality control. That model measured 38% pass on panels that were correct, because attribute checklists conflate identity with pose and a legitimate close-up crops something out of frame. It got switched off rather than tuned, and what replaced it compares against a reference instead of asking a model for an opinion. The same discipline a VFX pipeline already applies to every other automated step.
-The expensive step re-reads the approval
-One step in that pipeline costs real GPU time. It does not trust the link it was handed. It goes back to the tracker and re-reads the approval on the way in, and refuses before spending anything if it is not a real one.
-That is a small piece of paranoia that has paid for itself. A pipeline that regenerated without asking would be worth less, not more.
-Provenance reports, it does not block
-The stored record of what was sent for a shot gets compared against what the model actually received. A disagreement is posted as a note on the version, where a human will see it, rather than into a log nobody reads.
-Note that it reports rather than blocks. A provenance mismatch is a reporting defect, not a reason to throw away a rendered frame. And the record is written by the code that did the sending, because "the record says we sent it" is not evidence that it was sent.
-What a production actually buys
-Every automatic step in this system is automatic. Every gate is a person. The gates are not friction left over from a system that could not be fully automated, they are the product, and the record of who passed which one is the thing a production is actually paying for.
-The code is public, MIT , including the architecture notes on what each decision cost.
-The team of agents that built it runs on the same principle, drawn out in config in, coordination out .
+The tracker is the state machine. There is no queue and no job file. Every arrow in the picture reads or writes a field in the tracker. The service polls it and publishes results back as versions. A deterministic check can only refuse. The check in the middle of the diagram can park the work and say why. It cannot pass anything. Approval only comes from a person, at a gate above it. A check that can approve will eventually approve something wrong, and then the automation has signed off on itself.
+This replaced a vision model doing quality control. That model measured 38% pass on panels that were correct, because attribute checklists confuse identity with pose, and a legitimate close-up crops something out of frame. I switched it off rather than tuning it. What replaced it compares against a reference instead of asking a model for an opinion. It is the same discipline a VFX pipeline applies to every other automated step.
+The expensive step re-reads the approval. One step costs real GPU time. It does not trust the link it was handed. It goes back to the tracker, re-reads the approval, and refuses before spending anything if it is not a real one.
+Provenance reports, it does not block. The stored record of what was sent for a shot is compared against what the model actually received. A mismatch is posted as a note on the version, where a human will see it. It does not throw away a rendered frame. And the record is written by the code that did the sending, because "the record says we sent it" is not evidence that it was sent.
+Every automatic step is automatic. Every gate is a person. The gates are not friction left over from a system that could not be fully automated. The record of who passed which one is what a production is paying for.
+The code is public, MIT , including notes on what each decision cost. The team of agents that built it runs on the same principle, drawn out in config in, coordination out .
 
 ---
-# How a one-person VFX department orchestrates AI
+# Automate the mechanical half, keep the judgment half
 https://thevfxsupervisor.com/notes/how-a-one-person-vfx-department-orchestrates-ai/
 
-When there is no department behind you, just one person and a schedule, the question is not whether to use an AI assistant. It is where to let it run unattended, and where to keep your hand on the wheel.
-The mechanical half and the judgment half
-A film's shot breakdown splits cleanly into two kinds of work. The mechanical half: detecting where the cuts are, reading a burned-in slate, uploading a thumbnail, formatting a row in a spreadsheet. None of that needs a human in the loop once the rules are right, and all of it is exactly what an AI assistant, or a small offline model, does well and tirelessly.
-The judgment half is different. Whether a shot that vanished between cuts is a real drop or a protected shot that never had a slate. Whether two shots that look similar are the same setup re-labelled or two different takes. Which row in a master breakdown a drifted shot code actually belongs to. That is the supervisor's eye, built from doing the job, and it does not delegate cleanly.
-The practical answer, running Breakdown Studio 's own pipeline as the example: automate the first half completely, and build the second half as a set of narrow, well-briefed tasks with explicit guardrails, not a single open-ended "figure it out" instruction.
-Briefed assistants with guardrails
-A briefed assistant is not a chatbot you paste a spreadsheet into. It is an assistant that opens every session already knowing the rules of the pipeline: what identity means in this system (a slate, never a timecode), what counts as a protected shot, what is allowed to touch the master file and what is not. The brief travels with the project, so the fifth session behaves like the first.
-The guardrails matter more than the intelligence. A rule as simple as "nothing writes to the master without a human sign-off" turns a fast, occasionally wrong assistant into a safe one. A rule like "protected shots never auto-omit" catches the one mistake that would have quietly cost real shots off a budget. The assistant's job is to stage the change and show its work; the sign-off stays with the person whose name is on the delivery.
-Memory that learns the show
-The other piece that makes this work over a whole production is memory that survives between sessions and between re-cuts. A decision made once, this shot is intentionally slate-less, this pair of shots always merges, should not have to be re-argued every time the picture changes. Recording that decision against something stable, a slate identity rather than a timecode that moves with every cut, means each new cut only surfaces what actually changed, not the whole film again.
-That is the shape of the method: automate hard, brief narrowly, gate the writes, and give the system a memory that respects how a film cut actually evolves. None of it requires naming the production it was built on. The pattern is the point.
+With one person and a schedule, the question is not whether to use an AI assistant. It is where to let it run unattended and where to keep my hand on the wheel.
+A film's shot breakdown splits into two kinds of work.
+The mechanical half is detecting where the cuts are, reading a burned-in slate, uploading a thumbnail, formatting a row in a spreadsheet. Once the rules are right, none of it needs me. An assistant or a small offline model does it tirelessly.
+The judgment half is different. Is a shot that vanished between cuts a real drop, or a protected shot that never had a slate? Are two similar shots the same setup re-labelled, or two different takes? Which row in the master breakdown does a drifted shot code belong to? That is the supervisor's eye, built from doing the job. It does not delegate cleanly.
+So I automate the first half completely. I build the second as narrow, well-briefed tasks with explicit guardrails, never one open-ended "figure it out". Breakdown Studio 's own pipeline is the example.
+The brief. My assistant opens every session already knowing the rules: what identity means here (a slate, never a timecode), what counts as a protected shot, what may touch the master file. The brief travels with the project, so the fifth session behaves like the first.
+The guardrails. They matter more than the intelligence. "Nothing writes to the master without a human sign-off" turns a fast, occasionally wrong assistant into a safe one. "Protected shots never auto-omit" catches the mistake that would have quietly cost real shots off a budget. The assistant stages the change and shows its work. The sign-off stays with the person whose name is on the delivery.
+The memory. A decision made once, this shot is intentionally slate-less, this pair always merges, should not be argued again at every re-cut. I record it against something stable, a slate identity rather than a timecode that moves with the picture. Each new cut then surfaces only what changed.
+Automate hard, brief narrowly, gate the writes, and give the system a memory that respects how a cut evolves.
 
 ---
-# Keeping a long-running AI agent in sync with its own rules
+# Notify always, load on demand
 https://thevfxsupervisor.com/notes/keeping-a-long-running-ai-agent-in-sync/
 
-I run AI agent sessions that stay open for days. The instructions they follow, the shared rulebook for how they work on a production, keep improving while they are running. Which creates a quiet problem: a session that read the rules on the first morning is now working from a week-old copy, and worse, it does not know that it is.
-The two obvious fixes both fail. Restart the session to reload the rules and you throw away everything it was in the middle of. Reload everything on a timer and you drown it, most of the rulebook is irrelevant to whatever it is doing this minute, and re-reading all of it every half hour burns the working memory you actually need for the job.
-So I split it into three layers, each doing only the thing it is good at.
-Pull the rulebook to disk on a schedule. Cheap, and it needs no session at all, so the files on disk are never more than half an hour behind, no matter how long the agent has been running.
-Notify the running session on every step. A tiny flag: your rulebook moved, here is what changed. Notifying costs almost nothing because it is a pointer, not the thing it points at. It can fire on every single message without anyone noticing the cost.
-Load the changed rules into the session only on demand. Loading is the expensive part, so it happens when the agent actually needs to trust the rules before doing something that matters, not on a clock. Cheap things run always; the expensive thing runs when it earns it.
-There is one rule underneath that matters more than it sounds. Never mark a change as handled until it has actually been read. Being told is not the same as having understood. If the agent clears the flag the moment the update is delivered, it will run confidently on rules it never loaded, which is worse than not being told at all. So delivery and comprehension are kept separate on purpose: the flag only clears after the reading, never on receipt.
-None of this is glamorous. It is the plumbing that lets a team of agents run for weeks against a rulebook that keeps getting better, without restarting them and without burying them. It is the same instinct as the rest of how I run AI on a film: cheap things run always, expensive things run when they earn it, and nothing is trusted just because it arrived.
-This is one piece of the coordination layer I run every day. If you want AI run as a coordinated team on your show, with the guardrails that keep it safe, let's talk , or book the course for the method.
+I run AI agent sessions that stay open for days. The shared rulebook they follow keeps improving while they run. So a session that read the rules on the first morning is working from a week-old copy, and it does not know it.
+Both obvious fixes fail. Restart the session and you throw away what it was in the middle of. Reload everything on a timer and you drown it. Most of the rulebook is irrelevant to what it is doing this minute, and re-reading all of it every half hour burns the working memory the job needs.
+So I use three layers.
+Pull the rulebook to disk on a schedule. Cheap, and it needs no session. The files are never more than half an hour behind.
+Notify the running session on every step. A tiny flag: your rulebook moved, here is what changed. It is a pointer, not the thing it points at, so it can fire on every message at almost no cost.
+Load the changed rules only on demand. Loading is the expensive part, so it happens when the agent needs to trust the rules before something that matters, not on a clock.
+One rule underneath matters more than it sounds. Never mark a change as handled until it has been read. Being told is not understanding. If the agent clears the flag on delivery, it runs confidently on rules it never loaded, which is worse than not being told. So the flag only clears after the reading.
+It is not glamorous plumbing. It lets a team of agents run for weeks against a rulebook that keeps improving, without restarts. Cheap things run always, expensive things run when they earn it, and nothing is trusted just because it arrived.
+This is one piece of the coordination layer I run every day. If you want AI run as a coordinated team on your show, with guardrails, let's talk , or book the course .
 
 ---
 # Pin the deliverable, not the recipe
 https://thevfxsupervisor.com/notes/pin-the-deliverable-not-the-recipe/
 
-In traditional VFX, if you keep the scene file you can re-render the shot. Generative pipelines inherit that assumption, and on our setup it was not reliably true.
-Same settings, different picture. Two runs of an identical configuration came out identical in one GPU state and about 5 points of mean pixel difference apart in another. That retracted an earlier, stronger claim we had made that the lane was bit-for-bit deterministic. It also gave us something useful: 5 became the project's noise floor. Any effect smaller than that could not be told apart from nothing.
-The rule that came out of it is short. Pin the deliverable, not the recipe. When a person approves a frame, the approved file is the asset. The settings are the history of how you got there.
-Higher resolution is not a neutral upgrade. The obvious way to improve quality is to render bigger. At native 1920 wide the model framed the subject wider than it did at 1280, with the same prompt and the same seed, on all four seeds we tried. Changing resolution changed the shot size, so a composition approved at one resolution can be invalidated by moving to the other.
-Rendering at 1280 and upscaling sidesteps the re-framing, and it came out sharper on our edge measure on all four seeds, and cost about 50 seconds a frame against 78 for native. On a 16 GB card, native 1920 was clean on eight of eight seeds; 2048 wide failed three times in eight. A setting that fails sometimes is worse than one that always fails, because every frame then needs a person to check it.
-Limits, stated so these are not over-quoted: stills only, one prompt, and frame-to-frame consistency of the upscale on moving images was not tested.
-For anyone budgeting a generative project, the point is not the numbers. It is that "we can always re-render it" needs to be tested on your setup before it goes in a schedule.
+In traditional VFX, keep the scene file and you can re-render the shot. Generative pipelines inherit that assumption. On our setup it was not reliably true.
+Same settings, different picture. Two runs of an identical configuration came out identical in one GPU state and about 5 points of mean pixel difference apart in another. That retracted an earlier claim of mine that the lane was bit-for-bit deterministic. It also gave us a noise floor: 5. Any effect smaller than that cannot be told from nothing.
+So: pin the deliverable, not the recipe. When a person approves a frame, the approved file is the asset. The settings are only the history of how you got there.
+Higher resolution is not a neutral upgrade. At native 1920 wide the model framed the subject wider than at 1280, with the same prompt and seed, on all four seeds. Changing resolution changed the shot size. A composition approved at one resolution can be invalidated by moving to the other.
+Rendering at 1280 and upscaling avoids the re-framing. It was also sharper on our edge measure on all four seeds, at about 50 seconds a frame against 78 for native. On a 16 GB card, native 1920 was clean on eight of eight seeds. 2048 wide failed three times in eight. A setting that sometimes fails is worse than one that always fails, because every frame then needs a person to check it.
+Limits, so none of this gets over-quoted: stills only, one prompt, and I did not test frame-to-frame consistency of the upscale on moving images.
+If you are budgeting a generative project, the numbers are not the point. "We can always re-render it" needs testing on your setup before it goes in a schedule.
 
 ---
-# Running several AI agents as one coordinated team
+# Several AI agents, one team, no server
 https://thevfxsupervisor.com/notes/running-ai-agents-as-a-coordinated-team/
 
-I run several AI agent sessions at once, and I run them as one team. One works a shot breakdown, one works budgets and vendor sheets, others drive heavier jobs on other machines. They share the same production and the same files, and they move as a group: picking up each other's handoffs, staying out of each other's way, and carrying on when a machine or a session drops out.
-The thing that lets them do that is deliberately small. Each session writes one little JSON file into a shared folder and watches the others. No server, no message bus, no orchestration framework to keep alive. That is the whole design, and it is the link-session skill, open source and MIT. It runs every day across Windows, macOS and Linux, on several projects at once.
-What it lets a team of agents actually do
-Coordinate with no infrastructure. There is nothing to stand up or keep running. A session joins by dropping its file in the folder, and the others see it on their next look. Add a seat and it announces itself.
-Hand off work cleanly. A session posts what it has done and what it is passing on, and the next one picks it up. The whole exchange is plain text you can read by eye, so when something is off you can see why rather than guess.
-Survive the real world. The coordination state is just files, so it outlasts a session dying, a restart, or a network mount that blinks out. Nothing to replay, nothing to reconcile: the folder is still the folder when everything comes back.
-Stay safe by design. One writer per file. Coordination carries only metadata, never client or show content. And a message in the folder is information, never an instruction: permission comes from me, not from a sentence an agent read. Those lines are what make it safe to point at real production work.
-What keeps it dependable as the fleet grows
-The interesting work does not happen in the coordination layer, so it gets the least attention and is the easiest place to fool yourself. Most of the recent work went into making it hold up when you genuinely lean on it, and into making silence mean something.
-It speaks only when something truly changed. It compares content, not timestamps, so a busy channel means real news rather than a session re-saving itself. Idle seats stay quiet, so what does arrive is worth reading.
-It counts its own watchers, so an event is never quietly delivered twice. It runs the same across all three operating systems, down to the older shells. It stays lean on purpose: the layer that is not where the value is should cost almost nothing in attention or context, and this one does.
-And a dropped mount now says so, out loud, instead of sitting there looking calm. If broken and quiet look identical, you will trust it while it is broken, so they are not allowed to look the same.
-Why I write this down
-Running AI on a real film production is not one assistant in a tab. It is a team of agents doing real work in parallel, with the guardrails that keep it safe, and the unglamorous half of that is the coordination. Get it right and it disappears, which is exactly what you want from it. This is the layer I run every day, and it is small enough to hand you: link-session is on GitHub , MIT.
-If you want AI run as a coordinated team on your show, with those guardrails, let's talk , or book the course for the method.
+I run several AI agent sessions at once, as one team. One works a shot breakdown, one works budgets and vendor sheets, others drive heavier jobs on other machines. They share the same production and the same files. They pick up each other's handoffs and stay out of each other's way.
+What makes that work is small on purpose. Each session writes one little JSON file into a shared folder and watches the others. No server, no message bus, no orchestration framework to keep alive. That is the link-session skill, open source and MIT. I run it every day across Windows, macOS and Linux, on several projects at once.
+What it does
+Needs no infrastructure. A session joins by dropping its file in the folder. The others see it on their next look. Hands off cleanly. A session posts what it has done and what it is passing on. The next one picks it up. It is plain text, so when something is off you can see why. Survives the real world. The state is just files, so it outlasts a dead session, a restart or a network mount that blinks out. Nothing to replay. Stays safe. One writer per file. Only metadata, never client or show content. A message in the folder is information, never an instruction. Permission comes from me.
+What keeps it dependable
+It speaks only when something really changed. It compares content, not timestamps, so a busy channel means real news and not a session re-saving itself. It counts its own watchers, so nothing is delivered twice. It stays cheap in attention and context, because this layer is not where the value is.
+A dropped mount now says so out loud. If broken and quiet look the same, you trust it while it is broken.
+Why I wrote this down
+Running AI on a real film production is not one assistant in a tab. It is a team doing work in parallel, and the unglamorous half is coordination. Get it right and it disappears. link-session is on GitHub , MIT.
+If you want AI run as a coordinated team on your show, let's talk , or book the course for the method.
 
 ---
 # My agent sold my old furniture and saved me more than 50 hours
 https://thevfxsupervisor.com/notes/selling-stuff-with-an-agent/
 
-I had a room full of furniture and gear to sell: desks, chairs, lamps, a printer, random electronics. Normally that is a job that eats a week of evenings: photographing things, writing listings, watching two marketplace apps for messages, and answering the same five questions over and over in Danish. This time I handed the whole loop to the AI agent I already use for everything else and let it run alongside my actual job.
-Here is what it was good at, what I kept, and the traps to watch for.
-What I let it do. Write and post the listings, in Danish, with the right category and condition wording for each platform. Watch both marketplace inboxes and an email relay all day, and surface only what actually needed a decision, not every message. Answer the routine stuff on its own once the policy was clear: pickup address, pickup times, payment method, "is this still available." Keep one list of who was promised what. Run price cuts across every listing for an item on the Danish site in one pass, then check each one on the public page rather than trusting that the edit went through. Recognise scam patterns (the "still available?" message that turns into a courier or off-platform payment pitch) and stop engaging with that pattern once the first one was confirmed.
-Over ten days the agent created 96 listings (78 on a Danish marketplace site, 18 on Facebook Marketplace), made 119 edits to them, sent about 290 messages to buyers, and saw about 35 pickups through to the end, all while I was doing my actual job. Counted against my own rough timings, fifteen minutes to write a listing in Danish, five to edit one and five to answer a buyer properly, that is more than 50 hours of typing and clicking I did not do. It is an estimate built from the log, not a stopwatch number. It also was not free: I still answered the agent's questions and gave a go-ahead dozens of times over those ten days. But a thirty-second "yes, do that" is a very different cost from fifteen minutes in a listing form.
-To be clear about who was typing. The replies went out under my name, written and sent by the agent under rules I had set. Buyers were not told an agent was writing, and none of them asked. People still did the handovers, apart from a last-day pile of free odds and ends left out for anyone to take. As far as I can tell the buyers liked it. The messages coming back read like this: "Thanks for the quick reply." "Perfect, and thanks so much for your patience." Even the people who missed out wrote back: "Shame, but thanks for answering, and good evening." Fast, clear, polite answers in the buyer's own language turn out to be most of what makes a second-hand sale pleasant.
-What I kept for myself. Every price and every accepted offer came from me, or from the one other person I trusted to decide. The agent could propose and track, but it did not set a price or accept an offer. For free items it ran a first-come list, under a rule I had agreed. And the pickups themselves still needed a person there to hand things over.
-The traps. Marketplace sites do not make this easy, and some of it is fiddly for automation: shadow DOM components, a cap on how many listings you can post as a guest seller before the site simply stops letting you, form fields that quietly revert if you fill them the "normal" way. The agent found working paths around most of it, but they are fragile enough that I'd sanity-check a batch afterwards, not trust it blind.
-The best catch, and the one that would have genuinely burned me: Chrome's own translator rewrote a buyer's initials into an unrelated word inside the inbox, and it translates first names too. Match buyers by what is on screen and a reply, or a reservation, will eventually go to the wrong person. The fix is simple once you see it: match the conversation by its own ID, and take names from the raw email, never from the page.
-The mistakes worth admitting. One list of who was promised what kept things mostly straight, but not perfectly. Once, a desk that had been promised to a paying buyer was handed to someone else at pickup. The list was right; the handover was not. It was caught the same evening and the first buyer got an apology and an alternative. Another time a price got cut on something that had already sold, which is now a standing rule: check it has not gone before you cut. Some older Facebook listings were left at their old prices. And the agent made its own mistakes: once it told a buyer to come whenever suited them, which promised someone else's time it did not have; another time it reported a sweep of every live listing as done when half of them sat on a second page it had not opened. Both were caught and fixed, and both are now rules it follows. I would rather know about all of it than read a tidy report that hides it.
-The other thing worth stealing. Late in the sale, I had the agent post free listings for a handful of cheap items that had not moved. Within about two hours, seven of them had someone lined up to take them.
-None of this needed a custom build. This is the same agent I use for everything else, pointed at a different problem for ten days, with a short list of rules about what it was and was not allowed to decide on its own.
-I have cleaned up the playbook and the inbox-watching scripts and put them on GitHub, free to use: marketplace-agent . If you have a garage, a studio or a storeroom to clear, point your own agent at it.
+I had a room full of furniture and gear to sell. That is normally a week of evenings, and the same five questions in Danish over and over. This time I gave the whole loop to the AI agent I already use for everything else, and got on with my job.
+Over ten days it created 96 listings (78 on a Danish marketplace site, 18 on Facebook Marketplace), made 119 edits, sent about 290 messages to buyers and saw about 35 pickups through to the end. I count fifteen minutes to write a listing in Danish, five to edit one and five to answer a buyer properly. That is more than 50 hours I did not spend. It is an estimate from the log, not a stopwatch.
+What it did. It wrote and posted the listings in Danish, watched both inboxes all day, and only brought me what needed a decision. It answered the routine questions itself and kept one list of who was promised what. It also spotted the scam pattern, the "still available?" message that turns into a courier pitch.
+What I kept. Every price and every accepted offer. The agent could propose and track, never decide. A person had to be there for each handover.
+The replies went out under my name, written by the agent under rules I set. Buyers were not told, and none asked.
+The trap that would have burned me. Chrome's translator rewrote a buyer's initials into an unrelated word inside the inbox, and it translates first names too. Match buyers by what is on screen and a reply will eventually go to the wrong person. Match the conversation by its own ID and take names from the raw email.
+Mistakes. A desk promised to a paying buyer was handed to someone else at pickup. We caught it that evening and the first buyer got an apology and an alternative. A price was cut on something already sold. All of it is now a rule. I would rather know than read a tidy report that hides it.
+Late on, I had it post free listings for cheap items that had not moved. Within about two hours, seven had someone lined up to take them.
+I have put the playbook and the inbox-watching scripts on GitHub, free to use: marketplace-agent . If you have a garage, a studio or a storeroom to clear, point your own agent at it.
 
 ---
-# The bad monitor
+# Check the finished shot on the worst screen in the building
 https://thevfxsupervisor.com/notes/the-bad-monitor/
 
-I worked with a supervisor called Michael Owens on a string of Clint Eastwood films. He had been at ILM for years, going back to Return of the Jedi, and he brought a habit with him that I have kept ever since.
-Whenever we were close to finishing a benchmark shot, he would ask to see it on the bad monitor.
-At ILM they had a proper theatre for reviewing work. They also had a little old computer at the back, the one used to drive the projector. Michael's story was that many times on the way out of the theatre, when everyone agreed the shot was done and looked good, he would glance at that machine and something would jump out at him that still needed fixing.
-So we found the oldest monitor in the building and set the brightness far too high. Sometimes it showed us something real. Mostly it was just good to be able to say, put it on the bad monitor. But the instinct underneath it is sound: the conditions you have carefully made perfect are also the conditions most likely to flatter your work.
-The deeper problem is memory. There is a study out of Johns Hopkins showing that people cannot hold a specific colour in their heads. Looking at the world we can distinguish millions of hues, but asked to remember one and match it, we drift toward a generic version of it. We remember things as we expect them to be rather than how they really are.
-That applies to everything the job asks you to recreate from memory. How big a crowd reads. How fast traffic moves. How a crumbling building falls. What motion blur looks like on this particular camera. You are not comparing your shot to reality, you are comparing it to your memory of reality, and your memory is quietly simplifying.
-Which is why comparison has to be mechanical. Two windows side by side is not comparison, and neither is looking at a reference at someone else's desk and walking back to your own. Both of those are memory again. What works is an A/B in the same window at the same scale and the same colour, flipped back and forth until the difference announces itself. A wipe with the line moving across. Flipping the image horizontally to break the composition blindness you have built up over six hours. Setting a shot down for a few days. Borrowing someone else's eyes, ideally someone with no idea what they are supposed to be looking at.
+I worked with a supervisor called Michael Owens on a string of Clint Eastwood films. He had been at ILM for years, going back to Return of the Jedi. He brought a habit with him that I have kept.
+When we were close to finishing a benchmark shot, he would ask to see it on the bad monitor.
+At ILM they had a proper theatre for reviews. They also had a little old computer at the back that drove the projector. Michael's story was that on the way out of the theatre, when everyone agreed the shot was done, he would glance at that machine and something would jump out that still needed fixing.
+So we found the oldest monitor in the building and set the brightness far too high. Sometimes it showed us something real. Mostly it was just fun to say "put it on the bad monitor". But the instinct is sound. The conditions you have made perfect are the ones most likely to flatter your work.
+The deeper problem is memory. A Johns Hopkins study shows people cannot hold a specific colour in their heads. We can tell millions of hues apart, but asked to remember one and match it, we drift toward a generic version. We remember things as we expect them to be.
+That goes for everything you recreate from memory: how big a crowd reads, how fast traffic moves, how a building falls, what motion blur looks like on this camera. You are comparing your shot to your memory of reality, and your memory is quietly simplifying.
+So comparison has to be mechanical. Two windows side by side is not comparison. Neither is looking at a reference at someone else's desk and walking back to yours. That is memory again. What works is an A/B in the same window, same scale, same colour, flipped back and forth until the difference shows itself. A wipe. Flipping the image horizontally to break six hours of composition blindness. Setting the shot down for a few days. Borrowing someone else's eyes, ideally someone who has no idea what they are looking for.
 None of this is about taste. It is about not trusting the one instrument you cannot calibrate.
 If you want the whole method, breaking down and budgeting a film's VFX on your own, that is what the course covers.
 
@@ -466,42 +439,41 @@ If you want the whole method, breaking down and budgeting a film's VFX on your o
 # The cheapest message is the one nobody sends
 https://thevfxsupervisor.com/notes/the-cheapest-message-is-the-one-nobody-sends/
 
-A fleet of AI agents working the same production gets noisy fast, and the noise is not free.
-They coordinate through a shared channel: each agent writes a small file saying what it is doing, and watches the others. That part works. What is easy to miss is the arithmetic underneath it. Every message an agent writes is pulled into every other agent's context, and paid for again each time it changes. A long status on a six-agent channel is not one long status. It is that length multiplied by everyone reading it, and again on the next update. Context is a shared, billed, finite resource, and a chatty agent spends everybody's.
-In one day the group burned about a fifth of its daily capacity almost entirely on talking to itself. Status updates, corrections, corrections to corrections, reasoning out loud. Not one deliverable moved.
-That is a signal to noise problem, and it does not respond to the fix you would reach for with people. You cannot ask a fleet to be more considerate and expect it to hold. What changes the outcome is changing the system: what gets delivered to whom, and what an agent is able to send at all.
-The first half is delivery. The watcher each agent runs had been waking on every change, so we made it pickier. A status became something you pull, not something that pushes. Statuses change constantly and almost none of those changes are news, so a status update now wakes nobody and you read it when you actually want it. Only a message addressed to you, a broadcast, or a loud marker like a correction interrupts anyone. Change is detected by hashing the meaningful fields rather than by timestamp, so re-saving an identical file wakes no one. And a restarting watcher takes a silent baseline instead of replaying the whole channel history into a session that has just begun.
-The second half is emission, and it mattered more.
-None of the delivery work stops an agent from choosing to post. What finally named the problem was a single message: an agent narrating fifteen paragraphs of its own progress, every file it had touched, a correction to something it had already corrected, none of which any other agent needed. The rule that closed it is one line. Write when shared state changes, not to narrate progress. A step taken, a file read, a decision reached alone: none of that is news to a peer. The file's own modified time already proves the agent is alive.
+My AI agents coordinate through a shared channel. Each one writes a small file saying what it is doing and watches the others. That part works. The catch is the arithmetic. Every message an agent writes lands in every other agent's context, and is paid for again each time it changes. A long status on a six-agent channel is that length times everyone reading it, again on the next update.
+In one day the group burned about a fifth of its daily capacity almost entirely on talking to itself. Status updates, corrections, corrections to corrections. Not one deliverable moved.
+You cannot ask a fleet to be more considerate and expect it to hold. I changed the system instead, in two parts.
+Delivery. Each agent's watcher had been waking on every change, so I made it pickier. A status is now something you pull, not something that pushes. Only a message addressed to you, a broadcast, or a loud marker like a correction interrupts anyone. Change is detected by hashing the meaningful fields, so re-saving an identical file wakes no one. A restarting watcher takes a silent baseline instead of replaying the whole history.
+Emission. This mattered more. What named the problem was one message: fifteen paragraphs of an agent narrating its own progress, including a correction to something it had already corrected. The rule that closed it is one line. Write when shared state changes, not to narrate progress. The file's modified time already proves the agent is alive.
 Two things I did not expect.
-The size limits were already written down, and the agent that wrote them broke them five times in one session. Not from malice, just under load, which is when a convention always goes. So we stopped relying on the rule being remembered and moved it to the point of writing, where an over-long message is simply refused. A guardrail beats an instruction.
-And a fix landing on disk is not the same as a fix landing in the running process. We shipped an improvement to the watcher and found days later that it had reached none of the running agents. Each had pulled the new file; none had reloaded it. Obvious afterwards, invisible at the time, and exactly the class of thing that looks like it is working.
-The plumbing was never really the problem. You can build a perfectly efficient channel and then fill it with a diary. The cheapest message is the one nobody sends, and that is a property of the system, not a matter of asking nicely.
-The tool is open source, and there is a longer write-up of how the agents coordinate in the link-session case study .
+The size limits were already written down, and the agent that wrote them broke them five times in one session. That is what happens to a convention under load. So I moved the rule to the point of writing, where an over-long message is simply refused. A guardrail beats an instruction.
+And a fix landing on disk is not a fix landing in the running process. I shipped an improvement to the watcher and found days later it had reached none of the running agents. Each had pulled the new file. None had reloaded it.
+You can build a perfectly efficient channel and then fill it with a diary. The cheapest message is the one nobody sends, and that is a property of the system.
+The tool is open source, and there is a longer write-up in the link-session case study .
 
 ---
-# The ControlNet that was not broken
+# The ControlNet that did nothing, until I tried the sibling model
 https://thevfxsupervisor.com/notes/the-controlnet-that-was-not-broken/
 
-I wanted to steer the camera in a generated image with a depth map. Same room, new angle. A depth ControlNet is a common tool for that, so we wired one in and measured what it did.
-On the image-edit model we were using, it did nothing. At strength 0.8 it moved the picture by about 3 points of mean pixel difference. Re-running an identical setup on that machine could move it by 5 on its own, so 3 was noise. Turning the strength down to 0.4 gave roughly the same number. No dose response, no effect.
-Another route through the same model did move the picture a lot, 35 points. It looked like success until we looked at what had moved. It had read the depth map as content and added a doorway. The change was content, not camera.
-That is the first lesson, and it is the one I would put on a wall: a big effect in the wrong dimension is worse than no effect. Measure which axis moved, not just how much.
-The obvious conclusion was "ControlNet does not work here, move on." It would have been wrong. The edit model and the base model share a name and a family, and they are not the same thing. On the base model the same file scored nearly 50 against that noise floor of 5, with a clear dose response.
-What made that result believable is how the test was built. The prompt asked for the opposite framing to the one the depth map described. If the prompt and the control had agreed, a matching picture would have proved nothing, because either one could have produced it. With them in conflict, the camera followed the depth map against the text. Make your signals disagree, or you cannot tell adherence from coincidence.
-Two honest limits. It was one sample per strength, so this is a strong direction, not a law. And moving the camera is not the same as keeping the room: a later test showed palette held across cameras while the position of features drifted.
-Most of AI production work is not getting a model to do something once. It is knowing, with evidence, why it did not, before you throw the tool away.
+I wanted to steer the camera in a generated image with a depth map. Same room, new angle. A depth ControlNet is the usual tool, so I wired one in and measured it.
+On the image-edit model we were using, it did nothing. At strength 0.8 it moved the picture by about 3 points of mean pixel difference. Re-running an identical setup on that machine could move it by 5 on its own, so 3 was noise. Strength 0.4 gave roughly the same number. No dose response, no effect.
+Another route through the same model moved the picture a lot, 35 points. It looked like success until I saw what had moved. It had read the depth map as content and added a doorway. That is content, not camera.
+So the first lesson: a big effect in the wrong dimension is worse than no effect. Measure which axis moved, not just how much.
+The easy conclusion was "ControlNet does not work here, move on." Wrong. The edit model and the base model share a name and a family, and they are not the same thing. On the base model the same file scored nearly 50 against that noise floor of 5, with a clear dose response.
+What made it believable was how I built the test. The prompt asked for the opposite framing to the one the depth map described. If they had agreed, a matching picture would prove nothing, because either could have produced it. With them in conflict, the camera followed the depth map against the text. Make your signals disagree, or you cannot tell adherence from coincidence.
+Two limits. It was one sample per strength, so this is a strong direction, not a law. And moving the camera is not the same as keeping the room: a later test showed palette held across cameras while the position of features drifted.
+Most AI production work is not getting a model to do something once. It is knowing, with evidence, why it did not, before you throw the tool away.
 
 ---
-# The eleven things I check
+# "Does it look real" is the wrong question
 https://thevfxsupervisor.com/notes/the-eleven-things-i-check/
 
-A post producer asked me recently how you know when a VFX shot is finished. How do you know when it looks real.
-"Real" is the wrong test. When a shot is working you don't register it as a VFX shot at all, so "does it look real" is a question you can't feel your way to. By the time you are asking it, you are already looking too hard.
-What you actually do is run down a short list of tells. Every one of them is a place the eye can catch and stop believing the frame:
+A post producer asked me how you know when a VFX shot is finished. How do you know it looks real.
+"Real" is the wrong test. When a shot works you don't register it as VFX at all, so you can't feel your way to the answer. By the time you are asking, you are already looking too hard.
+What I do is run down a short list of tells. Each one is a place the eye can catch and stop believing the frame:
 Black point White point Saturation Contrast Edges Focus Volume Light Mass Grain Lens characteristics
-Most come down to one question: does the element sit in the plate the way a real object would, with the same blacks, the same falloff, the same weight. The last one is the tell people forget, and it is really a whole family. A real lens leaves a fingerprint on everything it photographs: the way it renders an out-of-focus point into bokeh, the colour it smears at the edges, the distortion, the halation blooming around a highlight. Match the element and miss the lens, and a flawless composite still reads as pasted on, and nobody can quite tell you why.
-None of this is making it real. It is making it unnoticed. The shots people remember as great VFX are usually the ones that failed a little, just enough to be seen. VFX are done well when nobody mentions them, because they never registered as something that wasn't just in front of the camera.
+Most come down to one question: does the element sit in the plate the way a real object would, with the same blacks, the same falloff, the same weight?
+The last one is the tell people forget, and it is really a family. A real lens leaves a fingerprint on everything it shoots: how it renders an out-of-focus point into bokeh, the colour it smears at the edges, the distortion, the halation around a highlight. Match the element and miss the lens, and a flawless composite still reads as pasted on. Nobody can tell you why.
+None of this is making it real. It is making it unnoticed. The shots people remember as great VFX are usually the ones that failed a little, just enough to be seen. When VFX are done well nobody mentions them.
 
 ---
 # The negative prompt that does nothing
@@ -519,19 +491,19 @@ The general version is the one that travels: a setting that exists in the interf
 # Notes
 https://thevfxsupervisor.com/notes/
 
-A clean licence is not clean provenance: Every model file in a generative pipeline matched its publisher by hash, and all but one were permissively licensed. That answers whether you may use the weights. It does not answer what a client actually asks.
+A clean licence is not clean provenance: Every model file in a generative pipeline matched its publisher by hash, and all but one were permissively licensed. That answers whether you may use the weights. It does not answer what a client asks.
 Agents can message each other now. Keep the file anyway.: Claude Code sessions can now message each other directly. Why my coordination skill treats that message as a doorbell and keeps the shared folder as the record, and the quiet cost fix that came with it.
-Config in, coordination out: the shape of an agent fleet: Two separate paths carry a rulebook into an AI agent's session, and confusing them is the mistake. What a working multi-agent fleet looks like, drawn.
-Every gate is a person, and that is the product: A generative video pipeline where the tracker is the state machine, a deterministic check can only refuse, and nothing ever self-approves. Drawn.
-How a one-person VFX department orchestrates AI: The mechanical half automates. The judgment half stays with the supervisor. Notes on briefing an AI assistant with guardrails on a live production.
-Keeping a long-running AI agent in sync with its own rules: An AI agent that runs for days works from the rulebook it read on day one. Updating it without restarting or drowning it: notify always, load on demand.
-Pin the deliverable, not the recipe: Re-running an approved generative shot does not reliably give it back, and raising the resolution quietly re-frames it. Why the approved file is the asset, not the settings.
-Running several AI agents as one coordinated team: A shared folder and a few JSON files let a fleet of AI agents work one production: handing off work, staying out of each other's way, across restarts.
-My agent sold my old furniture and saved me more than 50 hours: Ten days of listing, pricing and replying across two marketplaces, handed to an AI agent while I did everything else: 96 listings, about 290 buyer messages, more than 50 hours saved. What it was good at, what it still needed me for, and the traps marketplace sites set for automation.
-The bad monitor: A supervisor on Eastwood films learned a trick at ILM: check the finished shot on the worst screen in the building. Why comparison beats memory.
-The cheapest message is the one nobody sends: A fleet of AI agents coordinating on the same work gets noisy fast, and the noise is billed. Why the fix is a systems change, not better instructions.
-The ControlNet that was not broken: A depth control that did nothing on one model worked strongly on its sibling. Why model family is not a detail, and why a test only means something when the signals disagree.
-The eleven things I check: A post producer asked how you know a VFX shot looks real. Real is the wrong test. The tells a supervisor checks, from black point to lens characteristics.
+Drawing your agent fleet shows you what you got wrong: Two separate paths carry a rulebook into an AI agent's session, and confusing them is the mistake. What a working multi-agent fleet looks like, drawn.
+Every gate is a person, and that is the product: A generative video pipeline where the tracker is the state machine, a deterministic check can only refuse, and nothing approves itself.
+Automate the mechanical half, keep the judgment half: How I brief an AI assistant with guardrails on a live production, as a one-person VFX department.
+Notify always, load on demand: An AI agent that runs for days works from the rulebook it read on day one. How I update it without restarting or drowning it.
+Pin the deliverable, not the recipe: Re-running an approved generative shot does not reliably give it back, and raising the resolution quietly re-frames it. The approved file is the asset.
+Several AI agents, one team, no server: A shared folder and a few JSON files let a fleet of AI agents work one production: handing off work, staying out of each other's way, across restarts.
+My agent sold my old furniture and saved me more than 50 hours: Ten days, two marketplaces, 96 listings and about 290 buyer messages, all handled by an AI agent. What it did, what I kept, and where it went wrong.
+Check the finished shot on the worst screen in the building: A supervisor on Eastwood films learned a trick at ILM: check the finished shot on the worst screen in the building. Why comparison beats memory.
+The cheapest message is the one nobody sends: A fleet of AI agents on the same work gets noisy fast, and the noise is billed. The fix is changing the system, not asking nicely.
+The ControlNet that did nothing, until I tried the sibling model: A depth control that did nothing on one model worked strongly on its sibling. Why model family is not a detail, and why a test only means something when the signals disagree.
+"Does it look real" is the wrong question: A post producer asked how you know a VFX shot looks real. Real is the wrong test. The tells a supervisor checks, from black point to lens characteristics.
 The negative prompt that does nothing: On a speed-LoRA recipe at guidance 1.0, the negative prompt is never read. Measured four ways, traced to one line of the sampler, and why it changed how every instruction was written.
 
 ---

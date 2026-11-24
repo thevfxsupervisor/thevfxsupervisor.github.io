@@ -13,23 +13,23 @@
 if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark'}
 document.documentElement.dataset.theme=t})();
 </script>
-<title>Keeping a long-running AI agent in sync with its own rules</title>
-<meta name="description" content="An AI agent that runs for days works from the rulebook it read on day one. Updating it without restarting or drowning it: notify always, load on demand.">
+<title>Notify always, load on demand</title>
+<meta name="description" content="An AI agent that runs for days works from the rulebook it read on day one. How I update it without restarting or drowning it.">
 <link rel="icon" type="image/png" sizes="256x256" href="/static/favicon.png">
 <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
 <link rel="canonical" href="https://thevfxsupervisor.com/notes/keeping-a-long-running-ai-agent-in-sync/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="the vfx supervisor">
-<meta property="og:title" content="Keeping a long-running AI agent in sync with its own rules">
-<meta property="og:description" content="An AI agent that runs for days works from the rulebook it read on day one. Updating it without restarting or drowning it: notify always, load on demand.">
+<meta property="og:title" content="Notify always, load on demand">
+<meta property="og:description" content="An AI agent that runs for days works from the rulebook it read on day one. How I update it without restarting or drowning it.">
 <meta property="og:url" content="https://thevfxsupervisor.com/notes/keeping-a-long-running-ai-agent-in-sync/">
 <meta property="og:image" content="https://thevfxsupervisor.com/static/og/keeping-a-long-running-ai-agent-in-sync.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Keeping a long-running AI agent in sync with its own rules">
+<meta property="og:image:alt" content="Notify always, load on demand">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Keeping a long-running AI agent in sync with its own rules">
-<meta name="twitter:description" content="An AI agent that runs for days works from the rulebook it read on day one. Updating it without restarting or drowning it: notify always, load on demand.">
+<meta name="twitter:title" content="Notify always, load on demand">
+<meta name="twitter:description" content="An AI agent that runs for days works from the rulebook it read on day one. How I update it without restarting or drowning it.">
 <meta name="twitter:image" content="https://thevfxsupervisor.com/static/og/keeping-a-long-running-ai-agent-in-sync.png">
 <link rel="stylesheet" href="/static/style.css?v=9805a787">
   <link rel="alternate" type="application/rss+xml" title="the vfx supervisor" href="https://thevfxsupervisor.com/feed.xml">
@@ -60,21 +60,21 @@ document.documentElement.dataset.theme=t})();
 <section class="hero">
   <div class="wrap">
     <span class="eyebrow">Notes &middot; 2026-07-04</span>
-    <h1 style="margin-top:18px">Keeping a long-running AI agent in sync with its own rules</h1>
+    <h1 style="margin-top:18px">Notify always, load on demand</h1>
   </div>
 </section>
 <hr class="rule">
 <section>
   <div class="wrap prose">
-    <p>I run AI agent sessions that stay open for days. The instructions they follow, the shared rulebook for how they work on a production, keep improving while they are running. Which creates a quiet problem: a session that read the rules on the first morning is now working from a week-old copy, and worse, it does not know that it is.</p>
-<p>The two obvious fixes both fail. <strong>Restart the session</strong> to reload the rules and you throw away everything it was in the middle of. <strong>Reload everything on a timer</strong> and you drown it, most of the rulebook is irrelevant to whatever it is doing this minute, and re-reading all of it every half hour burns the working memory you actually need for the job.</p>
-<p>So I split it into three layers, each doing only the thing it is good at.</p>
-<p><strong>Pull the rulebook to disk on a schedule.</strong> Cheap, and it needs no session at all, so the files on disk are never more than half an hour behind, no matter how long the agent has been running.</p>
-<p><strong>Notify the running session on every step.</strong> A tiny flag: your rulebook moved, here is what changed. Notifying costs almost nothing because it is a pointer, not the thing it points at. It can fire on every single message without anyone noticing the cost.</p>
-<p><strong>Load the changed rules into the session only on demand.</strong> Loading is the expensive part, so it happens when the agent actually needs to trust the rules before doing something that matters, not on a clock. Cheap things run always; the expensive thing runs when it earns it.</p>
-<p>There is one rule underneath that matters more than it sounds. <strong>Never mark a change as handled until it has actually been read.</strong> Being told is not the same as having understood. If the agent clears the flag the moment the update is delivered, it will run confidently on rules it never loaded, which is worse than not being told at all. So delivery and comprehension are kept separate on purpose: the flag only clears after the reading, never on receipt.</p>
-<p>None of this is glamorous. It is the plumbing that lets a team of agents run for weeks against a rulebook that keeps getting better, without restarting them and without burying them. It is the same instinct as the rest of how I run AI on a film: cheap things run always, expensive things run when they earn it, and nothing is trusted just because it arrived.</p>
-<p>This is one piece of the <a href="/notes/running-ai-agents-as-a-coordinated-team/">coordination layer</a> I run every day. If you want AI run as a coordinated team on your show, with the guardrails that keep it safe, <a href="/about/">let's talk</a>, or <a href="/course/">book the course</a> for the method.</p>
+    <p>I run AI agent sessions that stay open for days. The shared rulebook they follow keeps improving while they run. So a session that read the rules on the first morning is working from a week-old copy, and it does not know it.</p>
+<p>Both obvious fixes fail. Restart the session and you throw away what it was in the middle of. Reload everything on a timer and you drown it. Most of the rulebook is irrelevant to what it is doing this minute, and re-reading all of it every half hour burns the working memory the job needs.</p>
+<p>So I use three layers.</p>
+<p><strong>Pull the rulebook to disk on a schedule.</strong> Cheap, and it needs no session. The files are never more than half an hour behind.</p>
+<p><strong>Notify the running session on every step.</strong> A tiny flag: your rulebook moved, here is what changed. It is a pointer, not the thing it points at, so it can fire on every message at almost no cost.</p>
+<p><strong>Load the changed rules only on demand.</strong> Loading is the expensive part, so it happens when the agent needs to trust the rules before something that matters, not on a clock.</p>
+<p>One rule underneath matters more than it sounds. Never mark a change as handled until it has been read. Being told is not understanding. If the agent clears the flag on delivery, it runs confidently on rules it never loaded, which is worse than not being told. So the flag only clears after the reading.</p>
+<p>It is not glamorous plumbing. It lets a team of agents run for weeks against a rulebook that keeps improving, without restarts. Cheap things run always, expensive things run when they earn it, and nothing is trusted just because it arrived.</p>
+<p>This is one piece of the <a href="/notes/running-ai-agents-as-a-coordinated-team/">coordination layer</a> I run every day. If you want AI run as a coordinated team on your show, with guardrails, <a href="/about/">let's talk</a>, or <a href="/course/">book the course</a>.</p>
   </div>
 </section>
 <section>
@@ -123,8 +123,8 @@ document.documentElement.dataset.theme=t})();
 {
  "@context": "https://schema.org",
  "@type": "BlogPosting",
- "headline": "Keeping a long-running AI agent in sync with its own rules",
- "description": "An AI agent that runs for days works from the rulebook it read on day one. Updating it without restarting or drowning it: notify always, load on demand.",
+ "headline": "Notify always, load on demand",
+ "description": "An AI agent that runs for days works from the rulebook it read on day one. How I update it without restarting or drowning it.",
  "url": "https://thevfxsupervisor.com/notes/keeping-a-long-running-ai-agent-in-sync/",
  "datePublished": "2026-07-04",
  "author": {
@@ -164,7 +164,7 @@ document.documentElement.dataset.theme=t})();
   {
    "@type": "ListItem",
    "position": 3,
-   "name": "Keeping a long-running AI agent in sync with its own rules",
+   "name": "Notify always, load on demand",
    "item": "https://thevfxsupervisor.com/notes/keeping-a-long-running-ai-agent-in-sync/"
   }
  ]

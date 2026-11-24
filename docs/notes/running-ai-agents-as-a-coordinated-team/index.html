@@ -13,22 +13,22 @@
 if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark'}
 document.documentElement.dataset.theme=t})();
 </script>
-<title>Running several AI agents as one coordinated team</title>
+<title>Several AI agents, one team, no server</title>
 <meta name="description" content="A shared folder and a few JSON files let a fleet of AI agents work one production: handing off work, staying out of each other's way, across restarts.">
 <link rel="icon" type="image/png" sizes="256x256" href="/static/favicon.png">
 <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
 <link rel="canonical" href="https://thevfxsupervisor.com/notes/running-ai-agents-as-a-coordinated-team/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="the vfx supervisor">
-<meta property="og:title" content="Running several AI agents as one coordinated team">
+<meta property="og:title" content="Several AI agents, one team, no server">
 <meta property="og:description" content="A shared folder and a few JSON files let a fleet of AI agents work one production: handing off work, staying out of each other's way, across restarts.">
 <meta property="og:url" content="https://thevfxsupervisor.com/notes/running-ai-agents-as-a-coordinated-team/">
 <meta property="og:image" content="https://thevfxsupervisor.com/static/og/running-ai-agents-as-a-coordinated-team.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Running several AI agents as one coordinated team">
+<meta property="og:image:alt" content="Several AI agents, one team, no server">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Running several AI agents as one coordinated team">
+<meta name="twitter:title" content="Several AI agents, one team, no server">
 <meta name="twitter:description" content="A shared folder and a few JSON files let a fleet of AI agents work one production: handing off work, staying out of each other's way, across restarts.">
 <meta name="twitter:image" content="https://thevfxsupervisor.com/static/og/running-ai-agents-as-a-coordinated-team.png">
 <link rel="stylesheet" href="/static/style.css?v=9805a787">
@@ -60,27 +60,22 @@ document.documentElement.dataset.theme=t})();
 <section class="hero">
   <div class="wrap">
     <span class="eyebrow">Notes &middot; 2026-07-05</span>
-    <h1 style="margin-top:18px">Running several AI agents as one coordinated team</h1>
+    <h1 style="margin-top:18px">Several AI agents, one team, no server</h1>
   </div>
 </section>
 <hr class="rule">
 <section>
   <div class="wrap prose">
-    <p>I run several AI agent sessions at once, and I run them as one team. One works a shot breakdown, one works budgets and vendor sheets, others drive heavier jobs on other machines. They share the same production and the same files, and they move as a group: picking up each other's handoffs, staying out of each other's way, and carrying on when a machine or a session drops out.</p>
-<p>The thing that lets them do that is deliberately small. Each session writes one little JSON file into a shared folder and watches the others. No server, no message bus, no orchestration framework to keep alive. That is the whole design, and it is the <a href="/projects/link-session/">link-session</a> skill, open source and MIT. It runs every day across Windows, macOS and Linux, on several projects at once.</p>
-<h2>What it lets a team of agents actually do</h2>
-<p>Coordinate with no infrastructure. There is nothing to stand up or keep running. A session joins by dropping its file in the folder, and the others see it on their next look. Add a seat and it announces itself.</p>
-<p>Hand off work cleanly. A session posts what it has done and what it is passing on, and the next one picks it up. The whole exchange is plain text you can read by eye, so when something is off you can see why rather than guess.</p>
-<p>Survive the real world. The coordination state is just files, so it outlasts a session dying, a restart, or a network mount that blinks out. Nothing to replay, nothing to reconcile: the folder is still the folder when everything comes back.</p>
-<p>Stay safe by design. One writer per file. Coordination carries only metadata, never client or show content. And a message in the folder is information, never an instruction: permission comes from me, not from a sentence an agent read. Those lines are what make it safe to point at real production work.</p>
-<h2>What keeps it dependable as the fleet grows</h2>
-<p>The interesting work does not happen in the coordination layer, so it gets the least attention and is the easiest place to fool yourself. Most of the recent work went into making it hold up when you genuinely lean on it, and into making silence mean something.</p>
-<p>It speaks only when something truly changed. It compares content, not timestamps, so a busy channel means real news rather than a session re-saving itself. Idle seats stay quiet, so what does arrive is worth reading.</p>
-<p>It counts its own watchers, so an event is never quietly delivered twice. It runs the same across all three operating systems, down to the older shells. It stays lean on purpose: the layer that is not where the value is should cost almost nothing in attention or context, and this one does.</p>
-<p>And a dropped mount now says so, out loud, instead of sitting there looking calm. If broken and quiet look identical, you will trust it while it is broken, so they are not allowed to look the same.</p>
-<h2>Why I write this down</h2>
-<p>Running AI on a real film production is not one assistant in a tab. It is a team of agents doing real work in parallel, with the guardrails that keep it safe, and the unglamorous half of that is the coordination. Get it right and it disappears, which is exactly what you want from it. This is the layer I run every day, and it is small enough to hand you: <a href="https://github.com/thevfxsupervisor/link-session">link-session is on GitHub</a>, MIT.</p>
-<p>If you want AI run as a coordinated team on your show, with those guardrails, <a href="/about/">let's talk</a>, or <a href="/course/">book the course</a> for the method.</p>
+    <p>I run several AI agent sessions at once, as one team. One works a shot breakdown, one works budgets and vendor sheets, others drive heavier jobs on other machines. They share the same production and the same files. They pick up each other's handoffs and stay out of each other's way.</p>
+<p>What makes that work is small on purpose. Each session writes one little JSON file into a shared folder and watches the others. No server, no message bus, no orchestration framework to keep alive. That is the <a href="/projects/link-session/">link-session</a> skill, open source and MIT. I run it every day across Windows, macOS and Linux, on several projects at once.</p>
+<h2>What it does</h2>
+<ul><li><strong>Needs no infrastructure.</strong> A session joins by dropping its file in the folder. The others see it on their next look.</li><li><strong>Hands off cleanly.</strong> A session posts what it has done and what it is passing on. The next one picks it up. It is plain text, so when something is off you can see why.</li><li><strong>Survives the real world.</strong> The state is just files, so it outlasts a dead session, a restart or a network mount that blinks out. Nothing to replay.</li><li><strong>Stays safe.</strong> One writer per file. Only metadata, never client or show content. A message in the folder is information, never an instruction. Permission comes from me.</li></ul>
+<h2>What keeps it dependable</h2>
+<p>It speaks only when something really changed. It compares content, not timestamps, so a busy channel means real news and not a session re-saving itself. It counts its own watchers, so nothing is delivered twice. It stays cheap in attention and context, because this layer is not where the value is.</p>
+<p>A dropped mount now says so out loud. If broken and quiet look the same, you trust it while it is broken.</p>
+<h2>Why I wrote this down</h2>
+<p>Running AI on a real film production is not one assistant in a tab. It is a team doing work in parallel, and the unglamorous half is coordination. Get it right and it disappears. <a href="https://github.com/thevfxsupervisor/link-session">link-session is on GitHub</a>, MIT.</p>
+<p>If you want AI run as a coordinated team on your show, <a href="/about/">let's talk</a>, or <a href="/course/">book the course</a> for the method.</p>
   </div>
 </section>
 <section>
@@ -129,7 +124,7 @@ document.documentElement.dataset.theme=t})();
 {
  "@context": "https://schema.org",
  "@type": "BlogPosting",
- "headline": "Running several AI agents as one coordinated team",
+ "headline": "Several AI agents, one team, no server",
  "description": "A shared folder and a few JSON files let a fleet of AI agents work one production: handing off work, staying out of each other's way, across restarts.",
  "url": "https://thevfxsupervisor.com/notes/running-ai-agents-as-a-coordinated-team/",
  "datePublished": "2026-07-05",
@@ -170,7 +165,7 @@ document.documentElement.dataset.theme=t})();
   {
    "@type": "ListItem",
    "position": 3,
-   "name": "Running several AI agents as one coordinated team",
+   "name": "Several AI agents, one team, no server",
    "item": "https://thevfxsupervisor.com/notes/running-ai-agents-as-a-coordinated-team/"
   }
  ]

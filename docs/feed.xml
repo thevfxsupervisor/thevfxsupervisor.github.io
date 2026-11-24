@@ -5,7 +5,7 @@
     <link>https://thevfxsupervisor.com/</link>
     <description>Notes on VFX supervision, breakdowns, budgets and pipeline.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 24 Nov 2026 22:06:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 24 Nov 2026 22:08:33 +0000</lastBuildDate>
     <atom:link href="https://thevfxsupervisor.com/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Agents can message each other now. Keep the file anyway.</title>
@@ -19,24 +19,24 @@
       <link>https://thevfxsupervisor.com/notes/selling-stuff-with-an-agent/</link>
       <guid isPermaLink="true">https://thevfxsupervisor.com/notes/selling-stuff-with-an-agent/</guid>
       <pubDate>Fri, 30 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Ten days of listing, pricing and replying across two marketplaces, handed to an AI agent while I did everything else: 96 listings, about 290 buyer messages, more than 50 hours saved. What it was good at, what it still needed me for, and the traps marketplace sites set for automation.</description>
+      <description>Ten days, two marketplaces, 96 listings and about 290 buyer messages, all handled by an AI agent. What it did, what I kept, and where it went wrong.</description>
     </item>
     <item>
       <title>A clean licence is not clean provenance</title>
       <link>https://thevfxsupervisor.com/notes/a-clean-licence-is-not-clean-provenance/</link>
       <guid isPermaLink="true">https://thevfxsupervisor.com/notes/a-clean-licence-is-not-clean-provenance/</guid>
       <pubDate>Fri, 09 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Every model file in a generative pipeline matched its publisher by hash, and all but one were permissively licensed. That answers whether you may use the weights. It does not answer what a client actually asks.</description>
+      <description>Every model file in a generative pipeline matched its publisher by hash, and all but one were permissively licensed. That answers whether you may use the weights. It does not answer what a client asks.</description>
     </item>
     <item>
       <title>Pin the deliverable, not the recipe</title>
       <link>https://thevfxsupervisor.com/notes/pin-the-deliverable-not-the-recipe/</link>
       <guid isPermaLink="true">https://thevfxsupervisor.com/notes/pin-the-deliverable-not-the-recipe/</guid>
       <pubDate>Fri, 02 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Re-running an approved generative shot does not reliably give it back, and raising the resolution quietly re-frames it. Why the approved file is the asset, not the settings.</description>
+      <description>Re-running an approved generative shot does not reliably give it back, and raising the resolution quietly re-frames it. The approved file is the asset.</description>
     </item>
     <item>
-      <title>The ControlNet that was not broken</title>
+      <title>The ControlNet that did nothing, until I tried the sibling model</title>
       <link>https://thevfxsupervisor.com/notes/the-controlnet-that-was-not-broken/</link>
       <guid isPermaLink="true">https://thevfxsupervisor.com/notes/the-controlnet-that-was-not-broken/</guid>
       <pubDate>Wed, 23 Sep 2026 00:00:00 +0000</pubDate>
@@ -47,10 +47,10 @@
       <link>https://thevfxsupervisor.com/notes/every-gate-is-a-person/</link>
       <guid isPermaLink="true">https://thevfxsupervisor.com/notes/every-gate-is-a-person/</guid>
       <pubDate>Sat, 19 Sep 2026 00:00:00 +0000</pubDate>
-      <description>A generative video pipeline where the tracker is the state machine, a deterministic check can only refuse, and nothing ever self-approves. Drawn.</description>
+      <description>A generative video pipeline where the tracker is the state machine, a deterministic check can only refuse, and nothing approves itself.</description>
     </item>
     <item>
-      <title>Config in, coordination out: the shape of an agent fleet</title>
+      <title>Drawing your agent fleet shows you what you got wrong</title>
       <link>https://thevfxsupervisor.com/notes/config-in-coordination-out/</link>
       <guid isPermaLink="true">https://thevfxsupervisor.com/notes/config-in-coordination-out/</guid>
       <pubDate>Sat, 19 Sep 2026 00:00:00 +0000</pubDate>
@@ -68,42 +68,42 @@
       <link>https://thevfxsupervisor.com/notes/the-cheapest-message-is-the-one-nobody-sends/</link>
       <guid isPermaLink="true">https://thevfxsupervisor.com/notes/the-cheapest-message-is-the-one-nobody-sends/</guid>
       <pubDate>Wed, 19 Aug 2026 00:00:00 +0000</pubDate>
-      <description>A fleet of AI agents coordinating on the same work gets noisy fast, and the noise is billed. Why the fix is a systems change, not better instructions.</description>
+      <description>A fleet of AI agents on the same work gets noisy fast, and the noise is billed. The fix is changing the system, not asking nicely.</description>
     </item>
     <item>
-      <title>The eleven things I check</title>
-      <link>https://thevfxsupervisor.com/notes/the-eleven-things-i-check/</link>
-      <guid isPermaLink="true">https://thevfxsupervisor.com/notes/the-eleven-things-i-check/</guid>
-      <pubDate>Tue, 18 Aug 2026 00:00:00 +0000</pubDate>
-      <description>A post producer asked how you know a VFX shot looks real. Real is the wrong test. The tells a supervisor checks, from black point to lens characteristics.</description>
-    </item>
-    <item>
-      <title>The bad monitor</title>
+      <title>Check the finished shot on the worst screen in the building</title>
       <link>https://thevfxsupervisor.com/notes/the-bad-monitor/</link>
       <guid isPermaLink="true">https://thevfxsupervisor.com/notes/the-bad-monitor/</guid>
       <pubDate>Tue, 18 Aug 2026 00:00:00 +0000</pubDate>
       <description>A supervisor on Eastwood films learned a trick at ILM: check the finished shot on the worst screen in the building. Why comparison beats memory.</description>
     </item>
     <item>
-      <title>How a one-person VFX department orchestrates AI</title>
+      <title>"Does it look real" is the wrong question</title>
+      <link>https://thevfxsupervisor.com/notes/the-eleven-things-i-check/</link>
+      <guid isPermaLink="true">https://thevfxsupervisor.com/notes/the-eleven-things-i-check/</guid>
+      <pubDate>Tue, 18 Aug 2026 00:00:00 +0000</pubDate>
+      <description>A post producer asked how you know a VFX shot looks real. Real is the wrong test. The tells a supervisor checks, from black point to lens characteristics.</description>
+    </item>
+    <item>
+      <title>Automate the mechanical half, keep the judgment half</title>
       <link>https://thevfxsupervisor.com/notes/how-a-one-person-vfx-department-orchestrates-ai/</link>
       <guid isPermaLink="true">https://thevfxsupervisor.com/notes/how-a-one-person-vfx-department-orchestrates-ai/</guid>
       <pubDate>Mon, 13 Jul 2026 00:00:00 +0000</pubDate>
-      <description>The mechanical half automates. The judgment half stays with the supervisor. Notes on briefing an AI assistant with guardrails on a live production.</description>
+      <description>How I brief an AI assistant with guardrails on a live production, as a one-person VFX department.</description>
     </item>
     <item>
-      <title>Running several AI agents as one coordinated team</title>
+      <title>Several AI agents, one team, no server</title>
       <link>https://thevfxsupervisor.com/notes/running-ai-agents-as-a-coordinated-team/</link>
       <guid isPermaLink="true">https://thevfxsupervisor.com/notes/running-ai-agents-as-a-coordinated-team/</guid>
       <pubDate>Sun, 05 Jul 2026 00:00:00 +0000</pubDate>
       <description>A shared folder and a few JSON files let a fleet of AI agents work one production: handing off work, staying out of each other's way, across restarts.</description>
     </item>
     <item>
-      <title>Keeping a long-running AI agent in sync with its own rules</title>
+      <title>Notify always, load on demand</title>
       <link>https://thevfxsupervisor.com/notes/keeping-a-long-running-ai-agent-in-sync/</link>
       <guid isPermaLink="true">https://thevfxsupervisor.com/notes/keeping-a-long-running-ai-agent-in-sync/</guid>
       <pubDate>Sat, 04 Jul 2026 00:00:00 +0000</pubDate>
-      <description>An AI agent that runs for days works from the rulebook it read on day one. Updating it without restarting or drowning it: notify always, load on demand.</description>
+      <description>An AI agent that runs for days works from the rulebook it read on day one. How I update it without restarting or drowning it.</description>
     </item>
   </channel>
 </rss>

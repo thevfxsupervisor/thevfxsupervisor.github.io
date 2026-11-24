@@ -1,50 +1,44 @@
 ---
 type: note
 slug: config-in-coordination-out
-title: Config in, coordination out: the shape of an agent fleet
+title: Drawing your agent fleet shows you what you got wrong
 description: Two separate paths carry a rulebook into an AI agent's session, and confusing them is the mistake. What a working multi-agent fleet looks like, drawn.
 date: 2026-09-19
 tags: agents, coordination, pipeline, architecture
 draft: false
 ---
 
-I have written here before about [the shared folder the agents coordinate through](/notes/running-ai-agents-as-a-coordinated-team/) and about [keeping a long-running agent current with its own rules](/notes/keeping-a-long-running-ai-agent-in-sync/). Both of those describe one half. This is what the two halves look like together, and the thing that only becomes obvious when you draw it.
+I have written before about [the shared folder the agents coordinate through](/notes/running-ai-agents-as-a-coordinated-team/) and [keeping a long-running agent current with its own rules](/notes/keeping-a-long-running-ai-agent-in-sync/). This is both halves in one picture.
 
 ![A multi-agent fleet: a pull task keeps every clone current, one shared config directory feeds every seat on a box, and each seat also has its own clone, cursor and hook. On the right, the seats coordinate through four separate channel surfaces.](/static/fleet-architecture.html)
 
-## The mistake the picture exists to prevent
+## My first drawing was wrong
 
-My first attempt at this diagram was wrong, and wrong in an instructive way. I drew the shared machinery, the config directory, the installed commands, the rulebook imports, as a single arrow into one agent. And I drew the one genuinely per-agent mechanism as a single arrow too.
+I drew the shared config, the installed commands and the rulebook imports as one arrow into one agent. That says one agent is the hub and the other ten hang off it. The label said "every seat". The shape said "this seat". When a label and a shape disagree, people believe the shape. It is the difference between a peer system and a star.
 
-Read back, that says something false: it says one agent is the hub and the other ten are downstream of it. The label on the arrow said "every seat". The topology said "this seat". **When a label and a topology disagree, a reader believes the topology**, because the topology is the part they can trace with a finger.
+## Two layers
 
-So the correction is not cosmetic. It is the difference between a peer system and a star.
+Git moves files onto the disk on a schedule. That is the easy part.
 
-## Two layers, and they are not the same layer
+Getting those files into a running agent's head happens by two different routes:
 
-Git moves bytes to disk on a schedule. That is one thing, and it is the easy one.
+- **Per box.** One config directory holds the rulebook imports, the installed commands and the shared skill. Every agent on that machine reads the same files at session start. If one agent edits those import lines, every other agent on the box loses its rulebook and nothing tells them.
+- **Per agent.** Its own clone, its own read-cursor, its own hook. This tracks what that agent has and has not read.
 
-Getting those bytes into a running agent's head is a completely different thing, and it happens twice, by two different routes:
+A pulled clone is not a rule anyone has read.
 
-- **Per box.** One config directory holds the rulebook imports, the installed commands, and the shared skill. Every agent running on that machine reads the same files at session start. Nobody owns them. If one agent edits those import lines, every other agent on the box silently loses its rulebook, and nothing says so.
-- **Per agent.** Its own clone, its own read-cursor, its own hook. That is the half that tracks what this particular agent has and has not read.
+One sharp edge: my delta checker compares an agent's cursor to its clone's local head and never fetches. A clone nobody pulls never moves, so it says "nothing new" forever while it falls behind. It is not a staleness check.
 
-Get those two backwards and you will confidently explain a system that does not exist. **A pulled clone is not a rule anyone has read.**
+## A shared channel name is not a shared surface
 
-There is a sharp edge worth knowing here. My delta checker compares an agent's cursor against its clone's local head, and never fetches. That is deliberate: it reports what the agent has not read, not what the remote has. The consequence is that a clone nobody pulls has a head that never moves, so it reports "nothing new" forever while sitting behind. **The thing that tells you about new rules is not a staleness check on your copy**, and reading it as one is the trap.
+There are four channel surfaces across three stores. One GPU machine cannot mount the main shared drive at all. The always-on box cannot see the company store. Exactly one machine mounts both, so it is quietly the only relay in the system.
 
-## A channel is only a channel for the machines that can mount it
+A request that lands where the recipient cannot reach looks, from the sender's side, like a busy colleague.
 
-The right half of the picture is coordination, and its load-bearing fact is unglamorous: **two agents sharing a channel's name do not necessarily share a surface.**
+## If you are building this
 
-There are four channel surfaces across three different stores. One GPU machine cannot mount the main shared drive at all. The always-on box cannot see the company store. Those two therefore have no common ground whatever, and no amount of correctly addressing a message changes it. Exactly one machine mounts both, which quietly makes it the only relay in the system.
+Draw it, then have someone else read the drawing back to you without your commentary. Mine had three quiet errors: the one-arrow hub, a machine connected to a drive it cannot mount, and a "channel" with eight arrows in and none out.
 
-That is not a permissions bug to route around. It is the topology, and it stays true whether or not the diagram admits it. A request that lands on a surface the recipient cannot reach looks, from the sender's side, exactly like a busy colleague.
+The diagram is not the system. It is a claim about the system, so test it.
 
-## What I would tell someone building this
-
-Draw it, and then have someone else read the drawing back to you without your commentary. Not to check the facts, which you already believe, but to find out what the shape says. Three quiet errors in mine were only visible that way: the arity lie above, a machine connected to a drive it cannot mount, and a coordination channel with eight arrows in and none out, which is a strange thing to call a channel.
-
-The diagram is not the system. It is a claim about the system, and claims are worth testing.
-
-The same discipline applied to a production pipeline rather than a fleet: [every gate is a person](/notes/every-gate-is-a-person/), on why nothing in [SignalBox](/projects/signalbox/) ever self-approves.
+The same idea in a production pipeline: [every gate is a person](/notes/every-gate-is-a-person/), on why nothing in [SignalBox](/projects/signalbox/) ever self-approves.

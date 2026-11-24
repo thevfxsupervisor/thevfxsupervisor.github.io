@@ -14,14 +14,14 @@ if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&matchMedia('(prefers-color-sch
 document.documentElement.dataset.theme=t})();
 </script>
 <title>Pin the deliverable, not the recipe</title>
-<meta name="description" content="Re-running an approved generative shot does not reliably give it back, and raising the resolution quietly re-frames it. Why the approved file is the asset, not the settings.">
+<meta name="description" content="Re-running an approved generative shot does not reliably give it back, and raising the resolution quietly re-frames it. The approved file is the asset.">
 <link rel="icon" type="image/png" sizes="256x256" href="/static/favicon.png">
 <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
 <link rel="canonical" href="https://thevfxsupervisor.com/notes/pin-the-deliverable-not-the-recipe/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="the vfx supervisor">
 <meta property="og:title" content="Pin the deliverable, not the recipe">
-<meta property="og:description" content="Re-running an approved generative shot does not reliably give it back, and raising the resolution quietly re-frames it. Why the approved file is the asset, not the settings.">
+<meta property="og:description" content="Re-running an approved generative shot does not reliably give it back, and raising the resolution quietly re-frames it. The approved file is the asset.">
 <meta property="og:url" content="https://thevfxsupervisor.com/notes/pin-the-deliverable-not-the-recipe/">
 <meta property="og:image" content="https://thevfxsupervisor.com/static/og/default.png">
 <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@ document.documentElement.dataset.theme=t})();
 <meta property="og:image:alt" content="Pin the deliverable, not the recipe">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Pin the deliverable, not the recipe">
-<meta name="twitter:description" content="Re-running an approved generative shot does not reliably give it back, and raising the resolution quietly re-frames it. Why the approved file is the asset, not the settings.">
+<meta name="twitter:description" content="Re-running an approved generative shot does not reliably give it back, and raising the resolution quietly re-frames it. The approved file is the asset.">
 <meta name="twitter:image" content="https://thevfxsupervisor.com/static/og/default.png">
 <link rel="stylesheet" href="/static/style.css?v=9805a787">
   <link rel="alternate" type="application/rss+xml" title="the vfx supervisor" href="https://thevfxsupervisor.com/feed.xml">
@@ -66,13 +66,13 @@ document.documentElement.dataset.theme=t})();
 <hr class="rule">
 <section>
   <div class="wrap prose">
-    <p>In traditional VFX, if you keep the scene file you can re-render the shot. Generative pipelines inherit that assumption, and on our setup it was not reliably true.</p>
-<p><strong>Same settings, different picture.</strong> Two runs of an identical configuration came out identical in one GPU state and about 5 points of mean pixel difference apart in another. That retracted an earlier, stronger claim we had made that the lane was bit-for-bit deterministic. It also gave us something useful: 5 became the project's noise floor. Any effect smaller than that could not be told apart from nothing.</p>
-<p>The rule that came out of it is short. <strong>Pin the deliverable, not the recipe.</strong> When a person approves a frame, the approved file is the asset. The settings are the history of how you got there.</p>
-<p><strong>Higher resolution is not a neutral upgrade.</strong> The obvious way to improve quality is to render bigger. At native 1920 wide the model framed the subject wider than it did at 1280, with the same prompt and the same seed, on all four seeds we tried. Changing resolution changed the shot size, so a composition approved at one resolution can be invalidated by moving to the other.</p>
-<p>Rendering at 1280 and upscaling sidesteps the re-framing, and it came out sharper on our edge measure on all four seeds, and cost about 50 seconds a frame against 78 for native. On a 16 GB card, native 1920 was clean on eight of eight seeds; 2048 wide failed three times in eight. A setting that fails sometimes is worse than one that always fails, because every frame then needs a person to check it.</p>
-<p>Limits, stated so these are not over-quoted: stills only, one prompt, and frame-to-frame consistency of the upscale on moving images was not tested.</p>
-<p>For anyone budgeting a generative project, the point is not the numbers. It is that "we can always re-render it" needs to be tested on your setup before it goes in a schedule.</p>
+    <p>In traditional VFX, keep the scene file and you can re-render the shot. Generative pipelines inherit that assumption. On our setup it was not reliably true.</p>
+<p><strong>Same settings, different picture.</strong> Two runs of an identical configuration came out identical in one GPU state and about 5 points of mean pixel difference apart in another. That retracted an earlier claim of mine that the lane was bit-for-bit deterministic. It also gave us a noise floor: 5. Any effect smaller than that cannot be told from nothing.</p>
+<p>So: pin the deliverable, not the recipe. When a person approves a frame, the approved file is the asset. The settings are only the history of how you got there.</p>
+<p><strong>Higher resolution is not a neutral upgrade.</strong> At native 1920 wide the model framed the subject wider than at 1280, with the same prompt and seed, on all four seeds. Changing resolution changed the shot size. A composition approved at one resolution can be invalidated by moving to the other.</p>
+<p>Rendering at 1280 and upscaling avoids the re-framing. It was also sharper on our edge measure on all four seeds, at about 50 seconds a frame against 78 for native. On a 16 GB card, native 1920 was clean on eight of eight seeds. 2048 wide failed three times in eight. A setting that sometimes fails is worse than one that always fails, because every frame then needs a person to check it.</p>
+<p>Limits, so none of this gets over-quoted: stills only, one prompt, and I did not test frame-to-frame consistency of the upscale on moving images.</p>
+<p>If you are budgeting a generative project, the numbers are not the point. "We can always re-render it" needs testing on your setup before it goes in a schedule.</p>
   </div>
 </section>
 <section>
@@ -122,7 +122,7 @@ document.documentElement.dataset.theme=t})();
  "@context": "https://schema.org",
  "@type": "BlogPosting",
  "headline": "Pin the deliverable, not the recipe",
- "description": "Re-running an approved generative shot does not reliably give it back, and raising the resolution quietly re-frames it. Why the approved file is the asset, not the settings.",
+ "description": "Re-running an approved generative shot does not reliably give it back, and raising the resolution quietly re-frames it. The approved file is the asset.",
  "url": "https://thevfxsupervisor.com/notes/pin-the-deliverable-not-the-recipe/",
  "datePublished": "2026-10-02",
  "author": {
