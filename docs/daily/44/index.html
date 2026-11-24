@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow">
+<meta name="color-scheme" content="dark light">
+<script>
+/* Theme before first paint, so there is no flash of the wrong one. A saved choice wins;
+   otherwise follow the system. Contract shared with the Daily pages: data-theme on <html>,
+   localStorage key "theme", button.theme-toggle in the header. */
+(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark'}
+document.documentElement.dataset.theme=t})();
+</script>
+<title>#44: Studios want AI inside a controlled sandbox, and awards bodies want proof of human work</title>
+<meta name="description" content="Vendors and studios are working out where generative AI sits in a pipeline, while the Academy and a new certification mark draw lines around it.">
+<link rel="icon" type="image/svg+xml" href="/static/overscan/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/static/overscan/favicon-64.png">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<link rel="canonical" href="https://thevfxsupervisor.com/daily/44/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="the vfx supervisor">
+<meta property="og:title" content="#44: Studios want AI inside a controlled sandbox, and awards bodies want proof of human work">
+<meta property="og:description" content="Vendors and studios are working out where generative AI sits in a pipeline, while the Academy and a new certification mark draw lines around it.">
+<meta property="og:url" content="https://thevfxsupervisor.com/daily/44/">
+<meta property="og:image" content="https://thevfxsupervisor.com/static/og/default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="#44: Studios want AI inside a controlled sandbox, and awards bodies want proof of human work">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="#44: Studios want AI inside a controlled sandbox, and awards bodies want proof of human work">
+<meta name="twitter:description" content="Vendors and studios are working out where generative AI sits in a pipeline, while the Academy and a new certification mark draw lines around it.">
+<meta name="twitter:image" content="https://thevfxsupervisor.com/static/og/default.png">
+<link rel="stylesheet" href="/static/style.css?v=9805a787">
+  <link rel="alternate" type="application/rss+xml" title="the vfx supervisor" href="https://thevfxsupervisor.com/feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"the vfx supervisor","url":"https://thevfxsupervisor.com/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://thevfxsupervisor.com/#person", "name": "Geoffrey Hancock", "jobTitle": "VFX Supervisor and Producer", "url": "https://thevfxsupervisor.com/", "sameAs": ["https://www.imdb.com/name/nm0995883/", "https://github.com/thevfxsupervisor", "https://wangle.media/", "https://www.wangle.studio"], "award": ["VES Award, Outstanding Supporting Visual Effects in a Feature Motion Picture, Changeling (7th Annual VES Awards)", "VES nomination, Invictus (8th Annual VES Awards)", "Robert nomination, Skammerens datter II"], "worksFor": {"@type": "Organization", "name": "Wangle Media", "url": "https://wangle.media/"}, "homeLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": "Humlebaek", "addressCountry": "DK"}}, "knowsAbout": ["Visual effects", "VFX supervision", "VFX production", "VFX bidding and budgeting", "Shot breakdown", "Pipeline engineering", "Real-time and Unreal Engine production", "AI in visual effects", "Multi-vendor VFX delivery"], "knowsLanguage": ["en", "da"]}</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="logo" aria-hidden="true"></span><span class="brand-text">the vfx supervisor</span></a>
+    <nav>
+      <a href="/projects/" class="">Projects</a>
+      <a href="/daily/" class=" current">Daily</a>
+      <a href="/notes/" class="">Notes</a>
+      <a href="/about/" class="">About</a>
+      <a class="btn btn-a" href="/work-with-me/">Work with me</a>
+    </nav>
+    <a class="btn btn-a cta-mobile" href="/work-with-me/">Work with me</a>
+    <button class="theme-toggle" type="button" aria-label="Switch to light theme"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+<script>document.documentElement.className+=" dj-js";</script><link rel="stylesheet" href="/static/daily.css">
+<main class="daily">
+  <header class="daily-head">
+    <span class="daily-eyebrow">The VFX Supervisor Daily &middot; #44 &middot; <time datetime="2026-11-24">24 November 2026</time></span>
+    <h1>Studios want AI inside a controlled sandbox, and awards bodies want proof of human work</h1>
+    <div class="daily-lede"><p>Vendors and studios are working out where generative AI sits in a pipeline, while the Academy and a new certification mark draw lines around it. For anyone bidding, that suggests clients will ask for AI policy, provenance and human-credit answers up front. Worth having yours written down.</p></div>
+  </header>
+  
+  <section class="daily-ways" aria-labelledby="ways-h">
+    <h2 class="daily-label daily-section-h" id="ways-h">Ways to take this issue</h2>
+    <ul><li><a href="#issue"><span class="k">Email</span><span class="d">The stories, with what each one means</span></a></li><li><a href="#take-listen"><span class="k">Podcast</span><span class="d">Listen on the go</span></a></li><li><a href="#take-watch"><span class="k">Explainer video</span><span class="d">A few minutes on the week&#x27;s stories</span></a></li><li><a href="#take-short"><span class="k">Reel</span><span class="d">A 60-second vertical video</span></a></li><li><a href="#take-slides"><span class="k">Carousel</span><span class="d">Swipeable slides</span></a></li><li><a href="#take-picture"><span class="k">Infographic</span><span class="d">The whole issue on one image</span></a></li></ul>
+  </section>
+  <article class="daily-card" id="issue">
+    <div class="prose">
+<h3>What this means for you</h3>
+<p>Equity's UK collective AI protections for performers, and the push for the No Fakes Act in the US, mean bids involving digital doubles should price in consent and replica terms. [1, 2, 3] AI is arriving inside Avid, Adobe and Unreal as agents and generative models, so expect clients to ask what you can do faster, and check what the rights terms allow. [4, 5, 6, 7] Framestore's Hail Mary work grew from a six-week visualisation job into a year-long collaboration at Shepperton, so independents could pitch previs and virtual production as an embedded, longer engagement. [8, 9] A US federal film credit is gaining talk but faces an uphill lame-duck session, so do not build bids around it yet. [10, 11]</p>
+<ul><li>[1] <a href="https://www.c21media.net/news/union-equity-secures-uk-first-ai-protections-for-performers/">Union Equity secures UK-first AI protections for performers</a> · c21media.net</li><li>[2] <a href="https://foro3d.com/en/2026/noviembre/equity-y-pact-acuerdan-proteger-las-copias-digitales-de-los-actores-fr.html">Equity and Pact agree to protect actors digital copies against AI</a> · foro3d.com</li><li>[3] <a href="https://deadline.com/2026/11/bryan-lourd-ai-legislation-no-fakes-act-1237230979/">CAA’s Bryan Lourd Urges Congress To Pass AI Legislation To Protect Americans “Famous Or Not”</a> · deadline.com</li><li>[4] <a href="https://postperspective.com/avids-ready-to-play-brings-google-ai-models-to-media-composer/">Avid’s Ready to Play Brings Google AI Models to Media Composer</a> · postperspective.com</li><li>[5] <a href="https://www.awn.com/news/adobe-brings-ai-agents-after-effects-premiere-adobe-max-2026">Adobe Brings AI Agents to After Effects, Premiere at Adobe MAX 2026</a> · Animation World Network</li><li>[6] <a href="https://www.creativebloq.com/news/unreal-engine-5-9-divides-game-devs-with-an-ai-heavy-update">Unreal Engine 5.9 divides game devs with an AI-heavy update</a> · creativebloq.com/3d</li><li>[7] <a href="https://www.awn.com/news/adobe-and-disney-announce-multi-year-ai-alliance">Adobe and Disney Announce Multi-Year AI Alliance</a> · Animation World Network</li><li>[8] <a href="https://www.artofvfx.com/how-framestore-used-virtual-production-for-project-hail-mary/">How Framestore Used Virtual Production for Project Hail Mary</a> · artofvfx.com</li><li>[9] <a href="https://www.televisual.com/news/framestore-unifies-pre-production-under-sarah-cauchois/">Framestore unifies pre production under Sarah Cauchois</a> · televisual.com</li><li>[10] <a href="https://www.hollywoodreporter.com/business/business-news/trump-federal-film-tax-credit-gaining-momentum-1236755258/">Trump Says Federal Film Tax Credit Is Gaining Momentum</a> · hollywoodreporter.com</li><li>[11] <a href="https://variety.com/2026/film/news/trump-hasnt-commented-flight-shutdown-promoting-film-incentive-1236947426/">Amid Flight Halt, Trump Meets With Jon Voight to Talk U.S. Film Incentive: ‘Get This Done!’</a> · variety.com</li></ul>
+<h2>AI tools enter the pipeline, with guardrails</h2>
+<p>Two vendor moves and one studio-security talk point the same way: AI as an optional, contained layer. If you pitch AI-assisted work, a clear answer on data handling, licences and provenance is likely to become part of the bid. Cheaper base assets may squeeze low-end modelling rates, though that is interpretation.</p>
+<ul><li><a href="https://www.aswf.io/blog/building-studio-safe-ai-workflows-why-studios-need-a-sandbox-not-a-wall/">Building Studio-Safe AI Workflows: Why Studios Need a Sandbox, Not a Wall</a> · aswf.io <em>Gives you a ready checklist (sandbox, licences, provenance) to answer client security questions before they ask</em></li><li><a href="https://www.awn.com/news/maxon-plus-brings-opt-ai-cinema-4d-and-zbrush">Maxon Plus Brings Opt-In AI to Cinema 4D and ZBrush</a> · Animation World Network <em>Generated props and background models are now a paid, switch-off-able product, so expect clients to ask whether you use them</em></li><li><a href="https://www.creativebloq.com/news/every-3d-artist-should-have-an-ai-assistant-maxon-says-as-it-launches-new-tools-and-agentic-licences">Every 3D artist should have an AI assistant, Maxon says as it launches new tools and agentic licences</a> · creativebloq.com/3d <em>Headless agent licences for Cinema 4D could let a small team run routine tasks overnight on a second machine</em></li></ul>
+<h2>AI policy and human-made proof</h2>
+<p>Awards rules and certification are starting to separate human-made from generated work. That may affect what clients ask for in contracts and deliverables. It is early, and one ruling is under appeal, so treat it as a sign rather than settled policy.</p>
+<ul><li><a href="https://www.indiewire.com/news/breaking-news/ai-film-gods-dont-give-gifts-ineligible-oscars-1235230159/">AI Film ‘Gods Don’t Give Gifts’ Deemed Ineligible by Academy for Best Animated Feature Oscar</a> · indiewire.com <em>The Academy's human-craft test for animation suggests AI-heavy work may struggle to qualify, so check awards ambitions with clients early</em></li><li><a href="https://www.c21media.net/news/short-film-the-piano-becomes-first-animation-to-carry-human-made-mark/">Short film The Piano becomes first animation to carry Human Made Mark</a> · c21media.net <em>A no-AI certification now exists for animation, so a client may eventually ask you to declare or prove your process</em></li></ul>
+<h2>Baltic incentives and funding</h2>
+<p>Update: the panel adds detail on regional rebates and minority co-production rules, plus a new Estonian studio hub. Public funding is tight across the Baltics, so the rebates matter more than grants. Worth checking eligibility before pricing any work there.</p>
+<ul><li><a href="https://cineuropa.org/en/newsdetail/497720/">Baltic film bodies call for stronger funding as production ambitions grow - Black Nights 2026 – Industry@Tallinn &amp; Baltic Event</a> · cineuropa.org <em>Estonia's rebate of up to 40% and Lithuania's up to 30% could change where you place a service-heavy bid</em></li></ul>
+<h2>UK studio capacity</h2>
+<p>New stage space keeps being planned, but funding for this one is not yet committed.</p>
+<ul><li><a href="https://www.tvbeurope.com/production-post/isle-of-wights-medina-film-studios-project-gets-new-backing">Isle of Wight’s Medina Film Studios project gets new backing</a> · tvbeurope.com <em>Four planned stages in East Cowes could widen UK capacity, but only potential funding is mentioned, so watch rather than act</em></li></ul>
+<h2>Who did the work on current shows</h2>
+<p>These breakdowns show how big shows split work and how hybrid methods get sold. Useful for seeing which vendors and roles sit where, and for pitching practical-plus-digital approaches.</p>
+<ul><li><a href="https://beforesandafters.com/2026/11/24/showcasing-spidey-in-action/">Showcasing Spidey in action</a> · befores &amp; afters <em>Spider-Man: Brand New Day vendor split: SPI, Framestore, ILM</em></li><li><a href="https://beforesandafters.com/2026/11/23/a-visual-journey-through-the-miniatures-of-digger/">A visual journey through the miniatures of ‘Digger’</a> · befores &amp; afters <em>Miniature supervisor Simon Weisse pitched miniatures scanned into 3D with water done in CG, a hybrid you could offer on stylised jobs</em></li><li><a href="https://www.artofvfx.com/pressure-pfx-reveals-the-invisible-visual-effects-behind-the-wwii-drama/">Pressure: PFX Reveals the Invisible Visual Effects Behind the WWII Drama</a> · artofvfx.com <em>PFX's breakdown is a reference for how invisible crowd and environment extension gets shown off in a pitch reel</em></li></ul>
+<h3>What keeps coming up: the last 4 weeks</h3>
+<ul><li>AI (theme): 0 → 3 → 3 → 2 ↑, 6 items in 4 issues (23 Nov, 18 Nov, 12 Nov, 11 Nov). Latest: <a href="https://foro3d.com/en/2026/noviembre/equity-y-pact-acuerdan-proteger-las-copias-digitales-de-los-actores-fr.html">Equity and Pact agree to protect actors digital copies against AI</a></li><li>Donald Trump (person): 0 → 0 → 2 → 1 ↑, 3 items in 2 issues (22 Nov, 14 Nov). Latest: <a href="https://deadline.com/2026/11/bryan-lourd-ai-legislation-no-fakes-act-1237230979/">CAA’s Bryan Lourd Urges Congress To Pass AI Legislation To Protect Americans “Famous Or Not”</a></li><li>EDI Effetti Digitali Italiani (studio): 0 → 0 → 2 → 1 ↑, 3 items in 3 issues (20 Nov, 13 Nov, 12 Nov). Latest: <a href="https://www.artofvfx.com/ferine-edi-effetti-digitali-italiani-reveals-more-about-its-digital-panther/">Ferine: EDI Effetti Digitali Italiani Reveals More About Its Digital Panther</a></li><li>Framestore (studio): 2 → 2 → 4 → 1 ↓, 6 items in 5 issues (18 Nov, 17 Nov, 14 Nov, 11 Nov, 10 Nov). Latest: <a href="https://www.artofvfx.com/how-framestore-used-virtual-production-for-project-hail-mary/">How Framestore Used Virtual Production for Project Hail Mary</a></li><li>India (place): 0 → 0 → 1 → 1 ↑, 2 items in 2 issues (23 Nov, 11 Nov). Latest: <a href="https://variety.com/2026/film/markets-festivals/spain-coproductions-incentives-india-waves-film-bazaar-1236955634/">Spain Pitches Incentives, Crews and a 500 Million-Strong Spanish-Speaking Market to India at WAVES Film Bazaar</a></li></ul>
+    </div>
+  </article>
+  
+  <section class="daily-media" aria-labelledby="media-h">
+    <h2 id="media-h">This issue in other formats</h2>
+    <p class="daily-note">Every format here is made from this issue.</p>
+    <div class="daily-media-grid"><div class="daily-panel" id="take-listen" data-f="listen"><h3>Podcast</h3><img class="daily-art" src="listen-poster.webp" loading="lazy" decoding="async" alt="Podcast cover for this issue"><audio controls preload="none" src="https://newsletter-edge.thevfxsupervisor.workers.dev/pm/pm1.1.370.0hN04v0aYzGiVDIatDINhw"><a href="https://newsletter-edge.thevfxsupervisor.workers.dev/pm/pm1.1.370.0hN04v0aYzGiVDIatDINhw">Play the podcast</a></audio></div><div class="daily-panel" id="take-watch" data-f="watch"><h3>Explainer video</h3><video controls preload="metadata" playsinline poster="watch-poster.webp" src="https://newsletter-edge.thevfxsupervisor.workers.dev/pm/pm1.1.372.bizWGE0RkTj2vgJFN6IdAg#t=0.1"><a href="https://newsletter-edge.thevfxsupervisor.workers.dev/pm/pm1.1.372.bizWGE0RkTj2vgJFN6IdAg">Play the video</a></video></div><div class="daily-panel" id="take-short" data-f="short"><h3>Reel</h3><video class="daily-short" controls preload="metadata" playsinline poster="short-poster.webp" src="https://newsletter-edge.thevfxsupervisor.workers.dev/pm/pm1.1.374.zVWln55trRc84PMjkQJtOQ#t=0.1"><a href="https://newsletter-edge.thevfxsupervisor.workers.dev/pm/pm1.1.374.zVWln55trRc84PMjkQJtOQ">Play the video</a></video></div><div class="daily-panel" id="take-slides" data-f="slides"><h3>Carousel</h3><a class="daily-cover" href="slides.pdf"><img src="slides-cover.webp" loading="lazy" decoding="async" alt="Slides: 12 pages, tap to flip through"></a><p class="daily-note"><a href="slides.pdf">Open the carousel (PDF)</a></p></div><div class="daily-panel" id="take-picture" data-f="picture"><h3>Infographic</h3><a href="picture.webp"><img src="picture.webp" loading="lazy" decoding="async" alt="This issue as an infographic"></a><p class="daily-note">Tap the infographic to open it full size.</p></div></div>
+  </section>
+  
+  <section class="daily-join" id="join-daily-issue" aria-labelledby="join-daily-issue-h">
+    <h2 id="join-daily-issue-h">Get The VFX Supervisor Daily every morning, your way</h2>
+    <form class="join-form" method="post" action="https://newsletter-edge.thevfxsupervisor.workers.dev/join/vfx" accept-charset="utf-8">
+      <fieldset><legend class="daily-sr">Your format</legend><label class="daily-pick"><input type="radio" name="format" value="read" checked><span>Email</span></label><label class="daily-pick"><input type="radio" name="format" value="listen"><span>Podcast</span></label><label class="daily-pick"><input type="radio" name="format" value="watch"><span>Explainer video</span></label><label class="daily-pick"><input type="radio" name="format" value="short"><span>Reel</span></label><label class="daily-pick"><input type="radio" name="format" value="slides"><span>Carousel</span></label><label class="daily-pick"><input type="radio" name="format" value="picture"><span>Infographic</span></label></fieldset>
+      <div class="daily-row"><label class="daily-sr" for="join-daily-issue-email">Your email</label><input type="email" id="join-daily-issue-email" name="email" required maxlength="320" autocomplete="email" placeholder="you@studio.com"><button type="submit" class="daily-send">Send me the Daily</button></div>
+      <p class="daily-consent">Email me The VFX Supervisor Daily from Geoffrey Hancock each morning, in the format I picked, with the occasional note about his VFX updates. I can unsubscribe in one click from any email.</p>
+      <div class="daily-hp" aria-hidden="true"><label for="join-daily-issue-website">Leave this empty</label><input type="text" id="join-daily-issue-website" name="website" tabindex="-1" autocomplete="off"></div>
+      <input type="hidden" name="source" value="daily-issue">
+      <input type="hidden" name="consent" value="yes">
+      <input type="hidden" name="consent_version" value="vfx-daily-v2">
+      <div class="wl-status" role="status" aria-live="polite"></div>
+      <p class="daily-small">Email opens soon. I'll confirm by email before anything else, and nothing else arrives until you say yes. Until then, read every issue here or in <a href="/daily/feed.xml">RSS</a>. <a href="/privacy/">Privacy note</a>.</p>
+    </form>
+  </section>
+  <nav class="daily-nav" aria-label="More issues"><span><a href="/daily/43/">&larr; Earlier</a></span><span><a href="/daily/">All issues</a></span><span></span></nav>
+  <p class="daily-foot"><a href="/daily/feed.xml">RSS</a> &middot; <a href="/daily/feed.json">JSON Feed</a> &middot; Made with <a href="/longlens/">LongLens</a></p>
+</main>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="/" style="font-size:14px"><span class="logo" aria-hidden="true"></span>the vfx supervisor</a>
+    <nav>
+      <a href="/projects/">Projects</a>
+      <a href="/longlens/">LongLens</a>
+      <a href="/course/">Course</a>
+      <a href="/notes/">Notes</a>
+      <a href="/reel/">Reel</a>
+      <a href="/about/">About</a>
+      <a href="/work-with-me/">Work with me</a>
+      <a href="https://getlonglens.com/sign-in/">LongLens sign in</a>
+      <a href="https://wangle.media/">Wangle Media</a>
+      <a href="https://github.com/thevfxsupervisor">GitHub</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="mailto:geoff@thevfxsupervisor.com">Contact</a>
+    </nav>
+    <div class="mono">&copy; 2026 Geoffrey Hancock. All rights reserved. Open-source tools (Breakdown Studio, link-session) are MIT.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var each = function(list, fn){ Array.prototype.forEach.call(list, fn); };
+  /* The sign-up form: with no script the browser posts it and the app sends the visitor to
+     the thanks page. With script, the same urlencoded post goes by fetch (no preflight). */
+  var THANKS = "/daily/thanks/";
+  each(document.querySelectorAll('.join-form'), function(form){
+    var status = form.querySelector('.wl-status'), submit = form.querySelector('[type=submit]');
+    function say(msg, cls){ status.textContent = msg; status.className = 'wl-status ' + (cls || ''); }
+    form.addEventListener('submit', function(e){
+      if (!window.fetch || !window.URLSearchParams || !window.FormData) return;
+      e.preventDefault();
+      submit.disabled = true;
+      say('Saving...', 'info');
+      fetch(form.action, {method: 'POST', headers: {'Accept': 'application/json'},
+                          body: new URLSearchParams(new FormData(form))})
+        .then(function(r){ return r.json(); })
+        .then(function(d){
+          if (d && d.ok) { window.location.href = THANKS; return; }
+          var errs = (d && d.errors) || {}, msgs = Object.keys(errs).map(function(k){ return errs[k]; });
+          say(msgs.length ? msgs.join(' ') : ((d && d.message) || 'That did not save. Please try again.'), 'err');
+          submit.disabled = false;
+        })
+        .catch(function(){ form.submit(); });  /* no answer by script: post it the plain way */
+    });
+  });
+})();
+</script>
+<script>
+/* Theme switch. The label always names the action it will take. */
+(function(){
+  var root = document.documentElement, btn = document.querySelector('button.theme-toggle');
+  if (!btn) return;
+  function label(){ btn.setAttribute('aria-label', root.dataset.theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'); }
+  label();
+  btn.addEventListener('click', function(){
+    var t = root.dataset.theme === 'light' ? 'dark' : 'light';
+    root.dataset.theme = t; label();
+    try { localStorage.setItem('theme', t); } catch (e) {}
+  });
+  /* No saved choice yet: keep following the system if it changes while the page is open. */
+  if (window.matchMedia) {
+    var mq = matchMedia('(prefers-color-scheme: light)');
+    var follow = function(ev){ var saved = null; try { saved = localStorage.getItem('theme'); } catch (e) {}
+      if (saved !== 'light' && saved !== 'dark') { root.dataset.theme = ev.matches ? 'light' : 'dark'; label(); } };
+    if (mq.addEventListener) mq.addEventListener('change', follow); else if (mq.addListener) mq.addListener(follow);
+  }
+})();
+</script>
+<script>
+/* Image lightbox (diagrams, and the LongLens format strip's stills). The anchor already
+   opens the full-size file on its own, so this only enhances the click; with JS off
+   nothing is lost. Esc or a click closes it and focus returns to the link. */
+(function(){
+  var links = document.querySelectorAll('figure.diagram a.zoom, a.fmt-zoom');
+  if (!links.length) return;
+  var box = document.createElement('div');
+  box.className = 'lb';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  box.setAttribute('aria-label', 'Image viewer');
+  box.innerHTML = '<button class="lb-x" type="button" aria-label="Close">&times;</button><img alt="">';
+  for (var j = 0; j < links.length; j++) links[j].setAttribute('aria-haspopup', 'dialog');
+  document.body.appendChild(box);
+  var img = box.querySelector('img'), last = null;
+  function open(src, alt, from){
+    img.src = src; img.alt = alt || '';
+    box.classList.add('on');
+    document.documentElement.style.overflow = 'hidden';
+    last = from; box.querySelector('.lb-x').focus();
+  }
+  function close(){
+    box.classList.remove('on');
+    document.documentElement.style.overflow = '';
+    img.removeAttribute('src');
+    if (last) { last.focus(); last = null; }
+  }
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener('click', function(e){
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      e.preventDefault();
+      var im = this.querySelector('img');
+      open(this.getAttribute('href'), im ? im.getAttribute('alt') : '', this);
+    });
+  }
+  box.addEventListener('click', function(e){ if (e.target !== img || e.target === img) close(); });
+  document.addEventListener('keydown', function(e){
+    if (!box.classList.contains('on')) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'Tab') { e.preventDefault(); box.querySelector('.lb-x').focus(); }
+  });
+})();
+</script>
+</body>
+</html>
