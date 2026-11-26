@@ -13,23 +13,23 @@
 if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark'}
 document.documentElement.dataset.theme=t})();
 </script>
-<title>AI operations and delivery lead | Geoffrey Hancock</title>
-<meta name="description" content="I put AI to work inside real workflows: chosen for value, approved by people, and checked honestly. Three things I have built and run.">
+<title>AI operations | Geoffrey Hancock</title>
+<meta name="description" content="I get AI into real work, and I switch off the parts that do not pay. Three systems I have built and run, with the numbers.">
 <link rel="icon" type="image/png" sizes="256x256" href="/static/favicon.png">
 <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
 <link rel="canonical" href="https://thevfxsupervisor.com/ai-operations/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="the vfx supervisor">
-<meta property="og:title" content="AI operations and delivery lead | Geoffrey Hancock">
-<meta property="og:description" content="I put AI to work inside real workflows: chosen for value, approved by people, and checked honestly. Three things I have built and run.">
+<meta property="og:title" content="AI operations | Geoffrey Hancock">
+<meta property="og:description" content="I get AI into real work, and I switch off the parts that do not pay. Three systems I have built and run, with the numbers.">
 <meta property="og:url" content="https://thevfxsupervisor.com/ai-operations/">
 <meta property="og:image" content="https://thevfxsupervisor.com/static/og/default.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="AI operations and delivery lead | Geoffrey Hancock">
+<meta property="og:image:alt" content="AI operations | Geoffrey Hancock">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AI operations and delivery lead | Geoffrey Hancock">
-<meta name="twitter:description" content="I put AI to work inside real workflows: chosen for value, approved by people, and checked honestly. Three things I have built and run.">
+<meta name="twitter:title" content="AI operations | Geoffrey Hancock">
+<meta name="twitter:description" content="I get AI into real work, and I switch off the parts that do not pay. Three systems I have built and run, with the numbers.">
 <meta name="twitter:image" content="https://thevfxsupervisor.com/static/og/default.png">
 <link rel="stylesheet" href="/static/style.css?v=9805a787">
   <link rel="alternate" type="application/rss+xml" title="the vfx supervisor" href="https://thevfxsupervisor.com/feed.xml">
@@ -59,38 +59,39 @@ document.documentElement.dataset.theme=t})();
 
 <section class="hero">
   <div class="wrap">
-    <span class="eyebrow">AI operations and delivery lead</span>
-    <h1 style="margin-top:18px">I put AI to work inside real workflows: chosen for value, approved by people, and checked honestly.</h1>
+    <span class="eyebrow">AI operations</span>
+    <h1 style="margin-top:18px">I get AI into real work, and I switch off the parts that do not pay.</h1>
   </div>
 </section>
 <hr class="rule">
 <section>
   <div class="wrap prose">
-    <p>I have run creative production across many suppliers. Now I build AI into working systems, with a person signing off at every step and a record of what produced every result.</p>
+    <p>VFX supervisor and producer, based in Copenhagen, now running AI inside production work.</p>
+<p>I have run creative production across many suppliers. Now I build AI into the work itself: the machine does the mechanical part, and a named person makes every decision that matters.</p>
 <h2>What you get</h2>
-<ul><li>I find where AI really saves time, and I say no to the rest.</li><li>I build it into the tools your people already use, so nobody has to change how they work to use it.</li><li>Nothing goes out without a person approving it, and every output can be traced back to what made it.</li><li>I test my own checks, and I switch off the AI that does not earn its place.</li></ul>
+<ul><li>I find the few places AI pays, and kill the rest early.</li><li>I build it into the tools your people already use, so nobody has to change how they work to use it.</li><li>Every result has a named person behind it, and a record of what was sent to make it.</li><li>I test my checks against known answers, and I switched off an AI check that passed only 38% of correct work.</li></ul>
 <h2>Three things I have done</h2>
 <h3>1. An AI production system where every gate is a person</h3>
-<p><strong>Problem.</strong> An expensive, unreliable AI step had to fit into a team's existing tracker. No new tool to learn, and nothing allowed to approve itself.</p>
-<p><strong>What I did.</strong> Only a person's status change can trigger spend. The automatic check can refuse work but never approve it. Every output records what made it. I checked every model file against its publisher: 17 of 17 matched, 16 were cleared for commercial use, 1 was research-only and stayed out. A vision-model quality check passed only 38% of images that were correct, so I switched it off.</p>
-<p><strong>Result.</strong> A working loop that takes a reviewer's note back through the normal review. One person, one workstation, and I say so on the page.</p>
+<p><strong>Problem.</strong> An expensive, unreliable AI step had to fit into a team's existing tracker. No new tool to learn, and nothing allowed to pass itself.</p>
+<p><strong>What I did.</strong> The costly step only runs when a named person signs off in the tracker. The automatic check can refuse work but never pass it. Every output records what was sent to make it. I checked every AI model we ran was the genuine published file: 17 of 17 matched, 16 were under a permissive commercial licence, 1 was research-only and stayed out. An AI quality check passed only 38% of images that were correct, so I switched it off.</p>
+<figure><figure class="diagram"><a class="zoom" href="/static/signalbox-loop.svg" aria-label="Open the full-size diagram"><img src="/static/signalbox-loop.svg" alt="How SignalBox works: the tracker holds assets, shots and beats, SignalBox composes the picture, versions publish into the normal review, and a note returns a wedge of variations." loading="lazy"></a></figure></figure>
+<p><strong>Result.</strong> The quality check I switched off was failing good work; its replacement compares against a reference instead of asking a model's opinion. Built and run by one person on one workstation.</p>
 <p>Proof: <a href="/projects/signalbox/">the SignalBox case study</a>, <a href="/notes/every-gate-is-a-person/">Every gate is a person</a>, <a href="/notes/a-clean-licence-is-not-clean-provenance/">A clean licence is not clean provenance</a>, and <a href="https://github.com/thevfxsupervisor/signalbox">the code on GitHub</a>.</p>
-<h3>2. One feature film, five vendors, one clean delivery</h3>
-<p><strong>Problem.</strong> The effects on a feature film were split across five vendors. Shot lists changed through several re-cuts, and every bid, reference clip and status had to stay pinned to the right shot.</p>
-<p><strong>What I did.</strong> I ran the production office and the shot pipeline. I matched shots on more than the slate, kept an add-only delivery log, and built the weekly report from that log, so any past week could be re-derived. The errors we caught are written up in the case study.</p>
-<p><strong>Result.</strong> The shot list reached a clean final cut, and the film's effects were nominated for the Robert, the Danish film award.</p>
-<p>Proof: <a href="/projects/feature-vfx-shot-pipeline/">the shot pipeline case study</a>.</p>
-<h3>3. Cutting the cost of AI agents talking to each other</h3>
+<h3>2. One feature film, five vendors, a shot list that survived every re-cut</h3>
+<p><strong>Problem.</strong> The effects on a feature film were split across five vendors. The edit changed several times, and every bid, reference clip and status had to stay pinned to the right shot.</p>
+<p><strong>What I did.</strong> I ran the production office and the shot pipeline. AI agents did the mechanical work and cross-checked each other; every call and every send was mine. I matched shots on several identifiers, not one, so a renamed shot was never lost. I kept a delivery log nobody could edit after the fact, and built the weekly report from it, so any past week could be re-derived.</p>
+<p><strong>Result.</strong> The machine got 98% of slate reads (the label that names each shot) right first time, checked against nearly ten thousand human-verified reads, and a person still confirmed every one. On the final cut the update went in with no duplicate shots and no broken links.</p>
+<p>Proof: <a href="/projects/feature-vfx-shot-pipeline/">the shot pipeline case study</a> and <a href="/projects/feature-vfx-production-office/">the production office case study</a>.</p>
+<h3>3. Stopping AI agents from paying to talk to themselves</h3>
 <p><strong>Problem.</strong> Several AI agents sharing one piece of work spent about a fifth of a day's capacity on status chatter. No deliverable moved.</p>
-<p><strong>What I did.</strong> I changed the system, not the instructions. Status is read when someone wants it, not pushed to everyone. A file re-saved with no real change wakes nobody. An over-long message is refused when it is written.</p>
-<p><strong>Result.</strong> I released it as open source. It runs every day across Windows, macOS and Linux. I have no measured after-figure yet, and I will not invent one.</p>
+<p><strong>What I did.</strong> I changed the system, not the instructions. Status is read when someone wants it, not pushed to everyone. A file re-saved with no real change wakes nobody.</p>
+<p><strong>Result.</strong> An over-long message is now refused when it is written, not apologised for later. I released it as open source, and link-session runs every day across Windows, macOS and Linux.</p>
 <p>Proof: <a href="/projects/link-session/">the link-session case study</a>, <a href="/notes/the-cheapest-message-is-the-one-nobody-sends/">The cheapest message is the one nobody sends</a>, and <a href="https://github.com/thevfxsupervisor/link-session">the code on GitHub</a>.</p>
-<h2>How I work</h2>
-<p>Short notes, each one a rule I run by:</p>
-<ul><li><a href="/notes/every-gate-is-a-person/">Every gate is a person</a>: the yes always comes from a human.</li><li><a href="/notes/the-cheapest-message-is-the-one-nobody-sends/">The cheapest message is the one nobody sends</a>: coordination has a running cost.</li><li><a href="/notes/a-clean-licence-is-not-clean-provenance/">A clean licence is not clean provenance</a>: know what you are running, and what you can promise a client.</li><li><a href="/notes/running-ai-agents-as-a-coordinated-team/">Several AI agents, one team, no server</a>: keep the infrastructure small enough to trust.</li><li><a href="/notes/config-in-coordination-out/">Drawing your agent fleet shows you what you got wrong</a>: draw it before you defend it.</li></ul>
-<h2>Contact</h2>
-<p><a href="mailto:geoff@thevfxsupervisor.com">geoff@thevfxsupervisor.com</a></p>
-<p>I hold a VES Award for Changeling. The rest of my work is on <a href="/about/">the about page</a>.</p>
+<h2>More of how I work</h2>
+<ul><li><a href="/notes/running-ai-agents-as-a-coordinated-team/">Several AI agents, one team, no server</a>: keep the infrastructure small enough to trust.</li><li><a href="/notes/config-in-coordination-out/">Drawing your agent fleet shows you what you got wrong</a>: draw it before you defend it.</li></ul>
+<h2>Hiring for AI operations in Copenhagen?</h2>
+<p>I am open to AI operations roles. Email me and I'll walk you through any of these systems live: <a href="mailto:geoff@thevfxsupervisor.com">geoff@thevfxsupervisor.com</a></p>
+<p>I hold a VES Award for Changeling.</p>
   </div>
 </section>
 
