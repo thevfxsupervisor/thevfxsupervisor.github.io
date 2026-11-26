@@ -10,7 +10,7 @@ h1: I run AI that does real work, safely, and I publish the numbers to prove it.
 I'm Geoffrey Hancock. I run visual effects on films and television: outside companies, a set budget, a release date that does not move, and one person answerable for every result. I run AI the same way, and I am looking for an AI operations or delivery role in Copenhagen.
 
 - **98.0% right.** My software's AI read the label on each shot of a film, and gave the same answer as a person checking by hand on 98.0% of 9,188 reads.
-- **Weeks down to one afternoon.** A whole film's shot breakdown, built by software I wrote and released free.
+- **Weeks down to one afternoon.** A whole film's shot breakdown, built by software I designed with AI coding agents and released free.
 - **17 of 17** AI models checked against the maker's own published file before any of them ran.
 - **Every day,** I run a team of AI agents across Windows, macOS and Linux.
 
@@ -32,7 +32,7 @@ AI does the mechanical work. A named person makes every decision that matters, a
 
 **Problem.** A feature film's visual effects were split across five outside companies, and the film kept being re-edited. Every price, every reference clip and every status had to stay attached to the right shot through every change.
 
-**What I did.** I ran the production office and wrote the software that kept the shot list current. AI agents did the reading, the matching and the cross-checking. I made every call and sent every message. I matched each shot on several identifiers, so a renamed shot was never lost. I kept a delivery log nobody could edit afterwards and built the weekly report from it, so any past week can be rebuilt and checked.
+**What I did.** I ran the production office and built (with AI coding agents) the software that kept the shot list current. AI agents did the reading, the matching and the cross-checking. I made every call and sent every message. I matched each shot on several identifiers, so a renamed shot was never lost. I kept a delivery log nobody could edit afterwards and built the weekly report from it, so any past week can be rebuilt and checked.
 
 **Result.** 98.0%: the AI read the on-screen label that names each shot and matched the human-checked answer across 9,188 reads, and a person still confirmed every one. The final edit went in with no duplicate shots and no broken links. A breakdown that took weeks of hand-logging now builds in an afternoon. I released the software free as Breakdown Studio, with 494 automated test checks, all passing.
 
