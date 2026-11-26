@@ -2868,7 +2868,8 @@ def main():
     write_page("about", render_about())
     write_page("thanks", render_simple_page("thanks", robots="noindex, follow"))
     write_page("privacy", render_simple_page("privacy"))
-    write_page("work-with-me", render_work_with_me())
+    write_page("ai-operations", render_simple_page("ai-operations", robots="noindex, nofollow"))  # UNLISTED: not in nav, sitemap or related links
+    write_page("work-with-me",render_work_with_me())
     write_page("work-with-me/thanks", render_simple_page("work-with-me-thanks", robots="noindex, follow", path="work-with-me/thanks"))
     write_page("longlens", render_overscan())
     for old_rel, new_rel in OLD_OVERSCAN_REDIRECTS:
