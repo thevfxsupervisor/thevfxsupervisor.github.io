@@ -2,63 +2,74 @@
 type: page
 slug: ai-operations
 title: AI operations | Geoffrey Hancock
-description: I get AI into real work, and I switch off the parts that do not pay. Three systems I have built and run, with the numbers.
-eyebrow: AI operations
-h1: I get AI into real work, and I switch off the parts that do not pay.
+description: I run AI that does real work, safely, and I publish the numbers. 98.0% right across 9,188 human-checked reads, 17 of 17 AI models verified, a team of AI agents running every day.
+eyebrow: AI operations and delivery, Copenhagen
+h1: I run AI that does real work, safely, and I publish the numbers to prove it.
 ---
 
-VFX supervisor and producer, based in Copenhagen, now running AI inside production work.
+I'm Geoffrey Hancock. I run visual effects on films and television: outside companies, a set budget, a release date that does not move, and one person answerable for every result. I run AI the same way, and I am looking for an AI operations or delivery role in Copenhagen.
 
-I have run creative production across many suppliers. Now I build AI into the work itself: the machine does the mechanical part, and a named person makes every decision that matters.
+- **98.0% right.** My software's AI read the label on each shot of a film, and gave the same answer as a person checking by hand on 98.0% of 9,188 reads.
+- **Weeks down to one afternoon.** A whole film's shot breakdown, built by software I wrote and released free.
+- **17 of 17** AI models checked against the maker's own published file before any of them ran.
+- **Every day,** I run a team of AI agents across Windows, macOS and Linux.
 
-## What you get
+AI does the mechanical work. A named person makes every decision that matters, and I can show you the record.
 
-- I find the few places AI pays, and kill the rest early.
-- I build it into the tools your people already use, so nobody has to change how they work to use it.
-- Every result has a named person behind it, and a record of what was sent to make it.
-- I test my checks against known answers, and I switched off an AI check that passed only 38% of correct work.
+[Email me](mailto:geoff@thevfxsupervisor.com) · [See my code on GitHub](https://github.com/thevfxsupervisor)
 
-## Three things I have done
+## What I do on the job
 
-### 1. An AI production system where every gate is a person
+- **I kill AI that does not pay, early, my own included.** I switched off my own AI quality checker once I measured it failing good work.
+- **I build AI into the tools your people already use.** Nobody learns a new system.
+- **I put a named person behind every result,** and keep a record of what went in to make it.
+- **I measure AI against answers I already know** before anyone relies on it.
+- **I watch the bill.** When my AI agents spent a fifth of a day's AI capacity talking to each other, I changed the system instead of asking them to behave.
 
-**Problem.** An expensive, unreliable AI step had to fit into a team's existing tracker. No new tool to learn, and nothing allowed to pass itself.
+## Three systems I built and run
 
-**What I did.** The costly step only runs when a named person signs off in the tracker. The automatic check can refuse work but never pass it. Every output records what was sent to make it. I checked every AI model we ran was the genuine published file: 17 of 17 matched, 16 were under a permissive commercial licence, 1 was research-only and stayed out. An AI quality check passed only 38% of images that were correct, so I switched it off.
+### 1. Delivery: one feature film, five outside companies, and AI doing the legwork
 
-![How SignalBox works: the tracker holds assets, shots and beats, SignalBox composes the picture, versions publish into the normal review, and a note returns a wedge of variations.](/static/signalbox-loop.svg)
+**Problem.** A feature film's visual effects were split across five outside companies, and the film kept being re-edited. Every price, every reference clip and every status had to stay attached to the right shot through every change.
 
-**Result.** The quality check I switched off was failing good work; its replacement compares against a reference instead of asking a model's opinion. Built and run by one person on one workstation.
+**What I did.** I ran the production office and wrote the software that kept the shot list current. AI agents did the reading, the matching and the cross-checking. I made every call and sent every message. I matched each shot on several identifiers, so a renamed shot was never lost. I kept a delivery log nobody could edit afterwards and built the weekly report from it, so any past week can be rebuilt and checked.
 
-Proof: [the SignalBox case study](/projects/signalbox/), [Every gate is a person](/notes/every-gate-is-a-person/), [A clean licence is not clean provenance](/notes/a-clean-licence-is-not-clean-provenance/), and [the code on GitHub](https://github.com/thevfxsupervisor/signalbox).
+**Result.** 98.0%: the AI read the on-screen label that names each shot and matched the human-checked answer across 9,188 reads, and a person still confirmed every one. The final edit went in with no duplicate shots and no broken links. A breakdown that took weeks of hand-logging now builds in an afternoon. I released the software free as Breakdown Studio, with 494 automated test checks, all passing.
 
-### 2. One feature film, five vendors, a shot list that survived every re-cut
+See the work: [the shot pipeline case study](/projects/feature-vfx-shot-pipeline/), [the production office case study](/projects/feature-vfx-production-office/), and [Breakdown Studio on GitHub](https://github.com/thevfxsupervisor/breakdown-studio).
 
-**Problem.** The effects on a feature film were split across five vendors. The edit changed several times, and every bid, reference clip and status had to stay pinned to the right shot.
+### 2. Governance: the machine can say no, and only a person can say yes
 
-**What I did.** I ran the production office and the shot pipeline. AI agents did the mechanical work and cross-checked each other; every call and every send was mine. I matched shots on several identifiers, not one, so a renamed shot was never lost. I kept a delivery log nobody could edit after the fact, and built the weekly report from it, so any past week could be re-derived.
+**Problem.** AI image generation is expensive and unreliable. I needed it working inside a project tracker people already used, with no new tool to learn and no way for the AI to wave its own work through.
 
-**Result.** The machine got 98% of slate reads (the label that names each shot) right first time, checked against nearly ten thousand human-verified reads, and a person still confirmed every one. On the final cut the update went in with no duplicate shots and no broken links.
+**What I did.** The expensive step runs only when a named person signs off in the tracker. The automatic check can reject work and can never pass it. Every output keeps a record of what was sent to make it. Before any AI model ran, I verified it was the genuine published file: 17 of 17 matched. One carried a research-only licence, so I kept it out.
 
-Proof: [the shot pipeline case study](/projects/feature-vfx-shot-pipeline/) and [the production office case study](/projects/feature-vfx-production-office/).
+**Result.** 7 of 7: that is how the check I built scored on images I knew were correct, where the AI quality checker it replaced passed only 38%. I switched the AI checker off. The new check compares each image against an approved reference instead of asking a model for an opinion. The same inputs gave identical output in 4 of 4 repeat runs, so when two results differ, the difference is real. I built SignalBox and run it myself.
 
-### 3. Stopping AI agents from paying to talk to themselves
+See the work: [the SignalBox case study](/projects/signalbox/) and [the code on GitHub](https://github.com/thevfxsupervisor/signalbox). The two notes behind it: [why I switched the checker off](/notes/every-gate-is-a-person/) and [how I verified the models](/notes/a-clean-licence-is-not-clean-provenance/).
 
-**Problem.** Several AI agents sharing one piece of work spent about a fifth of a day's capacity on status chatter. No deliverable moved.
+### 3. Agent operations: I run a team of AI agents every day, and I fix what they waste
 
-**What I did.** I changed the system, not the instructions. Status is read when someone wants it, not pushed to everyone. A file re-saved with no real change wakes nobody.
+**Problem.** I run several AI agents on the same projects, on different machines. In one day they spent about a fifth of the day's capacity sending each other status updates. Not one deliverable moved.
 
-**Result.** An over-long message is now refused when it is written, not apologised for later. I released it as open source, and link-session runs every day across Windows, macOS and Linux.
+**What I did.** I changed the system instead of telling the agents to behave. An agent now looks up status when it needs it, and nobody broadcasts. Saving a file with no real change alerts nobody. A message over the size limit is rejected the moment it is written.
 
-Proof: [the link-session case study](/projects/link-session/), [The cheapest message is the one nobody sends](/notes/the-cheapest-message-is-the-one-nobody-sends/), and [the code on GitHub](https://github.com/thevfxsupervisor/link-session).
+**Result.** The limit is now enforced by the system. Before that it was a written rule, and the agent that wrote it broke it five times in one session. I released the coordination layer free as link-session, and it runs every day across Windows, macOS and Linux, on several projects at once.
 
-## More of how I work
+See the work: [the link-session case study](/projects/link-session/), [the code on GitHub](https://github.com/thevfxsupervisor/link-session), and [the day the agents talked instead of working](/notes/the-cheapest-message-is-the-one-nobody-sends/).
 
-- [Several AI agents, one team, no server](/notes/running-ai-agents-as-a-coordinated-team/): keep the infrastructure small enough to trust.
-- [Drawing your agent fleet shows you what you got wrong](/notes/config-in-coordination-out/): draw it before you defend it.
+## Why a film supervisor
 
-## Hiring for AI operations in Copenhagen?
+A film's visual effects are a delivery job: outside companies, a set budget, a release date that does not move, and one person who answers for every shot. I won a VES Award, the Visual Effects Society's award, for Changeling. AI operations is the same job with new workers: decide what is worth doing, split the work, check every result, and answer for what ships.
 
-I am open to AI operations roles. Email me and I'll walk you through any of these systems live: [geoff@thevfxsupervisor.com](mailto:geoff@thevfxsupervisor.com)
+## See any of these systems run live
 
-I hold a VES Award for Changeling.
+Pick one. I'll share my screen and run it for you, including the parts I switched off. Email [geoff@thevfxsupervisor.com](mailto:geoff@thevfxsupervisor.com).
+
+Based in Copenhagen and open to AI operations and delivery roles. Code: [github.com/thevfxsupervisor](https://github.com/thevfxsupervisor).
+
+## Go deeper
+
+- [Several AI agents, one team, no server](/notes/running-ai-agents-as-a-coordinated-team/): the whole coordination layer is a shared folder and a few small files.
+- [Notify always, load on demand](/notes/keeping-a-long-running-ai-agent-in-sync/): how I change the rules for an AI agent that has been running for days.
+- [One library from a shelf of old drives](/projects/storage-library/): every copy proven by its content before a single file was deleted.
