@@ -35,6 +35,13 @@ SITE_ROOT = "/"  # GitHub Pages USER site (thevfxsupervisor.github.io) serves at
 SITE_NAME = "the vfx supervisor"
 DOMAIN = "thevfxsupervisor.com"
 
+# Cloudflare Web Analytics: the SITE TOKEN from Cloudflare (Web Analytics > the site > Manage site,
+# the "token" inside the snippet). It is public by design (every visitor's browser sees it), so it
+# lives here. "" = no analytics script on any page. Cookieless: the beacon stores nothing in the
+# browser, so no consent banner. Every page made by render_shell gets it, the Daily included.
+ANALYTICS_TOKEN = ""
+ANALYTICS_BEACON = "https://static.cloudflareinsights.com/beacon.min.js"
+
 BASE_TEMPLATE = (TEMPLATES_DIR / "base.html").read_text(encoding="utf-8")
 # Content-hash of the stylesheet, appended to its URL so browsers refetch it whenever it changes
 # (otherwise a cached style.css shows stale styling, e.g. an old text alignment, after a deploy).
@@ -747,7 +754,33 @@ def render_shell(title, description, content_html, nav_active=None, extra_script
         html_out = html_out.replace("{{NAV_%s}}" % key.upper(), cls)
     html_out = html_out.replace("{{EXTRA_SCRIPT}}", extra_script)
     html_out = html_out.replace("{{CONTENT}}", content_html)
-    return html_out
+    return with_analytics(html_out)
+
+
+ANALYTICS_TOKEN_RE = re.compile(r"[0-9a-f]{32}")
+
+
+def analytics_tag(token=None):
+    """The Cloudflare Web Analytics beacon for ``token`` (default ANALYTICS_TOKEN), or "" when it
+    is unset. A value that is not a Cloudflare site token (32 hex characters) stops the build
+    rather than putting something odd on every page."""
+    token = (ANALYTICS_TOKEN if token is None else token).strip()
+    if not token:
+        return ""
+    if not ANALYTICS_TOKEN_RE.fullmatch(token):
+        raise SystemExit("ANALYTICS_TOKEN must be the 32-character site token from Cloudflare.")
+    return (f'<script type="module" src="{ANALYTICS_BEACON}" '
+            f"data-cf-beacon='{{\"token\": \"{token}\"}}'></script>")
+
+
+def with_analytics(html_out, token=None):
+    """``html_out`` with the beacon just before </body>; unchanged when the token is unset or the
+    page already carries a beacon (never two on one page)."""
+    tag = analytics_tag(token)
+    if not tag or ANALYTICS_BEACON in html_out or "</body>" not in html_out:
+        return html_out
+    i = html_out.rfind("</body>")
+    return html_out[:i] + tag + "\n" + html_out[i:]
 
 
 REEL_ID = "1220476123"
