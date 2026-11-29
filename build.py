@@ -2132,6 +2132,7 @@ DAILY_JOIN_VERSION = 'vfx-daily-v2'
 DAILY_JOIN_CONSENT = 'Email me The VFX Supervisor Daily from Geoffrey Hancock each morning, in the format I picked, with the occasional note about his VFX updates. I can unsubscribe in one click from any email.'
 DAILY_SLIDES = True
 DAILY_SHORT = True
+DAILY_ANALYTICS_TOKEN = ''
 DAILY_CSS = """
 @font-face{font-family:"EB Garamond";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/eb-garamond-600-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/ibm-plex-sans-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -2562,7 +2563,23 @@ def _daily_shell(title, description, content, canonical_path, script="", robots=
         kw["extra_script"] = script
     if robots:
         kw["robots"] = robots
-    return render_shell(title, description, content, **kw)
+    return _daily_analytics(render_shell(title, description, content, **kw))
+
+
+DAILY_BEACON = "https://static.cloudflareinsights.com/beacon.min.js"
+
+
+def _daily_analytics(html_out):
+    """The page with the newsletter's Cloudflare Web Analytics beacon (cookieless) just before
+    </body>, when DAILY_ANALYTICS_TOKEN is set; unchanged when it is not, or when the site's own
+    render_shell already put a beacon on the page (never two)."""
+    token = globals().get("DAILY_ANALYTICS_TOKEN", "")
+    if not token or DAILY_BEACON in html_out or "</body>" not in html_out:
+        return html_out
+    tag = (f'<script type="module" src="{DAILY_BEACON}" '
+           f"data-cf-beacon='{{\"token\": \"{token}\"}}'></script>")
+    i = html_out.rfind("</body>")
+    return html_out[:i] + tag + "\n" + html_out[i:]
 
 
 def render_daily_thanks():
