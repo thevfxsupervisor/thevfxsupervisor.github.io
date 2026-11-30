@@ -4,14 +4,14 @@ slug: ai-operations
 title: AI product and operations | Geoffrey Hancock
 description: VFX supervisor and studio co-owner who now builds and runs AI: LongLens, a customer-facing AI product, and a team of AI agents working every day. Copenhagen.
 eyebrow: AI product, operations and solutions, Copenhagen
-h1: I spent 20 years trading quality against cost, speed and trust in film. Now I build and run AI the same way.
+h1: 20 years trading quality against cost, speed and trust in film, now in AI.
 ---
 
-Film VFX is a customer business on technology that changes every year. As a VFX supervisor and studio co-owner I have done the AI product job, in another industry.
+As a VFX supervisor and studio co-owner I have already done the same job, in another industry: weigh what customers need against what the technology can do and what the business can afford.
 
 - **LongLens, an AI product I built and run.** It writes newsletters for businesses under their own name, and publishes my own VFX newsletter most mornings.
 - **20 years of film VFX.** A VES Award for Changeling, and teams of 10 to 100 hired and led.
-- **AI agents run part of my business every day,** with a person signing off anything sent in my name.
+- **AI agents run part of my business every day,** and nothing reaches a customer unless I have signed off the message or its template.
 
 [Email me for a live demo](mailto:geoff@thevfxsupervisor.com) · [See my code on GitHub](https://github.com/thevfxsupervisor)
 
@@ -25,7 +25,7 @@ On every shot a VFX supervisor trades image quality against render time, budget,
 
 ## AI agents at work every day
 
-My agents prepare sales briefings, research, cash-flow reports and inbox sorting, and run LongLens. Each gets only what its job needs. When their memory grew too big, I moved it into a searchable store. Rules in code stop risky actions before they run. Now I'm building digital colleagues for a small business: AI agents that each hold a job role. [How my agents work as a team](/projects/link-session/).
+My agents prepare sales briefings, research, cash-flow reports and inbox sorting, and run LongLens. Each gets only what its job needs (context engineering). When their memory grew too big, I moved it into a store they search by meaning (embeddings with retrieval, RAG). Rules in code stop risky actions before they run (guardrails). Nothing reaches a customer unless I have signed off the message or its template. Now I'm building digital colleagues for a small business: AI agents that each hold a job role. [How my agents work as a team](/projects/link-session/).
 
 ## See one run live
 
