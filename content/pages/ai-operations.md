@@ -2,7 +2,7 @@
 type: page
 slug: ai-operations
 title: AI product and operations | Geoffrey Hancock
-description: VFX supervisor and studio co-owner who now builds and runs AI: LongLens, a customer-facing AI product, and a team of AI agents working every day. Copenhagen.
+description: VFX supervisor and studio co-owner who now builds and runs AI: LongLens, an AI product I built and run, and a team of AI agents working every day. Copenhagen.
 eyebrow: AI product, operations and solutions, Copenhagen
 h1: 20 years balancing quality against cost, speed and trust in film. Now I do it in AI.
 ---
@@ -19,11 +19,13 @@ As a VFX supervisor and studio co-owner I have already done the same job in anot
 
 A business owner changes any line of their newsletter by typing what they want, or replies "more on the new rules" and the next issue covers them. Before anything is published, a check compares every job title, award and number with the original story, to catch facts the AI made up. [See LongLens](/longlens/).
 
-**I know when AI is not the answer.** I tested an AI image check against answers I already knew; it was wrong too often, so I replaced it with plain software that never guesses.
-
 ## The same trade-offs, first in film
 
-On every shot a VFX supervisor trades image quality against render time, budget, schedule and the client's trust. In AI the same trade-off is accuracy, speed, cost, scale and user trust. I have co-owned the studio Wangle Media since 2020, deciding what we sell and what is worth building, and I work in 3D in Maya, Rhino (CAD) and Unreal Engine. Software I designed with AI coding agents cut weeks of logging a film's shots to an afternoon: [Breakdown Studio](/projects/breakdown-studio/).
+On every shot a VFX supervisor trades image quality against render time, budget, schedule and the client's trust. In AI the same trade-off is accuracy, speed, cost, scale and user trust.
+
+**I know when AI is not the answer.** I tested an AI image check against answers I already knew; it was wrong too often, so I replaced it with plain software that never guesses.
+
+I have co-owned the studio Wangle Media since 2020, deciding what we sell and what is worth building, and I work in 3D in Maya, Rhino (CAD) and Unreal Engine. Software I designed with AI coding agents cut weeks of logging a film's shots to an afternoon: [Breakdown Studio](/projects/breakdown-studio/).
 
 ## AI agents at work every day
 
