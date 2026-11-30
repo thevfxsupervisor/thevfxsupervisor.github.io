@@ -2,15 +2,15 @@
 type: page
 slug: ai-operations
 title: AI product and operations | Geoffrey Hancock
-description: VFX supervisor and studio co-owner who builds and runs AI: LongLens, an AI product for businesses, and a team of AI agents working every day. Copenhagen.
+description: Film visual effects supervisor and studio co-owner who builds and runs AI: LongLens, an AI product for businesses, and a team of AI agents working every day. Copenhagen.
 eyebrow: AI product, operations and solutions, Copenhagen
 h1: 20 years balancing quality against cost, speed and trust in film. Now I do it in AI.
 ---
 
-For 20 years as a VFX supervisor and studio co-owner, my work has been weighing what customers need against what the technology can do and what the business can afford.
+For 20 years as a film visual effects (VFX) supervisor and studio co-owner, my work has been weighing what customers need against what the technology can do and what the business can afford.
 
 - **LongLens, an AI product I built and run.** It writes a daily newsletter on a business's field, under that business's own name, and checks every title, award and number against the source before it publishes.
-- **A Visual Effects Society (VES) Award for Changeling,** and film VFX teams of 10 to 100 hired and led.
+- **A Visual Effects Society (VES) Award for Changeling,** and film visual effects teams of 10 to 100 hired and led.
 - **AI agents do my sales research, cash-flow reports and inbox sorting every day,** inside guardrails that stop risky actions before they run.
 
 [Email me for a live demo](mailto:geoff@thevfxsupervisor.com) · [See my code on GitHub](https://github.com/thevfxsupervisor)
@@ -21,7 +21,7 @@ A business owner changes any line of their newsletter by typing what they want, 
 
 ## The same trade-offs, first in film
 
-On every shot a VFX supervisor trades image quality against render time, budget, schedule and the client's trust. In AI the same trade-off is accuracy, speed, cost, scale and user trust.
+On every shot a visual effects supervisor trades image quality against render time, budget, schedule and the client's trust. In AI the same trade-off is accuracy, speed, cost, scale and user trust.
 
 **I know when AI is not the answer.** I tested an AI image check against answers I already knew; it was wrong too often, so I replaced it with plain software that never guesses.
 
