@@ -4,20 +4,22 @@ slug: ai-operations
 title: AI product and operations | Geoffrey Hancock
 description: VFX supervisor and studio co-owner who now builds and runs AI: LongLens, a customer-facing AI product, and a team of AI agents working every day. Copenhagen.
 eyebrow: AI product, operations and solutions, Copenhagen
-h1: 20 years trading quality against cost, speed and trust in film, now in AI.
+h1: 20 years balancing quality against cost, speed and trust in film. Now I do it in AI.
 ---
 
-As a VFX supervisor and studio co-owner I have already done the same job, in another industry: weigh what customers need against what the technology can do and what the business can afford.
+As a VFX supervisor and studio co-owner I have already done the same job in another industry: weigh what customers need against what the technology can do and what the business can afford.
 
-- **LongLens, an AI product I built and run.** It writes newsletters for businesses under their own name, and publishes my own VFX newsletter most mornings.
-- **20 years of film VFX.** A VES Award for Changeling, and teams of 10 to 100 hired and led.
-- **AI agents run part of my business every day,** and nothing reaches a customer unless I have signed off the message or its template.
+- **LongLens, an AI product I built and run.** It writes a daily newsletter on a business's field, under that business's own name, and checks every title, award and number against the source before it publishes.
+- **A Visual Effects Society (VES) Award for Changeling,** and film VFX teams of 10 to 100 hired and led.
+- **AI agents do my sales research, cash-flow reports and inbox sorting every day,** and none can reach a customer unless I have signed off the message or its template.
 
 [Email me for a live demo](mailto:geoff@thevfxsupervisor.com) · [See my code on GitHub](https://github.com/thevfxsupervisor)
 
 ## LongLens: customers steer it in plain words
 
-Owners change any line by typing, or reply "more on the new rules" and the next issue follows. Before anything is published, a check compares every job title, award and number with the original story, so LongLens does not invent facts. [See LongLens](/longlens/).
+A business owner changes any line of their newsletter by typing what they want, or replies "more on the new rules" and the next issue covers them. Before anything is published, a check compares every job title, award and number with the original story, to catch facts the AI made up. [See LongLens](/longlens/).
+
+**I know when AI is not the answer.** I tested an AI image check against answers I already knew; it was wrong too often, so I replaced it with plain software that never guesses.
 
 ## The same trade-offs, first in film
 
@@ -25,7 +27,7 @@ On every shot a VFX supervisor trades image quality against render time, budget,
 
 ## AI agents at work every day
 
-My agents prepare sales briefings, research, cash-flow reports and inbox sorting, and run LongLens. Each gets only what its job needs (context engineering). When their memory grew too big, I moved it into a store they search by meaning (embeddings with retrieval, RAG). Rules in code stop risky actions before they run (guardrails). Nothing reaches a customer unless I have signed off the message or its template. Now I'm building digital colleagues for a small business: AI agents that each hold a job role. [How my agents work as a team](/projects/link-session/).
+My agents prepare sales briefings, research and cash-flow reports, sort my inbox, and run LongLens. Each gets only what its job needs (context engineering). When their memory grew too big, I moved it into a store they search by meaning (embeddings with retrieval, RAG). Rules in code stop risky actions before they run (guardrails). Now I'm building digital colleagues for a small business: AI agents that each hold a job role. [How my agents work as a team](/projects/link-session/).
 
 ## See one run live
 
