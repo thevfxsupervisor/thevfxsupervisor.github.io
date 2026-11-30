@@ -11,7 +11,7 @@ As a VFX supervisor and studio co-owner I have already done the same job in anot
 
 - **LongLens, an AI product I built and run.** It writes a daily newsletter on a business's field, under that business's own name, and checks every title, award and number against the source before it publishes.
 - **A Visual Effects Society (VES) Award for Changeling,** and film VFX teams of 10 to 100 hired and led.
-- **AI agents do my sales research, cash-flow reports and inbox sorting every day,** and none can reach a customer unless I have signed off the message or its template.
+- **AI agents do my sales research, cash-flow reports and inbox sorting every day,** inside guardrails that stop risky actions before they run.
 
 [Email me for a live demo](mailto:geoff@thevfxsupervisor.com) · [See my code on GitHub](https://github.com/thevfxsupervisor)
 
