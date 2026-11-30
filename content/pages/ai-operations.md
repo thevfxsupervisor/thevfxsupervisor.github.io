@@ -7,7 +7,7 @@ eyebrow: AI product, operations and solutions, Copenhagen
 h1: 20 years balancing quality against cost, speed and trust in film. Now I do it in AI.
 ---
 
-As a VFX supervisor and studio co-owner I have already done the same job in another industry: weigh what customers need against what the technology can do and what the business can afford.
+For 20 years as a VFX supervisor and studio co-owner, my work has been weighing what customers need against what the technology can do and what the business can afford.
 
 - **LongLens, an AI product I built and run.** It writes a daily newsletter on a business's field, under that business's own name, and checks every title, award and number against the source before it publishes.
 - **A Visual Effects Society (VES) Award for Changeling,** and film VFX teams of 10 to 100 hired and led.
