@@ -2,7 +2,7 @@
 type: page
 slug: ai-operations
 title: AI product and operations | Geoffrey Hancock
-description: VFX supervisor and studio co-owner who now builds and runs AI: LongLens, an AI product I built and run, and a team of AI agents working every day. Copenhagen.
+description: VFX supervisor and studio co-owner who builds and runs AI: LongLens, an AI product for businesses, and a team of AI agents working every day. Copenhagen.
 eyebrow: AI product, operations and solutions, Copenhagen
 h1: 20 years balancing quality against cost, speed and trust in film. Now I do it in AI.
 ---
