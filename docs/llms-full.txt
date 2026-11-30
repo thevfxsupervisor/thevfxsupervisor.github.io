@@ -80,7 +80,7 @@ Proof in production
 The pipeline is regression-tested against a real feature in active production: multiple successive cuts, thousands of operator-verified slate reads, and a producer-approved master match as ground truth.
 
 Down from weeks of hand-logging (1 afternoon): A full-film breakdown, half-thrown-away on every re-cut, now runs in one pass and updates itself.
-Unit tests, all green (498): Frame math, slate grammar, boundary repair, and the matching algorithm's uniqueness invariants, all covered.
+Unit test checks, all passing (494): Frame math, slate grammar, boundary repair, and the matching algorithm's uniqueness invariants, all covered.
 Validated, not simulated (1 production): Every module regression-tested against the operator-verified breakdown of a feature film in active production.
 Open source, live now (MIT): Running today, with a roadmap folding the cross-cut intelligence proven on that production into the public tool.
 

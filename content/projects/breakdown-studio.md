@@ -42,7 +42,7 @@ The pipeline is regression-tested against a real feature in active production: m
 ### 1 afternoon::Down from weeks of hand-logging
 A full-film breakdown, half-thrown-away on every re-cut, now runs in one pass and updates itself.
 
-### 498::Unit tests, all green
+### 494::Unit test checks, all passing
 Frame math, slate grammar, boundary repair, and the matching algorithm's uniqueness invariants, all covered.
 
 ### 1 production::Validated, not simulated
