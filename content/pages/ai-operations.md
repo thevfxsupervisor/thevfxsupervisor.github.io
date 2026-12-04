@@ -19,17 +19,13 @@ I am Geoffrey Hancock, an AI product builder and a film visual effects (VFX) sup
 
 ### LongLens, a newsletter, podcast and video studio that checks its own work
 
-LongLens watches the news feeds, web pages, YouTube channels and forums a business names, keeps only what is new, and writes an issue that opens each story with what it means for the reader, linked back to the original.
+LongLens watches the sources a business names, keeps only what is new, and writes a daily issue that says what each story means for the reader.
 
-**One issue, every format.** From that one issue LongLens produces the email, a web page, a podcast episode on its own feed, a narrated explainer video, a vertical reel and a one-picture summary, so the business's audience can read it, hear it or watch it. If Google's NotebookLM fails to deliver the reel after three tries, LongLens builds one itself: a local voice reads the issue's own sentences, and speech recognition times every caption to the word.
+**One issue, every format.** Email, web page, podcast, narrated video, vertical reel and a one-picture summary, all made from the same issue. Readers pick the one they want.
 
-**LongLens checks its own work.** Before anything is published, LongLens checks every name, credit and figure, and words like "may" and "up to", against the original story, and rewrites or drops any sentence that fails. Then it checks the media too: speech recognition transcribes each podcast and video, OCR reads the words on screen, and every claim is compared with the issue. A piece that fails is remade, carries a correction, or never goes out. When I heard the AI podcast hosts read their instructions aloud on air, I built a guard that catches it.
+**It checks its own work.** Every name and figure is checked against the source before anything goes out, and speech recognition and OCR check the podcasts and videos too. A piece that fails is remade or never ships.
 
-**Steered by a reply.** The owner answers any issue in plain words, "less about X, add this site", and LongLens makes the change and confirms it by email. Replies from anyone else are kept aside and never acted on.
-
-**Posted for you.** Once the issue's web page is live, LongLens posts the explainer and the reel to YouTube with the sound levelled, and the reel to Instagram.
-
-**How it is built.** Python services on a Linux machine I run, waking every 10 minutes to fetch, write, check and publish. Every run records its AI spend against a cap. A deploy stops the schedule, runs the full test suite and backs up the database before anything changes. A nightly encrypted backup runs on its own, every commit is scanned for leaked keys, and the machine has no public address.
+**It runs itself.** Python services on a Linux machine I run fetch, write, check and publish every 10 minutes, inside a spending cap, with tests and a backup on every deploy.
 
 [getlonglens.com](https://getlonglens.com) · [More about LongLens](/longlens/)
 
