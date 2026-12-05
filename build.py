@@ -981,7 +981,7 @@ def render_reel():
         "<h2>Animation reel</h2>",
         '<h2>Animation reel</h2>\n<div id="anim-reel" class="anim-stage">' + anim_facade() + '</div>', 1)
     alt = ("Shots from the reel: Changeling, Cloud Atlas, Invictus, Atlantic Crossing, "
-           "J. Edgar, Argo, Adventures of Ayuma, BRIO Flora and Kia EV9")
+           "J. Edgar, Argo, Night at the Museum, BRIO Flora and Kia EV9")
 
     video_ld = reel_video_ld(fm) + "\n</script>\n" + '<script type="application/ld+json">\n' + anim_video_ld()
 

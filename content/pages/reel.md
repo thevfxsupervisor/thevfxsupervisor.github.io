@@ -35,6 +35,7 @@ final_secondary_href: /work-with-me/#record
 - [0:33](https://vimeo.com/1220476123#t=33s) **Twilight**, VFX Supervisor. The storm in the forest clearing. I supervised the shot.
 - [0:34](https://vimeo.com/1220476123#t=34s) **I, Robot**, CG Supervisor. The robot machinery. I was CG supervisor and worked on the robot design.
 - [0:36](https://vimeo.com/1220476123#t=36s) **Pandora**, Creative Director at Wangle, Pandora's animation vendor. The diamond ring.
+- [0:38](https://vimeo.com/1220476123#t=38s) **Night at the Museum**, CG Supervisor. The Anubis guards in the museum hall.
 - [0:40](https://vimeo.com/1220476123#t=40s) **Barzakh**, VFX Producer. The couple on the rock among the red roots. I built and ran an international creative hub for the VFX.
 - [0:41](https://vimeo.com/1220476123#t=41s) **Adventures of Ayuma**, Production Designer and VFX Supervisor. The lightning. I created the world and its miniature look.
 - [0:42](https://vimeo.com/1220476123#t=42s) **Adventures of Ayuma**, Production Designer and VFX Supervisor. The deer and the winged horse. Same world, same look.
