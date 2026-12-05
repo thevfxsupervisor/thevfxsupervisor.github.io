@@ -1075,9 +1075,6 @@ def render_home():
     # that proves it, and the whole item links there. Change a figure here only after the
     # source page changes.
     proofs = [
-        ("Changeling, Invictus, Argo, Cloud Atlas.",
-         "I have supervised visual effects on films directed by Clint Eastwood, the Wachowskis and Ben Affleck.",
-         "Credits and awards", SITE_ROOT + "about/"),
         ("Weeks of shot logging, done in an afternoon.",
          "Breakdown Studio, my open-source tool, reads every clapperboard in a film's edit. Checked against 9,188 reads a person made by hand on a feature film, it was right 98% of the time.",
          "Breakdown Studio", SITE_ROOT + "projects/breakdown-studio/"),
@@ -1109,12 +1106,13 @@ def render_home():
   <div class="wrap">
     {reel_facade('Nine shots from the reel of Geoffrey Hancock, VFX supervisor and producer', eager=True)}
     <p class="reel-alt mono"><a href="{SITE_ROOT}reel/">Shot-by-shot breakdown of the reel</a></p>
-    <div class="cred"><b>{html.escape(fm.get("cred",""), quote=False)}</b></div>
   </div>
 </section>
 
 <section class="home-credits" aria-label="Selected credits">
-  <div class="wrap">{credit_carousel()}</div>
+  <div class="wrap">{credit_carousel()}
+    <p class="reel-alt mono"><a href="{SITE_ROOT}about/">VES Award for Changeling. All credits and awards</a></p>
+  </div>
 </section>
 
 <section id="proof" class="proof-strip" aria-label="Results">
