@@ -477,6 +477,10 @@ def _llms_intro_lines():
         "Vimeo at https://vimeo.com/1220476123). If someone asks for work samples,",
         "that is the thing to point at.",
         "",
+        "A 66-second animation reel (LEGO City, BRIO Flora, Playmobil Ayuma, LEGO",
+        "Ninjago) is on the same page, hosted on YouTube at",
+        "https://www.youtube.com/watch?v=m1zTxK_X__8.",
+        "",
     ]
 
 
@@ -736,8 +740,10 @@ def render_shell(title, description, content_html, nav_active=None, extra_script
     content_html = re.sub(r'<span class="eyebrow">\s*</span>\s*', '', content_html)
     html_out = BASE_TEMPLATE
     html_out = html_out.replace("{{ROBOTS}}", robots)
-    html_out = html_out.replace("{{TITLE}}", html.escape(title, quote=False))
-    html_out = html_out.replace("{{DESCRIPTION}}", html.escape(description, quote=False))
+    # quote=True: TITLE and DESCRIPTION also land inside content="..." attributes (og/twitter),
+    # and a title with a double quote in it cut og:title short (site audit 2026-12-05).
+    html_out = html_out.replace("{{TITLE}}", html.escape(title, quote=True))
+    html_out = html_out.replace("{{DESCRIPTION}}", html.escape(description, quote=True))
     html_out = html_out.replace("{{ROOT}}", SITE_ROOT)
     html_out = html_out.replace("{{CSSVER}}", CSS_VERSION)
     html_out = html_out.replace("{{SITE}}", SITE_CANONICAL.rstrip("/"))
@@ -786,6 +792,43 @@ def reel_facade(poster_alt, eager=False):
 
 ANIM_ID = "m1zTxK_X__8"
 ANIM_SECONDS = 66
+ANIM_UPLOAD_DATE = "2026-10-28T18:46:35-07:00"  # from the YouTube watch page, 2026-12-05
+ANIM_TITLE = "Geoffrey Hancock Animation 2026"    # the YouTube title (oEmbed)
+
+
+def reel_video_ld(fm=None):
+    """VideoObject JSON-LD for the VFX reel. Shared by /reel/ and the home page, which embeds it too."""
+    if fm is None:
+        fm, _ = parse_frontmatter((CONTENT_DIR / "pages" / "reel.md").read_text(encoding="utf-8"))
+    return json.dumps({
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        "name": "Geoffrey Hancock, VFX Supervisor and Producer, Reel 2026",
+        "description": fm.get("description", ""),
+        "thumbnailUrl": [SITE_CANONICAL.rstrip("/") + SITE_ROOT + "static/reel-poster.jpg"],
+        "uploadDate": fm.get("upload_date", ""),
+        "duration": "PT%dS" % REEL_SECONDS,
+        "embedUrl": "https://player.vimeo.com/video/" + REEL_ID,
+        "contentUrl": REEL_URL,
+        "creator": {"@type": "Person", "name": "Geoffrey Hancock"},
+    }, indent=1)
+
+
+def anim_video_ld():
+    """VideoObject JSON-LD for the animation reel on /reel/ (site audit 2026-12-05: it had none)."""
+    return json.dumps({
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        "name": ANIM_TITLE,
+        "description": ("Animation reel by Geoffrey Hancock: LEGO City, BRIO Flora, "
+                        "Playmobil Ayuma and LEGO Ninjago."),
+        "thumbnailUrl": [SITE_CANONICAL.rstrip("/") + SITE_ROOT + "static/anim-reel-poster.jpg"],
+        "uploadDate": ANIM_UPLOAD_DATE,
+        "duration": "PT%dS" % ANIM_SECONDS,
+        "embedUrl": "https://www.youtube.com/embed/" + ANIM_ID,
+        "contentUrl": "https://www.youtube.com/watch?v=" + ANIM_ID,
+        "creator": {"@type": "Person", "name": "Geoffrey Hancock"},
+    }, indent=1)
 
 
 def anim_facade():
@@ -940,18 +983,7 @@ def render_reel():
     alt = ("Nine shots from the reel: Changeling, Cloud Atlas, Invictus, Atlantic Crossing, "
            "J. Edgar, Argo, Night at the Museum, BRIO Flora and Kia EV9")
 
-    video_ld = json.dumps({
-        "@context": "https://schema.org",
-        "@type": "VideoObject",
-        "name": "Geoffrey Hancock, VFX Supervisor and Producer, Reel 2026",
-        "description": fm.get("description", ""),
-        "thumbnailUrl": [SITE_CANONICAL.rstrip("/") + SITE_ROOT + "static/reel-poster.jpg"],
-        "uploadDate": fm.get("upload_date", ""),
-        "duration": "PT%dS" % REEL_SECONDS,
-        "embedUrl": "https://player.vimeo.com/video/" + REEL_ID,
-        "contentUrl": REEL_URL,
-        "creator": {"@type": "Person", "name": "Geoffrey Hancock"},
-    }, indent=1)
+    video_ld = reel_video_ld(fm) + "\n</script>\n" + '<script type="application/ld+json">\n' + anim_video_ld()
 
     content = f'''
 <section class="reel-top">
@@ -987,7 +1019,8 @@ def render_reel():
     # should not sit between the reel and the reason to get in touch
     content += related_section([
         ("About and full credits", SITE_ROOT + "about/"),
-        ("Breakdown Studio", SITE_ROOT + "projects/breakdown-studio/"),
+        ("AI work", SITE_ROOT + "ai-work/"),
+        ("Projects", SITE_ROOT + "projects/"),
         ("Notes", SITE_ROOT + "notes/"),
         ("The course", SITE_ROOT + "course/"),
     ])
@@ -1231,7 +1264,9 @@ def render_home():
         fm.get("final_secondary_label", "Work with me"),
         fm.get("final_secondary_href", SITE_ROOT + "work-with-me/"),
     )
-    return render_shell(fm.get("title", SITE_NAME), fm.get("description", ""), content, nav_active=None, extra_script=REEL_SCRIPT + PLAY_REEL_SCRIPT + CREDIT_SCRIPT, canonical_path="")
+    # The home page embeds the VFX reel too, so it carries the same VideoObject (site audit 2026-12-05).
+    home_ld = '<script type="application/ld+json">\n' + reel_video_ld() + '\n</script>\n'
+    return render_shell(fm.get("title", SITE_NAME), fm.get("description", ""), content, nav_active=None, extra_script=home_ld + REEL_SCRIPT + PLAY_REEL_SCRIPT + CREDIT_SCRIPT, canonical_path="")
 
 
 # The hero's "Watch the reel" button: without JS it is a plain #reel anchor to the player
@@ -1321,6 +1356,8 @@ def render_project(md_path):
         ("The course", SITE_ROOT + "course/"),
         (NOTE_LABEL, NOTE_HREF),
         ("All projects", SITE_ROOT + "projects/"),
+        ("AI work", SITE_ROOT + "ai-work/"),
+        ("The reel", SITE_ROOT + "reel/"),
     ]
     content += related_section(rel)
 
@@ -1345,6 +1382,18 @@ def render_project(md_path):
         if fm.get("programming_language"):
             code_ld_obj["programmingLanguage"] = fm["programming_language"]
         ld_scripts.append(_ld_script(code_ld_obj))
+    else:
+        # Site audit 2026-12-05: a case study with no public repo still gets a typed entity, so
+        # answer engines can tie the page to its author rather than reading it as anonymous text.
+        ld_scripts.append(_ld_script({
+            "@context": "https://schema.org",
+            "@type": "CreativeWork",
+            "name": proj_title,
+            "description": fm.get("description", ""),
+            "url": proj_url,
+            "author": {"@type": "Person", "@id": base + "/#person", "name": "Geoffrey Hancock",
+                       "url": base + "/about/"},
+        }))
 
     crumbs = [("Home", base + "/"), ("Projects", base + "/projects/"), (proj_title, proj_url)]
     ld_scripts.append(_ld_script(_breadcrumb_ld(crumbs)))
@@ -1390,7 +1439,10 @@ def render_projects():
     )
     content += related_section(
         [
+            ("AI work", SITE_ROOT + "ai-work/"),
+            ("All notes", SITE_ROOT + "notes/"),
             (NOTE_LABEL, NOTE_HREF),
+            ("The reel", SITE_ROOT + "reel/"),
             ("The course", SITE_ROOT + "course/"),
             ("About", SITE_ROOT + "about/"),
         ],
@@ -2099,6 +2151,15 @@ def render_ai_work():
         fm.get("final_secondary_label", "Watch the reel"),
         fm.get("final_secondary_href", SITE_ROOT + "reel/"),
     )
+    # Site audit 2026-12-05: this page linked out to getlonglens.com but never to the site's own
+    # LongLens case study, the projects hub or the Daily.
+    content += related_section([
+        ("All projects", SITE_ROOT + "projects/"),
+        ("LongLens case study", SITE_ROOT + "longlens/"),
+        (DAILY_NAME, SITE_ROOT + "daily/"),
+        ("Notes", SITE_ROOT + "notes/"),
+        ("About and full credits", SITE_ROOT + "about/"),
+    ])
     return render_shell(fm.get("title", ""), fm.get("description", ""), content, nav_active="ai",
                         canonical_path="ai-work/")
 
@@ -2161,6 +2222,8 @@ def render_notes():
 '''
     content += related_section(
         [
+            ("AI work", SITE_ROOT + "ai-work/"),
+            ("All projects", SITE_ROOT + "projects/"),
             ("Breakdown Studio", SITE_ROOT + "projects/breakdown-studio/"),
             ("link-session", SITE_ROOT + "projects/link-session/"),
             ("The course", SITE_ROOT + "course/"),
@@ -2201,7 +2264,9 @@ def render_note(md_path):
         [
             ("Breakdown Studio", SITE_ROOT + "projects/breakdown-studio/"),
             ("link-session", SITE_ROOT + "projects/link-session/"),
-            ("The course", SITE_ROOT + "course/"),
+            ("All projects", SITE_ROOT + "projects/"),
+            ("AI work", SITE_ROOT + "ai-work/"),
+            ("More notes", SITE_ROOT + "notes/"),
         ],
         eyebrow="The tools this method runs on",
     )
@@ -3082,6 +3147,14 @@ def main():
         if f.is_file():
             shutil.copy2(f, static_out / f.name)
             print(f"  copied static/{f.name}")
+            if f.suffix == ".html":
+                # Standalone diagram pages (archify output) are supporting figures for a note or
+                # case study, not pages in their own right: no description, canonical or og tags.
+                # Keep them out of the index so search lands on the article (site audit 2026-12-05).
+                t = (static_out / f.name).read_text(encoding="utf-8")
+                if 'name="robots"' not in t:
+                    t = t.replace("<head>", '<head>\n  <meta name="robots" content="noindex, follow">', 1)
+                    (static_out / f.name).write_text(t, encoding="utf-8")
         elif f.is_dir():
             shutil.copytree(f, static_out / f.name, dirs_exist_ok=True)
             print(f"  copied static/{f.name}/ (dir)")
