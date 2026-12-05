@@ -5,8 +5,29 @@
     <link>https://thevfxsupervisor.com/</link>
     <description>Notes on VFX supervision, breakdowns, budgets and pipeline.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 04 Dec 2026 11:00:04 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 10:16:26 +0000</lastBuildDate>
     <atom:link href="https://thevfxsupervisor.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Twelve releases in five days, for one real user</title>
+      <link>https://thevfxsupervisor.com/notes/twelve-releases-in-five-days/</link>
+      <guid isPermaLink="true">https://thevfxsupervisor.com/notes/twelve-releases-in-five-days/</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A small-business owner needed her photo library sorted into her own folders. I directed AI builders to make her a Windows app, and her requests often shipped the day she made them.</description>
+    </item>
+    <item>
+      <title>My own decisions were the bottleneck</title>
+      <link>https://thevfxsupervisor.com/notes/my-decisions-were-the-bottleneck/</link>
+      <guid isPermaLink="true">https://thevfxsupervisor.com/notes/my-decisions-were-the-bottleneck/</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <description>With several AI work streams running at once, the slow part was me. A queue of short multiple-choice cards fixed it, and about half the answers came from my phone.</description>
+    </item>
+    <item>
+      <title>Fifty-two issues of a daily newsletter, and what it costs to run</title>
+      <link>https://thevfxsupervisor.com/notes/fifty-two-issues-of-a-daily/</link>
+      <guid isPermaLink="true">https://thevfxsupervisor.com/notes/fifty-two-issues-of-a-daily/</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <description>LongLens writes a newsletter from the news in a field and turns each issue into video and podcast. My VFX daily is the live proof. Here is what I can measure and what I cannot yet.</description>
+    </item>
     <item>
       <title>Agents can message each other now. Keep the file anyway.</title>
       <link>https://thevfxsupervisor.com/notes/agents-can-message-each-other-keep-the-file-anyway/</link>

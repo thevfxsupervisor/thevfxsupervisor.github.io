@@ -353,6 +353,22 @@ Every automatic step is automatic. Every gate is a person. The gates are not fri
 The code is public, MIT , including notes on what each decision cost. The team of agents that built it runs on the same principle, drawn out in config in, coordination out .
 
 ---
+# Fifty-two issues of a daily newsletter, and what it costs to run
+https://thevfxsupervisor.com/notes/fifty-two-issues-of-a-daily/
+
+A daily newsletter is only worth starting if you can afford to put it out every day. LongLens is a service I built that writes a branded newsletter from the news in one field, so here is what it costs to run. Between 7 October and 2 December, LongLens put out 52 issues of my VFX daily, and in November the AI fees for every newsletter it ran came to about 21 US dollars.
+LongLens reads the sources, picks the stories that matter, writes the issue, and turns it into a short video and a podcast.
+How do you test a thing like that? The best test is to run it yourself, every day, in a field you know. So I run a VFX industry daily on LongLens. You can read one here: issue 45 .
+What it has done. Separately, LongLens's own house newsletter had posted 34 videos to YouTube on its own by 2 December, with levelled sound, tags and a playlist.
+Where the cost figure comes from. The 21 dollars is from LongLens's own cost ledger. It does not include hosting, or the free tools LongLens leans on.
+That number matters to me. A daily newsletter has to come out every day, and at that cost it can.
+What I cannot tell you yet. I cannot tell you how many people read the VFX daily. I do not have a real readership figure, and I am not going to guess one. That is still ahead of me.
+What I learned running it. The hard part of a newsletter like this is not writing. The hard part is choosing. A lot of what turns up is the same story carried by several sites. Most of the work went into the scoring. LongLens fetches the article first, reads its beginning and its end, and only then decides. And one story gets one entry, however many sites carry it.
+I also think the video and podcast are not extras. Plenty of people in this industry will watch something short on a phone before they open an email. But I have not measured that yet either.
+If your field has more news than anyone has time to read, that is the gap LongLens is built for.
+Try it: LongLens
+
+---
 # Automate the mechanical half, keep the judgment half
 https://thevfxsupervisor.com/notes/how-a-one-person-vfx-department-orchestrates-ai/
 
@@ -379,6 +395,21 @@ Load the changed rules only on demand. Loading is the expensive part, so it happ
 One rule underneath matters more than it sounds. Never mark a change as handled until it has been read. Being told is not understanding. If the agent clears the flag on delivery, it runs confidently on rules it never loaded, which is worse than not being told. So the flag only clears after the reading.
 It is not glamorous plumbing. It lets a team of agents run for weeks against a rulebook that keeps improving, without restarts. Cheap things run always, expensive things run when they earn it, and nothing is trusted just because it arrived.
 This is one piece of the coordination layer I run every day. If you want AI run as a coordinated team on your show, with guardrails, let's talk , or book the course .
+
+---
+# My own decisions were the bottleneck
+https://thevfxsupervisor.com/notes/my-decisions-were-the-bottleneck/
+
+If you run several AI work streams at once, the slow part is not the AI but the person who answers its questions. After I changed how those questions reach me, I answered 294 of 302 in two weeks, 153 of them from my phone.
+There is a job application in one work stream, a product release in another, a spreadsheet fix in a third. And every one of them gets stuck on the same thing, a question only I can answer.
+Those questions used to arrive as paragraphs in a chat window, which meant I had to be at the desk, read the context, work out what was being asked, and type an answer. If I was out, the work waited.
+So I changed the shape of the question. Every open question now arrives as a card, with a plain title, a few lines of context, and options, ideally with my recommended one first. I tap an option, or type a line, and the agent reads my answer and carries on. If a card blocks an agent completely, my phone pings once. The rest wait on my dashboard.
+The result. I counted on 2 December: 302 real cards since 19 November, 294 answered, 153 from my phone. Which means about half the decisions in two weeks were made away from a desk, between other things.
+That count comes from the card log, test cards taken out. But the log does not tell me how long each card waited, or how much work would have stalled without the cards.
+What I learned writing the cards. A good card makes the agent do the thinking first. The agent has to name the options, say what each one does, and pick one. If the agent cannot do that, the question is not ready. A bad card is just a paragraph with buttons on it.
+What it is not. The card queue is not a send button. Anything that goes out to a real person is still my call. And so far I am the only user.
+Most work in a small team does not stop because people are slow. Work stops because a decision is sitting in someone's inbox, waiting for a quiet half hour. So make the decision small enough to take in ten seconds, and it stops waiting.
+If decisions are what stall your team's AI work, contact me to discuss it .
 
 ---
 # Pin the deliverable, not the recipe
@@ -488,6 +519,20 @@ The practical consequence was bigger than the bug. If you want something absent,
 The general version is the one that travels: a setting that exists in the interface is not evidence that it is connected. Before you tune something, prove it moves the output.
 
 ---
+# Twelve releases in five days, for one real user
+https://thevfxsupervisor.com/notes/twelve-releases-in-five-days/
+
+Can AI builders ship real software at the speed a real user asks for things? Here is one answer: twelve releases of a Windows app in five days, and two of her requests shipped the day she made them.
+The user is a small-business owner I work with. She had years of photos and videos to sort into her own folders.
+So I directed a small team of AI builders to make her a Windows app. One lead assistant plans the work. One helper builds it, a different helper reviews it and tries to break it, and the lead checks the result before anything reaches her. Work on every bug starts with "reproduce it first". And every new version is installed over the last one in a sealed test copy of Windows, to prove her photos, folders and choices survive the upgrade.
+The most useful thing in the app is a button that says "Something wrong? / Idea?". The button sits on every page, and whatever she types goes straight into the work queue, in her words.
+The result. The first release went out on 27 November, and by 1 December she was on the twelfth. On 30 November she said the app sometimes looked frozen and asked for a little working animation. She also asked whether there was a bin, so she could throw out bad photos as she saw them. Both shipped that same day, a Working sign in one release and a bin in the next.
+The speed is nice, but what matters is that the person using the app fills the work queue, and sees her own request turn up before she has forgotten asking.
+What I have not measured. I do not know how much time the app saves her, how many photos she has sorted, or whether she still opens it every day. Nobody has paid for it. And "same day" rests on the date she reported each request and the date the release went out, not on a stopwatch.
+What I kept for myself. The builders build, but I decide what goes in each release and when she gets it.
+It is a private build for her, so there is nothing to try. If you have one person with one real problem, contact me to discuss it .
+
+---
 # Notes
 https://thevfxsupervisor.com/notes/
 
@@ -495,8 +540,10 @@ A clean licence is not clean provenance: Every model file in a generative pipeli
 Agents can message each other now. Keep the file anyway.: Claude Code sessions can now message each other directly. Why my coordination skill treats that message as a doorbell and keeps the shared folder as the record, and the quiet cost fix that came with it.
 Drawing your agent fleet shows you what you got wrong: Two separate paths carry a rulebook into an AI agent's session, and confusing them is the mistake. What a working multi-agent fleet looks like, drawn.
 Every gate is a person, and that is the product: A generative video pipeline where the tracker is the state machine, a deterministic check can only refuse, and nothing approves itself.
+Fifty-two issues of a daily newsletter, and what it costs to run: LongLens writes a newsletter from the news in a field and turns each issue into video and podcast. My VFX daily is the live proof. Here is what I can measure and what I cannot yet.
 Automate the mechanical half, keep the judgment half: How I brief an AI assistant with guardrails on a live production, as a one-person VFX department.
 Notify always, load on demand: An AI agent that runs for days works from the rulebook it read on day one. How I update it without restarting or drowning it.
+My own decisions were the bottleneck: With several AI work streams running at once, the slow part was me. A queue of short multiple-choice cards fixed it, and about half the answers came from my phone.
 Pin the deliverable, not the recipe: Re-running an approved generative shot does not reliably give it back, and raising the resolution quietly re-frames it. The approved file is the asset.
 Several AI agents, one team, no server: A shared folder and a few JSON files let a fleet of AI agents work one production: handing off work, staying out of each other's way, across restarts.
 My agent sold my old furniture and saved me more than 50 hours: Ten days, two marketplaces, 96 listings and about 290 buyer messages, all handled by an AI agent. What it did, what I kept, and where it went wrong.
@@ -505,6 +552,7 @@ The cheapest message is the one nobody sends: A fleet of AI agents on the same w
 The ControlNet that did nothing, until I tried the sibling model: A depth control that did nothing on one model worked strongly on its sibling. Why model family is not a detail, and why a test only means something when the signals disagree.
 "Does it look real" is the wrong question: A post producer asked how you know a VFX shot looks real. Real is the wrong test. The tells a supervisor checks, from black point to lens characteristics.
 The negative prompt that does nothing: On a speed-LoRA recipe at guidance 1.0, the negative prompt is never read. Measured four ways, traced to one line of the sampler, and why it changed how every instruction was written.
+Twelve releases in five days, for one real user: A small-business owner needed her photo library sorted into her own folders. I directed AI builders to make her a Windows app, and her requests often shipped the day she made them.
 
 ---
 # Privacy | the vfx supervisor
