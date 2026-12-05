@@ -13,7 +13,7 @@ I am Geoffrey Hancock, an AI product builder and a film visual effects (VFX) sup
 - **98% agreement in 9,188 checks.** How an AI tool was evaluated before use on a feature film.
 - **Teams of 10 to 100.** Hired and led on film and TV, part of the team that won a Visual Effects Society Award (Changeling).
 
-[geoff@thevfxsupervisor.com](mailto:geoff@thevfxsupervisor.com) · +45 21 20 59 99
+[geoff@thevfxsupervisor.com](mailto:geoff@thevfxsupervisor.com)
 
 ## What each system does, and how it was checked
 
@@ -69,4 +69,4 @@ Rhino (CAD), Maya, Houdini, Unreal Engine, Autodesk Flow (ShotGrid). Claude Code
 
 ## Contact
 
-Geoffrey Hancock · +45 21 20 59 99 · [geoff@thevfxsupervisor.com](mailto:geoff@thevfxsupervisor.com) · [GitHub](https://github.com/thevfxsupervisor)
+Geoffrey Hancock · [geoff@thevfxsupervisor.com](mailto:geoff@thevfxsupervisor.com) · [GitHub](https://github.com/thevfxsupervisor)
