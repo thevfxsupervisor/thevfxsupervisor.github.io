@@ -36,8 +36,10 @@ final_secondary_href: /about/
 
 ## Animation reel
 
-[Watch the 2026 animation reel](https://youtu.be/m1zTxK_X__8). What I did on each piece in it:
+[Watch the 2026 animation reel](https://youtu.be/m1zTxK_X__8). What I did on each piece:
 
-- **LEGO City brand spot** (2018). Animation director, working with live-action director Kenneth Kainz.
-- **LEGO Ninjago**, seasons 4 to 7. Art director, and animation director for the season intros.
-- **Playmobil: The Adventures of Ayuma**. Art director on 11 episodes, and [director of episode 10](https://youtu.be/GcnhfxU7KQ8).
+- [0:00](https://youtu.be/m1zTxK_X__8?t=0) **LEGO City YouTube Shorts** (2023). Previz in Maya for a series of vertical Shorts, staged inside the YouTube Shorts frame.
+- [0:10](https://youtu.be/m1zTxK_X__8?t=10) **LEGO City brand spot** (2018). Animation director, working with live-action director Kenneth Kainz.
+- [0:22](https://youtu.be/m1zTxK_X__8?t=22) **BRIO Flora**. VFX supervisor and producer on the series.
+- [0:35](https://youtu.be/m1zTxK_X__8?t=35) **Playmobil: The Adventures of Ayuma**. Art director on 11 episodes, and [director of episode 10](https://youtu.be/GcnhfxU7KQ8).
+- [0:47](https://youtu.be/m1zTxK_X__8?t=47) **LEGO Ninjago**, seasons 4 to 7. Art director, and animation director for the season intros.
