@@ -36,7 +36,7 @@ final_secondary_href: /about/
 
 ## Animation reel
 
-[Watch the animation reel on YouTube](https://youtu.be/9g-E45IFoVA). What I did on each piece in it:
+[Watch the 2026 animation reel](https://youtu.be/m1zTxK_X__8). What I did on each piece in it:
 
 - **LEGO City brand spot** (2018). Animation director, working with live-action director Kenneth Kainz.
 - **LEGO Ninjago**, seasons 4 to 7. Art director, and animation director for the season intros.
