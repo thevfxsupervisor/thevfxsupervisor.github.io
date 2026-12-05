@@ -2,97 +2,78 @@
 type: page
 slug: ai-work
 title: AI work | Geoffrey Hancock
-description: Geoffrey Hancock, AI product builder and film visual effects supervisor, with AI in production since early 2025. LongLens, a team of AI agents with guardrails, and Breakdown Studio, evaluated in 9,188 checks. Copenhagen area.
-eyebrow: AI work · AI in production since early 2025
-final_h2: Hiring for AI in production?
-final_p: I am open to roles where AI meets production, in Denmark or remote. Tell me what the job is and I will tell you which of these systems is closest to it.
-h1: AI in production for film and TV
+description: Geoffrey Hancock builds AI that does real work and checks it before anyone relies on it. 2026 results: LongLens, Breakdown Studio, a team of AI agents, a decision queue, a content-pack tool and more, each with the number that shows it.
+eyebrow:
+h1: I build AI that does real work, and I check it before anyone relies on it.
+email: geoff@geoffreyhancock.com
+hero_secondary_label: Try LongLens
+hero_secondary_href: https://getlonglens.com
+final_h2: Hiring for AI work?
+final_p: I am open to AI product, AI operations, solutions and forward-deployed roles, in Denmark or remote. Tell me what the job is and I will tell you which of these systems is closest to it.
+final_secondary_label: Read the notes
+final_secondary_href: /notes/
 ---
 
-I spent 20 years trading quality against cost, speed, scale and trust in the film industry. AI products turn on the same trade-offs.
+I am Geoffrey Hancock. This year my AI systems put out a daily newsletter, shipped software to a real user, sold a room of furniture and kept a company's numbers tied to the bank. So here is what each one did, with the number that shows it and a link to the full story.
 
-I am Geoffrey Hancock, an AI product builder and a film visual effects (VFX) supervisor, in the Copenhagen area. In film I watched skilled people lose whole weeks to logging, chasing and re-checking. I build these systems to hand that work to software and give people back the part only they can do. This is my AI work since early 2025, and how I checked each piece before anyone relied on it.
+## Results from 2026
 
-- **[LongLens](https://getlonglens.com).** A customer-facing AI product I built and run. LongLens turns the news in a business's field into a checked newsletter, a podcast and short videos, under the business's own name.
-- **98% agreement in 9,188 checks.** How I evaluated [Breakdown Studio](/projects/breakdown-studio/), my open-source shot-logging tool, against a person's own answers on a feature film.
-- **Teams of 10 to 100.** Hired and led on film and TV, part of the team that won a Visual Effects Society Award (Changeling).
+### LongLens: 52 daily issues, about 21 dollars of AI fees in November
 
-[geoff@thevfxsupervisor.com](mailto:geoff@thevfxsupervisor.com)
+[LongLens](https://getlonglens.com) is a service I built that writes a branded newsletter from the news in one field, then turns each issue into a podcast and a short video. Between 7 October and 2 December, LongLens put out 52 issues of my VFX daily, and in November the AI fees for every newsletter it ran came to about 21 US dollars. Before an issue goes out, LongLens checks names and figures against the original story.
 
-## What each system does, and how it was checked
+[Try LongLens](https://getlonglens.com) · [What it costs to run](/notes/fifty-two-issues-of-a-daily/)
 
-### LongLens, a newsletter, podcast and video studio that checks its own work
+### Breakdown Studio: 98 percent agreement on 9,188 checked reads
 
-LongLens watches the sources a business names, keeps only what is new, and writes a daily issue that says what each story means for the reader.
+Logging every shot in a film's edit by hand takes weeks, so I built [Breakdown Studio](/projects/breakdown-studio/), open-source software that does it in an afternoon. On a real feature film, Breakdown Studio read 9,188 slates (the label filmed at the start of each shot), and its reads agreed with a person's verified answers 98 percent of the time.
 
-**One issue, every format.** Email, web page, podcast, narrated video, vertical reel and a one-picture summary, all made from the same issue. Readers pick the one they want.
+[Case study](/projects/breakdown-studio/) · [Breakdown Studio on GitHub](https://github.com/thevfxsupervisor/breakdown-studio)
 
-**It checks its own work.** Every name and figure is checked against the source before anything goes out, and speech recognition and OCR check the podcasts and videos too. A piece that fails is remade or never ships.
+### Decision cards: 294 of 302 decisions answered in two weeks, 153 from my phone
 
-**It runs itself.** Python services on a Linux machine I run fetch, write, check and publish every 10 minutes, inside a spending cap, with tests and a backup on every deploy.
+With several AI work streams running at once, the slow part was me. So every question an agent has for me now arrives on a private dashboard as a short card with a few options to tap. Between 19 November and 2 December I answered 294 of 302 cards, 153 of them from my phone, so the work kept moving while I was away from a desk.
 
-[getlonglens.com](https://getlonglens.com) · [More about LongLens](/longlens/)
+[My own decisions were the bottleneck](/notes/my-decisions-were-the-bottleneck/)
 
-### A team of AI agents, every day
+### Twelve releases in five days, for one real user
 
-I would rather spend my day on decisions than on chores, so I built agents for the chores. They update code on my projects, write my sales briefings, research markets, triage my inbox and help run LongLens. I engineer what each one sees (context), and when their memory outgrew the context window I moved it into embeddings with retrieval (RAG).
+A small-business owner needed years of photos sorted into her own folders, so I directed a small team of AI builders to make her a Windows app with a "Something wrong? / Idea?" button on every page. The first release went out on 27 November and she was on the twelfth by 1 December. Two of her requests shipped the day she made them.
 
-**Guardrails.** Rules in code stop an agent before it does something risky, so the agents can work unattended around the clock.
+[Twelve releases in five days](/notes/twelve-releases-in-five-days/)
 
-**Cost.** I found the agents spending about a fifth of their daily usage budget messaging each other about status, and cut it by changing the system design, not the instructions (open source as [link-session](/projects/link-session/)).
+### A 90-minute talk, turned into a content pack overnight
 
-[How the agents work as a team](/projects/link-session/) · [link-session on GitHub](https://github.com/thevfxsupervisor/link-session)
+A founder's recorded talk became a subtitled video, cleaned audio, four vertical clips, a podcast and a summary, overnight on one desktop, for minutes of my own time. A second model checked the summary against the slides and caught figures it had got wrong. That one job is now a reusable tool for any recorded talk or meeting.
 
-### Breakdown Studio, used on a feature film
+[A ninety-minute talk, overnight](/notes/a-ninety-minute-talk-overnight/)
 
-Open-source software that finds every shot in a film's edit, reads the label filmed at the start of each one, and tracks every recut. I wrote it because logging a film's shots by hand took weeks, so nobody has to spend those weeks again.
+### An agent sold a room of furniture: 96 listings, about 290 buyer messages
 
-**How it was evaluated.** I evaluated it against a person's own answers in 9,188 checks. It agreed 98% of the time and turned weeks of logging into an afternoon, and a person still confirmed every result.
+Over ten days an AI agent posted 96 listings on two marketplaces, answered about 290 buyers and saw about 35 pickups through. I kept every price and every accepted offer. By my own per-task estimate, that is more than 50 hours I did not spend.
 
-[Breakdown Studio](/projects/breakdown-studio/) · [Breakdown Studio on GitHub](https://github.com/thevfxsupervisor/breakdown-studio)
+[My agent sold my old furniture](/notes/selling-stuff-with-an-agent/) · [marketplace-agent on GitHub](https://github.com/thevfxsupervisor/marketplace-agent)
 
-### When AI was not the answer
+### A team of AI agents, working every day since March 2026
 
-I care about the right answer, not the AI answer. I tested an AI vision model against images I already knew were correct. It was wrong too often, so I replaced it with deterministic software that compares each image with an approved one and never guesses.
+My agents update code on my projects, write sales briefings, research markets and help run LongLens. They coordinate over shared files with no server, using [link-session](/projects/link-session/), which I open-sourced, and a scheduled agent runs 47 jobs on a clock. When I found the team spending about a fifth of a day's usage budget messaging each other about status, I cut it by changing the design, not the instructions.
 
-**Human sign-off and explainability.** In [SignalBox](/projects/signalbox/), an AI production pipeline built inside the project-tracking software a team already used (Autodesk Flow), AI steps run automatically, the expensive step runs only after a named person approves it, and every result keeps a record of what produced it, so any output can be explained.
+[How the agents work as a team](/projects/link-session/) · [The cheapest message is the one nobody sends](/notes/the-cheapest-message-is-the-one-nobody-sends/)
 
-[SignalBox](/projects/signalbox/) · [SignalBox on GitHub](https://github.com/thevfxsupervisor/signalbox)
+### A cash-flow sheet where every closed month ties to the bank
 
-### Data I can trust: a company cash-flow model
-
-My company's four partners planned our runway from one cash-flow model. I turned the monthly update into a shared Claude skill that checks every bank row against the running balance, so the numbers were checked before anyone relied on them. August, September and October each closed exactly on the bank's balance.
+Bank exports go in, and a live cash-flow and runway sheet comes out for my company's partners. When the AI hits something it cannot know, such as whether a cost is still coming, it asks me instead of guessing. August, September and October each match the bank statement's month-end balance.
 
 [A cash-flow sheet that ties to the bank](/notes/a-cash-flow-sheet-that-ties-to-the-bank/)
 
-## Before the agents
-
-AI has been part of my production work since early 2025. In 2025 I used Gemini CLI on a client pipeline, with MCP servers I built connecting Autodesk Flow, Unreal Engine and the render farm, and I used AI in previz on another production later that year. Breakdown Studio started in early 2025. The team of Claude agents has run every day since March 2026.
-
-## Proof, one real result each
-
-Each note is one thing I built or ran, and what it actually did.
-
-- [Fifty-two issues of a daily newsletter, and what it costs to run](/notes/fifty-two-issues-of-a-daily/)
-- [Several AI agents, one team, no server](/notes/running-ai-agents-as-a-coordinated-team/)
-- [My own decisions were the bottleneck](/notes/my-decisions-were-the-bottleneck/)
-- [A ninety-minute talk, turned into a content pack overnight](/notes/a-ninety-minute-talk-overnight/)
-- [My agent sold my old furniture and saved me more than 50 hours](/notes/selling-stuff-with-an-agent/)
-
-[All notes](/notes/)
-
 ## How I work
 
-I direct AI coding agents to write most of the code, and I own the architecture, the points where a person signs off, the acceptance checks and the go or no-go decisions. It is the job I loved on film sets: decide what good looks like, then build the checks that hold everyone to it, me included.
+I direct AI agents to write most of the code, and I own the architecture, the points where a person signs off, the checks and the go or no-go. And I use AI only where it earns its place. In [SignalBox](/projects/signalbox/), an AI pipeline built inside the production tracker a team already used, I switched off the AI quality check because it failed images people were happy with. A deterministic check took its place, and every approval belongs to a person.
 
-## Film
+I have built with AI since early 2025, first on a client pipeline with Gemini CLI and MCP servers I built, and since March 2026 with a team of Claude agents.
 
-Visual Effects Society Award for Changeling (team win) and a nomination for Invictus. Lead VFX supervisor on Atlantic Crossing, a series that won an International Emmy. Robert Award nomination for Skammerens datter II. [Watch the reel](/reel/)
+Before that I spent 20 years running visual effects on film and TV, leading teams of 10 to 100, and I was part of the team that won a Visual Effects Society Award (Changeling). [Watch the reel](/reel/)
 
-## 3D and tools
+**Tools.** Claude Code every day, and before it ChatGPT, Codex, Gemini CLI and GitHub Copilot. MCP servers, Python (basic), Autodesk Flow (ShotGrid), Unreal Engine.
 
-Rhino (CAD), Maya, Houdini, Unreal Engine, Autodesk Flow (ShotGrid). Claude Code daily, and before it ChatGPT, Codex, Gemini CLI and GitHub Copilot. Python (basic).
-
-## Contact
-
-Geoffrey Hancock · [geoff@thevfxsupervisor.com](mailto:geoff@thevfxsupervisor.com) · [GitHub](https://github.com/thevfxsupervisor)
+**Contact.** [geoff@geoffreyhancock.com](mailto:geoff@geoffreyhancock.com) · [GitHub](https://github.com/thevfxsupervisor)

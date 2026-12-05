@@ -1974,14 +1974,22 @@ def render_ai_work():
     AI one-pager. Was the unlisted /ai-operations/, which now redirects here because that URL is
     printed on the one-pager PDF."""
     fm, body = parse_frontmatter((CONTENT_DIR / "pages" / "ai-work.md").read_text(encoding="utf-8"))
+    # Geoff 2026-12-05: no eyebrow on this page. Print the span only when one is set, so an
+    # empty eyebrow leaves no blank line above the heading.
+    eyebrow = fm.get("eyebrow", "").strip()
+    eyebrow_html = (f'<span class="eyebrow">{html.escape(eyebrow, quote=False)}</span>\n    '
+                    if eyebrow else "")
+    h1_style = ' style="margin-top:18px"' if eyebrow else ""
+    email = fm.get("email", "geoff@thevfxsupervisor.com")
+    hero_b_label = fm.get("hero_secondary_label", "Watch the reel")
+    hero_b_href = fm.get("hero_secondary_href", SITE_ROOT + "reel/")
     content = f'''
 <section class="hero">
   <div class="wrap">
-    <span class="eyebrow">{html.escape(fm.get("eyebrow",""), quote=False)}</span>
-    <h1 style="margin-top:18px">{html.escape(fm["h1"], quote=False)}</h1>
+    {eyebrow_html}<h1{h1_style}>{html.escape(fm["h1"], quote=False)}</h1>
     <div class="cta-row">
-      <a class="btn btn-a" href="mailto:geoff@thevfxsupervisor.com">Email me</a>
-      <a class="btn btn-b" href="{SITE_ROOT}reel/">Watch the reel</a>
+      <a class="btn btn-a" href="mailto:{email}">Email me</a>
+      <a class="btn btn-b" href="{hero_b_href}">{html.escape(hero_b_label, quote=False)}</a>
     </div>
   </div>
 </section>
@@ -1996,9 +2004,9 @@ def render_ai_work():
         fm.get("final_h2", "Get in touch"),
         fm.get("final_p", ""),
         "Email me",
-        "mailto:geoff@thevfxsupervisor.com",
-        "Watch the reel",
-        SITE_ROOT + "reel/",
+        "mailto:" + email,
+        fm.get("final_secondary_label", "Watch the reel"),
+        fm.get("final_secondary_href", SITE_ROOT + "reel/"),
     )
     return render_shell(fm.get("title", ""), fm.get("description", ""), content, nav_active="ai",
                         canonical_path="ai-work/")
