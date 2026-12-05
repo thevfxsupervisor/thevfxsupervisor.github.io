@@ -603,3 +603,12 @@ footer .mono{font-size:11.5px}
 .proof-item:hover .proof-src{color:var(--amber-soft);text-decoration:underline}
 .proof-item:hover b{color:var(--amber-soft)}
 .home-daily{padding-top:clamp(20px,3vw,32px)}
+
+/* Header row, Geoff 5 Dec 2026: Contact and the theme toggle read as boxed controls larger than the
+   wordmark beside them. Both drop their boxes and take the wordmark's size; tap targets stay 44px. */
+.hdr-contact{border:0;border-radius:0;background:none;padding:0 6px;font-size:15.5px;font-weight:700;letter-spacing:-.01em}
+.hdr-contact:hover{background:none;text-decoration:underline}
+.theme-toggle{border:0;width:40px;margin-left:-4px}
+.theme-toggle svg{width:18px;height:18px}
+@media(max-width:560px){.hdr-contact{font-size:14px;padding:0 4px}.top nav{width:100%;justify-content:space-between;gap:0}}
+@media(max-width:430px){.hdr-contact{font-size:12px;padding:0 2px}.theme-toggle{width:36px}.theme-toggle svg{width:16px;height:16px}}
