@@ -70,7 +70,7 @@ Over ten days an AI agent posted 96 listings on two marketplaces, sent about 290
 
 I direct AI agents to write most of the code, and I own the architecture, the points where a person signs off, the checks and the go or no-go. And I use AI only where it earns its place. In [SignalBox](/projects/signalbox/), an AI pipeline built inside the production tracker a team already used, I switched off the AI quality check because it failed images people were happy with. A deterministic check took its place, and every approval belongs to a person.
 
-I have built with AI since early 2025, first on a client pipeline with Gemini CLI and MCP servers I built, and since March 2026 with a team of Claude agents.
+I have built with AI since early 2025, first on the BRIO Flora series pipeline with Gemini CLI and MCP servers I built (Autodesk Flow, Unreal Engine, the render farm), then for previz on Permafrost, and since March 2026 with a team of Claude agents.
 
 Before that I spent 20 years running visual effects on film and TV, leading teams of 10 to 100, and I was part of the team that won a Visual Effects Society Award (Changeling). [Watch the reel](/reel/)
 
