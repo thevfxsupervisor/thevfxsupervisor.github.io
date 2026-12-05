@@ -1112,7 +1112,7 @@ def render_home():
   <div class="wrap">
     {reel_facade('Nine shots from the reel of Geoffrey Hancock, VFX supervisor and producer', eager=True)}
     <p class="reel-alt mono"><a href="{SITE_ROOT}reel/">Shot-by-shot breakdown of the reel</a></p>
-    <div class="cred"><span class="dot"></span><b>{html.escape(fm.get("cred",""), quote=False)}</b></div>
+    <div class="cred"><b>{html.escape(fm.get("cred",""), quote=False)}</b></div>
   </div>
 </section>
 
@@ -1208,7 +1208,7 @@ def render_project(md_path):
     <h1 style="margin-top:18px">{html.escape(fm["h1"], quote=False)}</h1>
     <p class="lede">{html.escape(fm.get("lede",""), quote=False)}</p>
     {cta_row}
-    <div class="cred"><span class="dot"></span><b>{html.escape(fm.get("cred",""), quote=False)}</b></div>
+    <div class="cred"><b>{html.escape(fm.get("cred",""), quote=False)}</b></div>
   </div>
 </section>
 
