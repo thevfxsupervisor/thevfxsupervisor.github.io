@@ -1079,9 +1079,9 @@ def render_home():
         ("Weeks of shot logging, done in an afternoon.",
          "Breakdown Studio, my open-source tool, reads every clapperboard in a film's edit. Checked against 9,188 reads a person made by hand on a feature film, it was right 98% of the time.",
          "Breakdown Studio", SITE_ROOT + "projects/breakdown-studio/"),
-        ("A daily newsletter for the price of a lunch.",
-         "LongLens writes my VFX daily from the sources I chose. In November the AI fees for every newsletter it ran came to about 21 US dollars.",
-         "What LongLens costs to run", SITE_ROOT + "notes/fifty-two-issues-of-a-daily/"),
+        ("Your news, read, heard or watched.",
+         "LongLens watches the sources you name, keeps only what is new, and says what each story means for you. One issue becomes an email, a podcast and a short video, so you take it in the way that fits the moment.",
+         "LongLens", SITE_ROOT + "longlens/"),
     ]
     proofs_html = "".join(
         f'<li><a class="proof-item" href="{h}"><b>{html.escape(lead, quote=False)}</b>'
