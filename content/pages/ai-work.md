@@ -14,7 +14,7 @@ final_secondary_label: Read the notes
 final_secondary_href: /notes/
 ---
 
-I am Geoffrey Hancock. This year my AI systems put out a daily newsletter, shipped software to a real user, sold a room of furniture and kept a company's numbers tied to the bank. So here is what each one did, with the number that shows it and a link to the full story.
+I am Geoffrey Hancock. This year my AI systems put out a daily newsletter, shipped software to a real user, sold a room of furniture and kept a company's numbers tied to the bank.
 
 ## Results from 2026
 
