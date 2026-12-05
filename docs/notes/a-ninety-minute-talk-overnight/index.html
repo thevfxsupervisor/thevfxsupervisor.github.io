@@ -14,14 +14,14 @@ if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&matchMedia('(prefers-color-sch
 document.documentElement.dataset.theme=t})();
 </script>
 <title>A ninety-minute talk, turned into a content pack overnight</title>
-<meta name="description" content="A founder presented his venture to me on a video call. By the next day he had a subtitled video, cleaned audio, four social clips and a fact-checked summary, for minutes of my own time.">
+<meta name="description" content="A founder presented his venture to me on a video call. By the next day he had a subtitled video, cleaned audio, four social clips and a fact-checked summary. That one job became a reusable tool for talks and meetings.">
 <link rel="icon" type="image/png" sizes="256x256" href="/static/favicon.png">
 <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
 <link rel="canonical" href="https://thevfxsupervisor.com/notes/a-ninety-minute-talk-overnight/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="the vfx supervisor">
 <meta property="og:title" content="A ninety-minute talk, turned into a content pack overnight">
-<meta property="og:description" content="A founder presented his venture to me on a video call. By the next day he had a subtitled video, cleaned audio, four social clips and a fact-checked summary, for minutes of my own time.">
+<meta property="og:description" content="A founder presented his venture to me on a video call. By the next day he had a subtitled video, cleaned audio, four social clips and a fact-checked summary. That one job became a reusable tool for talks and meetings.">
 <meta property="og:url" content="https://thevfxsupervisor.com/notes/a-ninety-minute-talk-overnight/">
 <meta property="og:image" content="https://thevfxsupervisor.com/static/og/default.png">
 <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@ document.documentElement.dataset.theme=t})();
 <meta property="og:image:alt" content="A ninety-minute talk, turned into a content pack overnight">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="A ninety-minute talk, turned into a content pack overnight">
-<meta name="twitter:description" content="A founder presented his venture to me on a video call. By the next day he had a subtitled video, cleaned audio, four social clips and a fact-checked summary, for minutes of my own time.">
+<meta name="twitter:description" content="A founder presented his venture to me on a video call. By the next day he had a subtitled video, cleaned audio, four social clips and a fact-checked summary. That one job became a reusable tool for talks and meetings.">
 <meta name="twitter:image" content="https://thevfxsupervisor.com/static/og/default.png">
 <link rel="stylesheet" href="/static/style.css?v=9805a787">
   <link rel="alternate" type="application/rss+xml" title="the vfx supervisor" href="https://thevfxsupervisor.com/feed.xml">
@@ -67,14 +67,12 @@ document.documentElement.dataset.theme=t})();
 <section>
   <div class="wrap prose">
     <p>Almost every recorded talk goes into a folder and stays there. Here is what one 90-minute recording became overnight, for minutes of my own time: a subtitled video of the whole talk, cleaned audio, four vertical clips with captions, a podcast and explainer media, and a summary checked against the slides.</p>
-<p>A founder presented his venture to me over a video call. I had two recordings, and neither was right on its own. The screen recording had no sound. The audio was a phone voice memo that started 41 seconds after the screen recording did. So the first job was lining the two up from the files' own timestamps, then confirming the match on three moments where a slide changed as he spoke.</p>
-<p>From there the pipeline ran overnight on one desktop. The AI part took about 40 minutes of wall time. The full-length video, his slides over his voice with English subtitles, was built in 22.6 minutes, and the clips came out at 1080 by 1920.</p>
-<p><strong>Two things I would not skip.</strong></p>
-<p>First, a second model checked the summary against the text of the slides. That check caught figures the summary had stated with full confidence and got wrong. A summary nobody checks is a rumour with a nice layout.</p>
-<p>Second, I chose the audio by measurement, not by ear. I ran several clean-up methods and scored each with a speech recogniser's own confidence in the words. A plain noise filter and a broadcast-style chain scored 0.955, against 0.944 for the raw recording. The impressive-sounding generative enhancer scored 0.76 to 0.84, because it quietly rewrites words. So "sounds fuller" is not the same as "clearer".</p>
-<p>The founder had the whole folder, view only, the next day.</p>
-<p>The process is now reusable rather than a one-off. Another team's AI assistant has it installed too, but has not done a full run yet.</p>
-<p>The work this pipeline replaces is post-production work, the kind I have done for years. The difference is that now it happens while I sleep, and I spend my time checking the output instead of making it.</p>
+<p>A founder presented his venture to me over a video call. I had two recordings, and neither was right on its own. The screen recording had no sound. The audio was a phone voice memo that started 41 seconds late. So the first job was lining the two up, then confirming the match on three moments where a slide changed as he spoke.</p>
+<p>From there the pipeline ran overnight on one desktop. The AI part took about 40 minutes. The full-length video, his slides over his voice with English subtitles, was built in 22.6 minutes. He had the whole folder, view only, the next day.</p>
+<p><strong>Two checks made it trustworthy.</strong> A second model checked the summary against the text of the slides, and caught figures the summary had stated with full confidence and got wrong. And I chose the audio by measurement, not by ear. A plain noise filter and a broadcast-style chain scored 0.955 on a speech recogniser's confidence, against 0.944 for the raw recording. The impressive-sounding generative enhancer scored 0.76 to 0.84, because it quietly rewrites words.</p>
+<p><strong>What it became.</strong> That night was a one-off. I turned it into a reusable tool that takes any recorded talk or meeting and produces the same pack, with the checks built in. Since then it has grown in three ways:</p>
+<ul><li><strong>Meetings, not just talks.</strong> Several speakers, often no slides. It never guesses who said what: a line is only attributed when the recording itself names the speaker.</li><li><strong>A folder for other AI agents.</strong> Next to the human pack it writes a short summary another AI assistant can load instead of the recording: decisions, action items and open questions, each tied to a quoted line and a timestamp, so the agent can trust it without rewatching 90 minutes.</li><li><strong>A privacy scan.</strong> One early clip showed my own inbox on screen for a few frames. Now every clip is scanned for on-screen text before it goes anywhere.</li></ul>
+<p>The work it replaces is post-production, the kind I have done for years. The difference is that it now happens while I sleep, and my time goes into checking the output instead of making it.</p>
 <p>If you have recordings sitting in a folder, <a href="/work-with-me/">contact me to discuss it</a>.</p>
   </div>
 </section>
@@ -125,7 +123,7 @@ document.documentElement.dataset.theme=t})();
  "@context": "https://schema.org",
  "@type": "BlogPosting",
  "headline": "A ninety-minute talk, turned into a content pack overnight",
- "description": "A founder presented his venture to me on a video call. By the next day he had a subtitled video, cleaned audio, four social clips and a fact-checked summary, for minutes of my own time.",
+ "description": "A founder presented his venture to me on a video call. By the next day he had a subtitled video, cleaned audio, four social clips and a fact-checked summary. That one job became a reusable tool for talks and meetings.",
  "url": "https://thevfxsupervisor.com/notes/a-ninety-minute-talk-overnight/",
  "datePublished": "2026-12-03",
  "author": {
