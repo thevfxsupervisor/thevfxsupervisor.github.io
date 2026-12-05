@@ -18,4 +18,18 @@ final_secondary_label: Full credits
 final_secondary_href: /about/
 ---
 
-This is work I was responsible for as a supervisor: the problem solving, the hands-on creative, the scoping and the budgeting, and the delivery, on time and on budget.
+<!-- DRAFT: awaiting Geoff's per-shot confirmation. Built from REEL-BREAKDOWN-DRAFT-2026-12-05 (job scratch, not in this repo). Only sourced shots are listed; the other 18 wait on his answers. -->
+
+## Shot by shot: what I did on each
+
+- [0:09](https://vimeo.com/1220476123#t=9s) **Skammerens datter II**, VFX Director and VFX Producer. The serpent in the fog. On this film I storyboarded and designed the shots, supervised the shoot and the post, and did compositing.
+- [0:11](https://vimeo.com/1220476123#t=11s) **Invictus**, VFX Supervisor. The Springboks run out to a full stadium, built on the Houdini crowd pipeline I co-designed.
+- [0:13](https://vimeo.com/1220476123#t=13s) **Invictus**, VFX Supervisor. The tackle, with the breakdown from grey CG crowd to final. I co-designed the custom Houdini crowd pipeline and led the digital people, from cloth-simulated figures up close to sprite cards in the far stands.
+- [0:16](https://vimeo.com/1220476123#t=16s) **Atlantic Crossing**, Lead VFX Supervisor. A car in the snow. I ran prep, shot design, the shoot and post supervision of vendors across Europe.
+- [0:19](https://vimeo.com/1220476123#t=19s) **Atlantic Crossing**, Lead VFX Supervisor. The arrival at the steps. Same job: shot design through delivery.
+- [0:26](https://vimeo.com/1220476123#t=26s) **Atlantic Crossing**, Lead VFX Supervisor. The ship and the plane at sea. Same job: shot design through delivery.
+- [0:41](https://vimeo.com/1220476123#t=41s) **Adventures of Ayuma**, Production Designer and VFX Supervisor. The lightning. I created the world and its miniature look, and directed episode 10.
+- [0:42](https://vimeo.com/1220476123#t=42s) **Adventures of Ayuma**, Production Designer and VFX Supervisor. The deer and the winged horse. Same world, same look.
+- [0:43](https://vimeo.com/1220476123#t=43s) **BRIO Flora**, VFX Supervisor and Producer. The bird in the forest. I supervised and produced the series, built in Maya and Unreal.
+- [0:44](https://vimeo.com/1220476123#t=44s) **BRIO Flora**, VFX Supervisor and Producer. The Flora characters by the pond. Same series, same job.
+

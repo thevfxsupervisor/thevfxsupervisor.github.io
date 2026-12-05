@@ -638,7 +638,7 @@ def write_llms_full_txt(out_dir):
 
     # Reel
     fm, body = parse_frontmatter((CONTENT_DIR / "pages" / "reel.md").read_text(encoding="utf-8"))
-    section(fm.get("title", "Reel"), base + "/reel/", _html_to_text(markdown_to_html(body)))
+    section(fm.get("title", "Reel"), base + "/reel/", _html_to_text(markdown_to_html(re.sub(r"<!--.*?-->", "", body, flags=re.S))))
 
     # Each project, then the projects index (a summary of all of them)
     proj_summaries = []
@@ -855,7 +855,7 @@ def render_reel():
     the objection a knowledgeable viewer forms while watching ("did he make
     these?"). Credits live on About, which already carries the full list."""
     fm, body = parse_frontmatter((CONTENT_DIR / "pages" / "reel.md").read_text(encoding="utf-8"))
-    prose_html = markdown_to_html(body)
+    prose_html = markdown_to_html(re.sub(r"<!--.*?-->", "", body, flags=re.S))
     alt = ("Nine shots from the reel: Changeling, Cloud Atlas, Invictus, Atlantic Crossing, "
            "J. Edgar, Argo, Night at the Museum, BRIO Flora and Kia EV9")
 

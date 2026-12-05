@@ -62,7 +62,8 @@ I am Geoffrey Hancock. I supervise and produce visual effects for film and telev
 # Reel 2026 | Geoffrey Hancock, VFX Supervisor and Producer
 https://thevfxsupervisor.com/reel/
 
-This is work I was responsible for as a supervisor: the problem solving, the hands-on creative, the scoping and the budgeting, and the delivery, on time and on budget.
+Shot by shot: what I did on each
+0:09 Skammerens datter II , VFX Director and VFX Producer. The serpent in the fog. On this film I storyboarded and designed the shots, supervised the shoot and the post, and did compositing. 0:11 Invictus , VFX Supervisor. The Springboks run out to a full stadium, built on the Houdini crowd pipeline I co-designed. 0:13 Invictus , VFX Supervisor. The tackle, with the breakdown from grey CG crowd to final. I co-designed the custom Houdini crowd pipeline and led the digital people, from cloth-simulated figures up close to sprite cards in the far stands. 0:16 Atlantic Crossing , Lead VFX Supervisor. A car in the snow. I ran prep, shot design, the shoot and post supervision of vendors across Europe. 0:19 Atlantic Crossing , Lead VFX Supervisor. The arrival at the steps. Same job: shot design through delivery. 0:26 Atlantic Crossing , Lead VFX Supervisor. The ship and the plane at sea. Same job: shot design through delivery. 0:41 Adventures of Ayuma , Production Designer and VFX Supervisor. The lightning. I created the world and its miniature look, and directed episode 10. 0:42 Adventures of Ayuma , Production Designer and VFX Supervisor. The deer and the winged horse. Same world, same look. 0:43 BRIO Flora , VFX Supervisor and Producer. The bird in the forest. I supervised and produced the series, built in Maya and Unreal. 0:44 BRIO Flora , VFX Supervisor and Producer. The Flora characters by the pond. Same series, same job.
 
 ---
 # Case study: Breakdown Studio, a shot-breakdown pipeline for solo VFX supervisors | the vfx supervisor
