@@ -267,6 +267,8 @@ section{padding:clamp(46px,7vw,80px) 0}
   /* the script bails before it ever starts; this also flattens any
      transform left over if the preference changes mid-session */
   .credit-track{animation:none;transform:none!important}
+  .credit-carousel{overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory}
+  .credit-item{scroll-snap-align:start}
 }
 @media (max-width:600px){.credit-item{padding:2px 26px}.credit-item .film{font-size:19px}.credit-item .dir{font-size:15px}}
 /* method modules: prominent title + description below, no bullets, no panel */
