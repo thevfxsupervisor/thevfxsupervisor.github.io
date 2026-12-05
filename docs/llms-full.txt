@@ -300,7 +300,6 @@ Many runway figures, how many months a company can keep going, sit in a spreadsh
 How it runs. One command reads a new bank export and shows me what it would change, cell by cell, without writing anything. I read that preview, and only then run the command again to write. When a month is finished, a second command turns that month from forecast into actuals, and first shows every value it will replace. The rules that sort each bank line into a category live in one small file I can read, not inside formulas.
 The check. If a closed month does not tie to the bank, the sheet is not trusted until it does. That one rule is the check I trust.
 Questions become choices. When the AI model hit something it could not know, such as whether a cost was still coming, it did not guess. Each question came to me as a short card. Where I knew the answer, it went into the sheet. Where I did not, the line stayed a forecast, written down as an open question. So a guess in the forecast is on record as a guess, not an assumption nobody remembers making.
-What I have not measured. I have not measured how much time the routine saves each month, or whether anyone made a business decision because of it. Some open questions belong to my partners, and they are marked as theirs until they answer.
 What I learned. The old one-off scripts were the danger. Several of them wrote straight into live cells, and running one again later would have quietly overwritten real figures. They now sit in an archive with a note that says do not run.
 None of this is clever. The routine is bookkeeping with a check at the end, and that check is the difference between a sheet you trust and a sheet you hope is right.
 If your numbers need the same check, contact me to discuss it .
@@ -328,7 +327,6 @@ Two things I would not skip.
 First, a second model checked the summary against the text of the slides. That check caught figures the summary had stated with full confidence and got wrong. A summary nobody checks is a rumour with a nice layout.
 Second, I chose the audio by measurement, not by ear. I ran several clean-up methods and scored each with a speech recogniser's own confidence in the words. A plain noise filter and a broadcast-style chain scored 0.955, against 0.944 for the raw recording. The impressive-sounding generative enhancer scored 0.76 to 0.84, because it quietly rewrites words. So "sounds fuller" is not the same as "clearer".
 The founder had the whole folder, view only, the next day.
-What I do not know. I do not know what he did with the folder, or thought of it. "Studio quality" is my judgement; the clarity score is the measured part.
 The process is now reusable rather than a one-off. Another team's AI assistant has it installed too, but has not done a full run yet.
 The work this pipeline replaces is post-production work, the kind I have done for years. The difference is that now it happens while I sleep, and I spend my time checking the output instead of making it.
 If you have recordings sitting in a folder, contact me to discuss it .
@@ -558,7 +556,6 @@ So I directed a small team of AI builders to make her a Windows app. One lead as
 The most useful thing in the app is a button that says "Something wrong? / Idea?". The button sits on every page, and whatever she types goes straight into the work queue, in her words.
 The result. The first release went out on 27 November, and by 1 December she was on the twelfth. On 30 November she said the app sometimes looked frozen and asked for a little working animation. She also asked whether there was a bin, so she could throw out bad photos as she saw them. Both shipped that same day, a Working sign in one release and a bin in the next.
 The speed is nice, but what matters is that the person using the app fills the work queue, and sees her own request turn up before she has forgotten asking.
-What I have not measured. I do not know how much time the app saves her, how many photos she has sorted, or whether she still opens it every day. Nobody has paid for it. And "same day" rests on the date she reported each request and the date the release went out, not on a stopwatch.
 What I kept for myself. The builders build, but I decide what goes in each release and when she gets it.
 It is a private build for her, so there is nothing to try. If you have one person with one real problem, contact me to discuss it .
 

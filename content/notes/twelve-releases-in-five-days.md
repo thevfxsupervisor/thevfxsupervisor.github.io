@@ -20,8 +20,6 @@ The most useful thing in the app is a button that says "Something wrong? / Idea?
 
 The speed is nice, but what matters is that the person using the app fills the work queue, and sees her own request turn up before she has forgotten asking.
 
-**What I have not measured.** I do not know how much time the app saves her, how many photos she has sorted, or whether she still opens it every day. Nobody has paid for it. And "same day" rests on the date she reported each request and the date the release went out, not on a stopwatch.
-
 **What I kept for myself.** The builders build, but I decide what goes in each release and when she gets it.
 
 It is a private build for her, so there is nothing to try. If you have one person with one real problem, [contact me to discuss it](/work-with-me/).

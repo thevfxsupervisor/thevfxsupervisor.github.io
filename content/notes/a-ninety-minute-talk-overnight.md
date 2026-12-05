@@ -22,8 +22,6 @@ Second, I chose the audio by measurement, not by ear. I ran several clean-up met
 
 The founder had the whole folder, view only, the next day.
 
-**What I do not know.** I do not know what he did with the folder, or thought of it. "Studio quality" is my judgement; the clarity score is the measured part.
-
 The process is now reusable rather than a one-off. Another team's AI assistant has it installed too, but has not done a full run yet.
 
 The work this pipeline replaces is post-production work, the kind I have done for years. The difference is that now it happens while I sleep, and I spend my time checking the output instead of making it.

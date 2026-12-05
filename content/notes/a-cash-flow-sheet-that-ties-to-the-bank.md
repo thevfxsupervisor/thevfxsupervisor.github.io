@@ -18,8 +18,6 @@ Many runway figures, how many months a company can keep going, sit in a spreadsh
 
 **Questions become choices.** When the AI model hit something it could not know, such as whether a cost was still coming, it did not guess. Each question came to me as a short card. Where I knew the answer, it went into the sheet. Where I did not, the line stayed a forecast, written down as an open question. So a guess in the forecast is on record as a guess, not an assumption nobody remembers making.
 
-**What I have not measured.** I have not measured how much time the routine saves each month, or whether anyone made a business decision because of it. Some open questions belong to my partners, and they are marked as theirs until they answer.
-
 **What I learned.** The old one-off scripts were the danger. Several of them wrote straight into live cells, and running one again later would have quietly overwritten real figures. They now sit in an archive with a note that says do not run.
 
 None of this is clever. The routine is bookkeeping with a check at the end, and that check is the difference between a sheet you trust and a sheet you hope is right.
