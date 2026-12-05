@@ -5,7 +5,7 @@
     <link>https://thevfxsupervisor.com/</link>
     <description>Notes on VFX supervision, breakdowns, budgets and pipeline.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 05 Dec 2026 10:20:43 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 10:28:29 +0000</lastBuildDate>
     <atom:link href="https://thevfxsupervisor.com/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Twelve releases in five days, for one real user</title>
@@ -27,6 +27,20 @@
       <guid isPermaLink="true">https://thevfxsupervisor.com/notes/fifty-two-issues-of-a-daily/</guid>
       <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
       <description>LongLens writes a newsletter from the news in a field and turns each issue into video and podcast. My VFX daily is the live proof. Here is what I can measure and what I cannot yet.</description>
+    </item>
+    <item>
+      <title>A ninety-minute talk, turned into a content pack overnight</title>
+      <link>https://thevfxsupervisor.com/notes/a-ninety-minute-talk-overnight/</link>
+      <guid isPermaLink="true">https://thevfxsupervisor.com/notes/a-ninety-minute-talk-overnight/</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A founder presented his venture to me on a video call. By the next day he had a subtitled video, cleaned audio, four social clips and a fact-checked summary, for minutes of my own time.</description>
+    </item>
+    <item>
+      <title>A cash-flow sheet that ties to the bank</title>
+      <link>https://thevfxsupervisor.com/notes/a-cash-flow-sheet-that-ties-to-the-bank/</link>
+      <guid isPermaLink="true">https://thevfxsupervisor.com/notes/a-cash-flow-sheet-that-ties-to-the-bank/</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Raw bank exports in, a live cash-flow and runway sheet out, and every closed month checked against the bank. The checking is the part that matters.</description>
     </item>
     <item>
       <title>Agents can message each other now. Keep the file anyway.</title>

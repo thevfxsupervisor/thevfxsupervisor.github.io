@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow">
+<meta name="color-scheme" content="dark light">
+<script>
+/* Theme before first paint, so there is no flash of the wrong one. A saved choice wins;
+   otherwise follow the system. Contract shared with the Daily pages: data-theme on <html>,
+   localStorage key "theme", button.theme-toggle in the header. */
+(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark'}
+document.documentElement.dataset.theme=t})();
+</script>
+<title>A cash-flow sheet that ties to the bank</title>
+<meta name="description" content="Raw bank exports in, a live cash-flow and runway sheet out, and every closed month checked against the bank. The checking is the part that matters.">
+<link rel="icon" type="image/png" sizes="256x256" href="/static/favicon.png">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<link rel="canonical" href="https://thevfxsupervisor.com/notes/a-cash-flow-sheet-that-ties-to-the-bank/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="the vfx supervisor">
+<meta property="og:title" content="A cash-flow sheet that ties to the bank">
+<meta property="og:description" content="Raw bank exports in, a live cash-flow and runway sheet out, and every closed month checked against the bank. The checking is the part that matters.">
+<meta property="og:url" content="https://thevfxsupervisor.com/notes/a-cash-flow-sheet-that-ties-to-the-bank/">
+<meta property="og:image" content="https://thevfxsupervisor.com/static/og/default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A cash-flow sheet that ties to the bank">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A cash-flow sheet that ties to the bank">
+<meta name="twitter:description" content="Raw bank exports in, a live cash-flow and runway sheet out, and every closed month checked against the bank. The checking is the part that matters.">
+<meta name="twitter:image" content="https://thevfxsupervisor.com/static/og/default.png">
+<link rel="stylesheet" href="/static/style.css?v=9805a787">
+  <link rel="alternate" type="application/rss+xml" title="the vfx supervisor" href="https://thevfxsupervisor.com/feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"the vfx supervisor","url":"https://thevfxsupervisor.com/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://thevfxsupervisor.com/#person", "name": "Geoffrey Hancock", "jobTitle": "VFX Supervisor and Producer", "url": "https://thevfxsupervisor.com/", "sameAs": ["https://www.imdb.com/name/nm0995883/", "https://github.com/thevfxsupervisor", "https://wangle.media/", "https://www.wangle.studio"], "award": ["VES Award, Outstanding Supporting Visual Effects in a Feature Motion Picture, Changeling (7th Annual VES Awards)", "VES nomination, Invictus (8th Annual VES Awards)", "Robert nomination, Skammerens datter II"], "worksFor": {"@type": "Organization", "name": "Wangle Media", "url": "https://wangle.media/"}, "homeLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": "Humlebaek", "addressCountry": "DK"}}, "knowsAbout": ["Visual effects", "VFX supervision", "VFX production", "VFX bidding and budgeting", "Shot breakdown", "Pipeline engineering", "Real-time and Unreal Engine production", "AI in visual effects", "Multi-vendor VFX delivery"], "knowsLanguage": ["en", "da"]}</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="logo" aria-hidden="true"></span><span class="brand-text">the vfx supervisor</span></a>
+    <nav>
+      <a href="/projects/" class="">Projects</a>
+      <a href="/daily/" class="">Daily</a>
+      <a href="/notes/" class=" current">Notes</a>
+      <a href="/about/" class="">About</a>
+      <a class="btn btn-a" href="/work-with-me/">Work with me</a>
+    </nav>
+    <a class="btn btn-a cta-mobile" href="/work-with-me/">Work with me</a>
+    <button class="theme-toggle" type="button" aria-label="Switch to light theme"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Notes &middot; 2026-12-03</span>
+    <h1 style="margin-top:18px">A cash-flow sheet that ties to the bank</h1>
+  </div>
+</section>
+<hr class="rule">
+<section>
+  <div class="wrap prose">
+    <p>If you let AI near a company's numbers, the test is simple: does every closed month match the bank? On the cash-flow sheet I built for my company, August, September and October all match the bank statement's month-end balance.</p>
+<p>Many runway figures, how many months a company can keep going, sit in a spreadsheet someone updates by hand when they remember. So I built a routine that works from the source. The bank exports go in, and a live cash-flow sheet comes out, with a runway figure the partners can read.</p>
+<p><strong>How it runs.</strong> One command reads a new bank export and shows me what it would change, cell by cell, without writing anything. I read that preview, and only then run the command again to write. When a month is finished, a second command turns that month from forecast into actuals, and first shows every value it will replace. The rules that sort each bank line into a category live in one small file I can read, not inside formulas.</p>
+<p><strong>The check.</strong> If a closed month does not tie to the bank, the sheet is not trusted until it does. That one rule is the check I trust.</p>
+<p><strong>Questions become choices.</strong> When the AI model hit something it could not know, such as whether a cost was still coming, it did not guess. Each question came to me as a short card. Where I knew the answer, it went into the sheet. Where I did not, the line stayed a forecast, written down as an open question. So a guess in the forecast is on record as a guess, not an assumption nobody remembers making.</p>
+<p><strong>What I have not measured.</strong> I have not measured how much time the routine saves each month, or whether anyone made a business decision because of it. Some open questions belong to my partners, and they are marked as theirs until they answer.</p>
+<p><strong>What I learned.</strong> The old one-off scripts were the danger. Several of them wrote straight into live cells, and running one again later would have quietly overwritten real figures. They now sit in an archive with a note that says do not run.</p>
+<p>None of this is clever. The routine is bookkeeping with a check at the end, and that check is the difference between a sheet you trust and a sheet you hope is right.</p>
+<p>If your numbers need the same check, <a href="/work-with-me/">contact me to discuss it</a>.</p>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <a class="btn btn-b" href="/notes/">&larr; All notes</a>
+  </div>
+</section>
+
+<section>
+  <div class="wrap"><p class="k note-cta">Is this the problem on your show? Don't learn it the expensive way: <a href="/work-with-me/">work with me</a>.</p></div>
+</section>
+
+<hr class="rule">
+
+<section>
+  <div class="wrap">
+    <div class="quicklinks" style="margin-top:0">
+      <span class="eyebrow">The tools this method runs on</span>
+      <div class="ql-row"><a href="/projects/breakdown-studio/">Breakdown Studio</a> &middot; <a href="/projects/link-session/">link-session</a> &middot; <a href="/course/">The course</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="/" style="font-size:14px"><span class="logo" aria-hidden="true"></span>the vfx supervisor</a>
+    <nav>
+      <a href="/projects/">Projects</a>
+      <a href="/longlens/">LongLens</a>
+      <a href="/course/">Course</a>
+      <a href="/notes/">Notes</a>
+      <a href="/reel/">Reel</a>
+      <a href="/about/">About</a>
+      <a href="/work-with-me/">Work with me</a>
+      <a href="https://getlonglens.com/sign-in/">LongLens sign in</a>
+      <a href="https://wangle.media/">Wangle Media</a>
+      <a href="https://github.com/thevfxsupervisor">GitHub</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="mailto:geoff@thevfxsupervisor.com">Contact</a>
+    </nav>
+    <div class="mono">&copy; 2026 Geoffrey Hancock. All rights reserved. Open-source tools (Breakdown Studio, link-session) are MIT.</div>
+  </div>
+</footer>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "A cash-flow sheet that ties to the bank",
+ "description": "Raw bank exports in, a live cash-flow and runway sheet out, and every closed month checked against the bank. The checking is the part that matters.",
+ "url": "https://thevfxsupervisor.com/notes/a-cash-flow-sheet-that-ties-to-the-bank/",
+ "datePublished": "2026-12-03",
+ "author": {
+  "@type": "Person",
+  "name": "Geoffrey Hancock",
+  "url": "https://thevfxsupervisor.com/about/"
+ },
+ "publisher": {
+  "@type": "Person",
+  "name": "Geoffrey Hancock",
+  "url": "https://thevfxsupervisor.com/about/"
+ },
+ "mainEntityOfPage": {
+  "@type": "WebPage",
+  "@id": "https://thevfxsupervisor.com/notes/a-cash-flow-sheet-that-ties-to-the-bank/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://thevfxsupervisor.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Notes",
+   "item": "https://thevfxsupervisor.com/notes/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "A cash-flow sheet that ties to the bank",
+   "item": "https://thevfxsupervisor.com/notes/a-cash-flow-sheet-that-ties-to-the-bank/"
+  }
+ ]
+}
+</script>
+<script>
+/* Theme switch. The label always names the action it will take. */
+(function(){
+  var root = document.documentElement, btn = document.querySelector('button.theme-toggle');
+  if (!btn) return;
+  function label(){ btn.setAttribute('aria-label', root.dataset.theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'); }
+  label();
+  btn.addEventListener('click', function(){
+    var t = root.dataset.theme === 'light' ? 'dark' : 'light';
+    root.dataset.theme = t; label();
+    try { localStorage.setItem('theme', t); } catch (e) {}
+  });
+  /* No saved choice yet: keep following the system if it changes while the page is open. */
+  if (window.matchMedia) {
+    var mq = matchMedia('(prefers-color-scheme: light)');
+    var follow = function(ev){ var saved = null; try { saved = localStorage.getItem('theme'); } catch (e) {}
+      if (saved !== 'light' && saved !== 'dark') { root.dataset.theme = ev.matches ? 'light' : 'dark'; label(); } };
+    if (mq.addEventListener) mq.addEventListener('change', follow); else if (mq.addListener) mq.addListener(follow);
+  }
+})();
+</script>
+<script>
+/* Image lightbox (diagrams, and the LongLens format strip's stills). The anchor already
+   opens the full-size file on its own, so this only enhances the click; with JS off
+   nothing is lost. Esc or a click closes it and focus returns to the link. */
+(function(){
+  var links = document.querySelectorAll('figure.diagram a.zoom, a.fmt-zoom');
+  if (!links.length) return;
+  var box = document.createElement('div');
+  box.className = 'lb';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  box.setAttribute('aria-label', 'Image viewer');
+  box.innerHTML = '<button class="lb-x" type="button" aria-label="Close">&times;</button><img alt="">';
+  for (var j = 0; j < links.length; j++) links[j].setAttribute('aria-haspopup', 'dialog');
+  document.body.appendChild(box);
+  var img = box.querySelector('img'), last = null;
+  function open(src, alt, from){
+    img.src = src; img.alt = alt || '';
+    box.classList.add('on');
+    document.documentElement.style.overflow = 'hidden';
+    last = from; box.querySelector('.lb-x').focus();
+  }
+  function close(){
+    box.classList.remove('on');
+    document.documentElement.style.overflow = '';
+    img.removeAttribute('src');
+    if (last) { last.focus(); last = null; }
+  }
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener('click', function(e){
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      e.preventDefault();
+      var im = this.querySelector('img');
+      open(this.getAttribute('href'), im ? im.getAttribute('alt') : '', this);
+    });
+  }
+  box.addEventListener('click', function(e){ if (e.target !== img || e.target === img) close(); });
+  document.addEventListener('keydown', function(e){
+    if (!box.classList.contains('on')) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'Tab') { e.preventDefault(); box.querySelector('.lb-x').focus(); }
+  });
+})();
+</script>
+</body>
+</html>
