@@ -48,7 +48,7 @@ final_secondary_href: /about/
 
 ## Animation reel
 
-[Watch the 2026 animation reel](https://youtu.be/m1zTxK_X__8). What I did on each piece:
+What I did on each piece:
 
 - [0:00](https://youtu.be/m1zTxK_X__8?t=0) **LEGO City YouTube Shorts** (2023). Previz in Maya for a series of vertical Shorts, staged inside the YouTube Shorts frame.
 - [0:10](https://youtu.be/m1zTxK_X__8?t=10) **LEGO City brand spot** (2018). Animation director, working with live-action director Kenneth Kainz.

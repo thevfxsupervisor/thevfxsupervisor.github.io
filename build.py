@@ -784,6 +784,74 @@ def reel_facade(poster_alt, eager=False):
 </div>'''
 
 
+ANIM_ID = "m1zTxK_X__8"
+ANIM_SECONDS = 66
+
+
+def anim_facade():
+    """Same facade as the VFX reel, for the YouTube animation reel."""
+    return f'''<div class="reel-embed">
+  <button class="reel-play" type="button" data-yt="{ANIM_ID}"
+          data-src="https://www.youtube-nocookie.com/embed/{ANIM_ID}?enablejsapi=1&amp;rel=0&amp;playsinline=1&amp;modestbranding=1"
+          aria-label="Play the animation reel with sound, {ANIM_SECONDS} seconds">
+    <img src="{SITE_ROOT}static/anim-reel-poster.jpg" alt="Nine frames from the animation reel: LEGO City, BRIO Flora, Playmobil Ayuma and LEGO Ninjago"
+         width="1600" height="900" loading="lazy">
+    <span class="reel-play-btn" aria-hidden="true"></span>
+    <span class="reel-hint mono" aria-hidden="true">Play the animation reel &middot; 1:06</span>
+  </button>
+  <noscript>
+    <p class="mono" style="margin-top:10px"><a href="https://youtu.be/{ANIM_ID}">Watch the animation reel on YouTube</a></p>
+  </noscript>
+</div>'''
+
+
+# Timestamp links stay on the page: they scroll to the player, start it if it
+# has not started, and seek. Without JS they are plain in-page anchors.
+SEEK_SCRIPT = """<script>
+(function () {
+  function post(f, origin, msg) { try { f.contentWindow.postMessage(JSON.stringify(msg), origin); } catch (e) {} }
+  document.querySelectorAll('.reel-play[data-yt]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      var st = b.getAttribute('data-start');
+      f.src = b.dataset.src + '&autoplay=1' + (st ? '&start=' + st : '');
+      f.title = 'Geoffrey Hancock, animation reel';
+      f.allow = 'autoplay; fullscreen; picture-in-picture';
+      f.allowFullscreen = true;
+      f.setAttribute('frameborder', '0');
+      b.parentNode.replaceChild(f, b);
+    });
+  });
+  document.querySelectorAll('a[data-seek]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var box = document.getElementById(a.getAttribute('data-target'));
+      if (!box) return;
+      e.preventDefault();
+      var n = parseInt(a.getAttribute('data-seek'), 10) || 0;
+      var yt = a.getAttribute('data-kind') === 'yt';
+      box.scrollIntoView({behavior: 'smooth', block: 'start'});
+      var b = box.querySelector('.reel-play');
+      var f = box.querySelector('iframe');
+      if (b) {
+        b.setAttribute('data-start', String(n));
+        b.click();
+        f = box.querySelector('iframe');
+      } else if (f) {
+        if (yt) {
+          post(f, 'https://www.youtube-nocookie.com', {event: 'command', func: 'seekTo', args: [n, true]});
+          post(f, 'https://www.youtube-nocookie.com', {event: 'command', func: 'playVideo', args: []});
+        } else {
+          post(f, 'https://player.vimeo.com', {method: 'setCurrentTime', value: n});
+          post(f, 'https://player.vimeo.com', {method: 'play'});
+        }
+      }
+      if (f) { try { f.focus({preventScroll: true}); } catch (x) {} }
+    });
+  });
+})();
+</script>"""
+
+
 REEL_SCRIPT = """<script>
 /* Click swaps the still for the Vimeo player. Nothing third-party loads until
    then, so scrolling past costs no request and no cookie.
@@ -806,12 +874,13 @@ REEL_SCRIPT = """<script>
    next tap is a real gesture ON THE VIDEO ELEMENT, which is allowed to start
    with sound. That is one extra tap in the same spot they just tapped, in
    exchange for actually hearing the thing. */
-document.querySelectorAll('.reel-play').forEach(function (b) {
+document.querySelectorAll('.reel-play:not([data-yt])').forEach(function (b) {
   b.addEventListener('click', function () {
     /* hover:none AND pointer:coarse means a phone or tablet, and excludes a
        touchscreen laptop, which behaves like desktop here. */
     var touch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
-    var src = b.dataset.src + (touch ? '' : '&autoplay=1');
+    var src = b.dataset.src + (touch ? '' : '&autoplay=1')
+      + (b.getAttribute('data-start') ? '#t=' + b.getAttribute('data-start') + 's' : '');
 
     var f = document.createElement('iframe');
     f.src = src;
@@ -856,6 +925,18 @@ def render_reel():
     these?"). Credits live on About, which already carries the full list."""
     fm, body = parse_frontmatter((CONTENT_DIR / "pages" / "reel.md").read_text(encoding="utf-8"))
     prose_html = markdown_to_html(re.sub(r"<!--.*?-->", "", body, flags=re.S))
+    # timestamp links stay on the page (see SEEK_SCRIPT); no JS: in-page anchor
+    prose_html = re.sub(
+        r'<a href="https://vimeo\.com/' + REEL_ID + r'#t=(\d+)s">([^<]*)</a>',
+        r'<a href="#reel" data-seek="\1" data-target="reel" data-kind="vimeo" title="Play the VFX reel from \2">\2</a>',
+        prose_html)
+    prose_html = re.sub(
+        r'<a href="https://youtu\.be/' + ANIM_ID + r'\?t=(\d+)">([^<]*)</a>',
+        r'<a href="#anim-reel" data-seek="\1" data-target="anim-reel" data-kind="yt" title="Play the animation reel from \2">\2</a>',
+        prose_html)
+    prose_html = prose_html.replace(
+        "<h2>Animation reel</h2>",
+        '<h2>Animation reel</h2>\n<div id="anim-reel" class="anim-stage">' + anim_facade() + '</div>', 1)
     alt = ("Nine shots from the reel: Changeling, Cloud Atlas, Invictus, Atlantic Crossing, "
            "J. Edgar, Argo, Night at the Museum, BRIO Flora and Kia EV9")
 
@@ -883,7 +964,7 @@ def render_reel():
     <h1 class="sr">{html.escape(fm["h1"], quote=False)}</h1>
   </div>
 </section>
-<section class="reel-stage">
+<section class="reel-stage" id="reel">
   <div class="wrap wrap-wide">
     {reel_facade(alt, eager=True)}
   </div>
@@ -910,7 +991,7 @@ def render_reel():
         ("Notes", SITE_ROOT + "notes/"),
         ("The course", SITE_ROOT + "course/"),
     ])
-    extra = '<script type="application/ld+json">\n' + video_ld + '\n</script>\n' + REEL_SCRIPT
+    extra = '<script type="application/ld+json">\n' + video_ld + '\n</script>\n' + REEL_SCRIPT + SEEK_SCRIPT
     return render_shell(fm.get("title", ""), fm.get("description", ""), content,
                         nav_active="reel", extra_script=extra, canonical_path="reel/")
 
