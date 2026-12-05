@@ -33,3 +33,11 @@ final_secondary_href: /about/
 - [0:43](https://vimeo.com/1220476123#t=43s) **BRIO Flora**, VFX Supervisor and Producer. The bird in the forest. I supervised and produced the series, built in Maya and Unreal.
 - [0:44](https://vimeo.com/1220476123#t=44s) **BRIO Flora**, VFX Supervisor and Producer. The Flora characters by the pond. Same series, same job.
 
+
+## Animation reel
+
+[Watch the animation reel on YouTube](https://youtu.be/9g-E45IFoVA). What I did on each piece in it:
+
+- **LEGO City brand spot** (2018). Animation director, working with live-action director Kenneth Kainz.
+- **LEGO Ninjago**, seasons 4 to 7. Art director, and animation director for the season intros.
+- **Playmobil: The Adventures of Ayuma**. Art director on 11 episodes, and [director of episode 10](https://youtu.be/GcnhfxU7KQ8).
