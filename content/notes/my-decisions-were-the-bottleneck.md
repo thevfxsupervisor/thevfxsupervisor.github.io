@@ -14,13 +14,13 @@ There is a job application in one work stream, a product release in another, a s
 
 Those questions used to arrive as paragraphs in a chat window, which meant I had to be at the desk, read the context, work out what was being asked, and type an answer. If I was out, the work waited.
 
-So I changed the shape of the question. Every open question now arrives as a card, with a plain title, a few lines of context, and options, ideally with my recommended one first. I tap an option, or type a line, and the agent reads my answer and carries on. If a card blocks an agent completely, my phone pings once. The rest wait on my dashboard.
+So I changed the shape of the question, and where it lands. I built a small private dashboard, a web page I open on my phone or my desk. Every open question now arrives there as a card, with a plain title, a few lines of context, and options, ideally with my recommended one first. I tap an option, or type a line, and the agent reads my answer and carries on. If a card blocks an agent completely, my phone pings once. The rest wait on my dashboard.
 
 **The result.** I counted on 2 December: 302 real cards since 19 November, 294 answered, 153 from my phone. Which means about half the decisions in two weeks were made away from a desk, between other things.
 
 That count comes from the card log, test cards taken out. But the log does not tell me how long each card waited, or how much work would have stalled without the cards.
 
-**What I learned writing the cards.** A good card makes the agent do the thinking first. The agent has to name the options, say what each one does, and pick one. If the agent cannot do that, the question is not ready. A bad card is just a paragraph with buttons on it.
+**What I ask of every card.** A good card makes the agent do the thinking first. The agent has to name the options, say what each one does, and pick one. If the agent cannot do that, the question is not ready. A bad card is just a paragraph with buttons on it.
 
 **What it is not.** The card queue is not a send button. Anything that goes out to a real person is still my call. And so far I am the only user.
 
