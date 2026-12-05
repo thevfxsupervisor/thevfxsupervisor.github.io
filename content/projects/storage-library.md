@@ -3,7 +3,7 @@ type: project
 slug: storage-library
 title: Case study: storage-library, one archive from a shelf of old drives, with nothing lost | the vfx supervisor
 description: How I turned decades of drives into one organized library and proved every copy by its content before deleting a single file. Open-source tools and agent skills, MIT.
-eyebrow: Case study
+eyebrow:
 h1: I turned a shelf of old drives into one library, and proved every copy by its content before deleting a single file
 lede: storage-library fingerprints every file, counts only the copies it can prove, and blocks any delete until the other copies are proven by content. Open source, MIT.
 cred: Designed and run by me on my own archive, with AI agents doing the hands-on work under rules they cannot skip.

@@ -3,7 +3,7 @@ type: page
 slug: reel
 title: Reel 2026 | Geoffrey Hancock, VFX Supervisor and Producer
 description: Demo reel: Changeling, J. Edgar, Invictus, Argo, Cloud Atlas. Complex VFX sequences delivered on time and on budget, by supervisor Geoffrey Hancock.
-eyebrow: Reel 2026, 74 seconds
+eyebrow:
 h1: Reel 2026, Geoffrey Hancock, VFX supervisor and producer
 vimeo_id: 1220476123
 vimeo_url: https://vimeo.com/1220476123

@@ -3,7 +3,7 @@ type: page
 slug: thanks
 title: You are on the waitlist | the vfx supervisor
 description: Thanks for joining the waitlist. Your resource is on its way.
-eyebrow: You are on the list
+eyebrow:
 h1: Check your inbox.
 ---
 

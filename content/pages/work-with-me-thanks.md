@@ -3,7 +3,7 @@ type: page
 slug: work-with-me-thanks
 title: Message sent | the vfx supervisor
 description: Thanks for your message. Geoff reads every one himself and replies personally.
-eyebrow: Message sent
+eyebrow:
 h1: Thanks, I have it.
 ---
 

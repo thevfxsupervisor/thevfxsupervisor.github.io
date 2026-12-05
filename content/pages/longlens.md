@@ -3,7 +3,7 @@ type: page
 slug: longlens
 title: I built LongLens | the vfx supervisor
 description: I built LongLens, which writes a newsletter under your name on what changed in your field and what it means for your clients. My own VFX Supervisor Daily runs on it. Free pilot at getlonglens.com.
-eyebrow: Case study
+eyebrow:
 h1: I built LongLens so your clients hear the news from you.
 cta_label: Ask for a free week
 cta_href: https://getlonglens.com/contact/

@@ -3,7 +3,7 @@ type: page
 slug: about
 title: About | Geoffrey Hancock, the vfx supervisor
 description: Geoffrey Hancock, VFX supervisor and producer: VES Award for Changeling. Argo, Cloud Atlas, Invictus. 20+ years, Copenhagen, freelance VFX supervision.
-eyebrow: About
+eyebrow:
 h1: Geoffrey Hancock
 contact_email: geoff@thevfxsupervisor.com
 final_p: Copenhagen area. Open to roles in AI in production and in VFX supervision and production, in Denmark or remote, and to freelance supervision on site, remote or hybrid. I read everything myself.

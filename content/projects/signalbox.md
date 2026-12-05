@@ -3,7 +3,7 @@ type: project
 slug: signalbox
 title: SignalBox: a whole episode at a time | the vfx supervisor
 description: The slow part was never one video. SignalBox builds a whole episode from what your tracker already knows, revisions included, in the normal review. MIT.
-eyebrow: Case study
+eyebrow:
 h1: The slow part was never making one video. It was making a whole episode without hand-assembling every shot.
 lede: SignalBox reads the connections already sitting in your production tracker, builds the shot from them, and takes revision notes back through the same review.
 cred: Built and run by one person, on one workstation, against a live Autodesk Flow site on an in-development animated short.

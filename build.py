@@ -732,6 +732,8 @@ def _overscan_favicon(html_out, canonical_path):
 
 
 def render_shell(title, description, content_html, nav_active=None, extra_script="", canonical_path="", robots="index, follow"):
+    # Geoff, 5 Dec 2026: no eyebrow above a page heading, on any page. A blank eyebrow prints nothing.
+    content_html = re.sub(r'<span class="eyebrow">\s*</span>\s*', '', content_html)
     html_out = BASE_TEMPLATE
     html_out = html_out.replace("{{ROBOTS}}", robots)
     html_out = html_out.replace("{{TITLE}}", html.escape(title, quote=False))

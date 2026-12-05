@@ -3,7 +3,7 @@ type: page
 slug: work-with-me
 title: Work with me | the vfx supervisor
 description: VES Award-winning VFX supervisor and producer. Bid review, supervision and AI-assisted pipelines built to land on budget and on time.
-eyebrow: Work with me
+eyebrow:
 h1: Don't learn the hard lessons the expensive way.
 lede: I am a VES Award-winning VFX supervisor and producer. Twenty-plus years on features and television taught me where the money leaks, which bids will move, and which "we will do it with AI" promises are real. Get me in before the shoot, while the surprises are still cheap to fix: VFX built to land on budget and on time, with one person who owns it.
 logistics: Copenhagen-based. On set, remote or hybrid.

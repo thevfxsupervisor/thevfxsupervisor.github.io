@@ -3,7 +3,7 @@ type: project
 slug: feature-vfx-shot-pipeline
 title: Case study: a five-vendor shot list through several re-cuts, and the errors we caught | the vfx supervisor
 description: Several re-cuts, five vendors, several hundred VFX shots: how the shot list reached a clean final cut, and the errors we caught on the way, from a one-frame bug that halved the apparent VFX count to ten shots wrongly flagged missing.
-eyebrow: Case study
+eyebrow:
 h1: Every re-cut changed every timecode. We caught the errors that would have scrambled the shot list, and the final cut landed clean.
 lede: As VFX Producer, I ran the VFX production office and the shot pipeline on a Nordic feature with five vendors and several hundred VFX shots, through several re-cuts, from the first breakdown to deliveries coming back. My AI agents did the mechanical work, with the footage pipeline on our own machines. Every pipeline call and every send were mine.
 cred: Shot IDs, re-cut tracking, vendor reference clips and delivery tracking, run by one person across several re-cuts.

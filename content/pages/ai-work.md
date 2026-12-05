@@ -5,7 +5,7 @@ title: AI work | Geoffrey Hancock
 description: Geoffrey Hancock builds AI that does real work and checks it before anyone relies on it. 2026 results: LongLens, Breakdown Studio, a team of AI agents, a decision queue, a content-pack tool and more, each with the number that shows it.
 eyebrow:
 h1: I build AI that does real work, and I check it before anyone relies on it.
-email: geoff@geoffreyhancock.com
+email: geoff@thevfxsupervisor.com
 hero_secondary_label: Try LongLens
 hero_secondary_href: https://getlonglens.com
 final_h2: Hiring for AI work?
@@ -18,13 +18,13 @@ I am Geoffrey Hancock. This year my AI systems put out a daily newsletter, shipp
 
 ## Results from 2026
 
-### LongLens: 52 daily issues, about 21 dollars of AI fees in November
+### LongLens: your news, read, heard or watched
 
 [LongLens](https://getlonglens.com) is a service I built that writes a branded newsletter from the news in one field, then turns each issue into a podcast and a short video. Between 7 October and 2 December, LongLens put out 52 issues of my VFX daily, and in November the AI fees for every newsletter it ran came to about 21 US dollars. Before an issue goes out, LongLens checks names and figures against the original story.
 
 [Try LongLens](https://getlonglens.com) · [What it costs to run](/notes/fifty-two-issues-of-a-daily/)
 
-### Breakdown Studio: 98 percent agreement on 9,188 checked reads
+### Breakdown Studio: weeks of shot logging, done in an afternoon
 
 Logging every shot in a film's edit by hand takes weeks, so I built [Breakdown Studio](/projects/breakdown-studio/), open-source software that does it in an afternoon. On a real feature film, Breakdown Studio read 9,188 slates (the label filmed at the start of each shot), and its reads agreed with a person's verified answers 98 percent of the time.
 
@@ -56,7 +56,7 @@ Over ten days an AI agent posted 96 listings on two marketplaces, answered about
 
 ### A team of AI agents, working every day since March 2026
 
-My agents update code on my projects, write sales briefings, research markets and help run LongLens. They coordinate over shared files with no server, using [link-session](/projects/link-session/), which I open-sourced, and a scheduled agent runs 47 jobs on a clock. When I found the team spending about a fifth of a day's usage budget messaging each other about status, I cut it by changing the design, not the instructions.
+My agents update code on my projects, write sales briefings, research markets and help run LongLens. They coordinate over shared files with no server, using [link-session](/projects/link-session/), which I open-sourced, and a scheduled agent runs dozens of jobs on a clock. When I found the team spending about a fifth of a day's usage budget messaging each other about status, I cut it by changing the design, not the instructions.
 
 [How the agents work as a team](/projects/link-session/) · [The cheapest message is the one nobody sends](/notes/the-cheapest-message-is-the-one-nobody-sends/)
 
@@ -76,4 +76,4 @@ Before that I spent 20 years running visual effects on film and TV, leading team
 
 **Tools.** Claude Code every day, and before it ChatGPT, Codex, Gemini CLI and GitHub Copilot. MCP servers, Python (basic), Autodesk Flow (ShotGrid), Unreal Engine.
 
-**Contact.** [geoff@geoffreyhancock.com](mailto:geoff@geoffreyhancock.com) · [GitHub](https://github.com/thevfxsupervisor)
+**Contact.** [geoff@thevfxsupervisor.com](mailto:geoff@thevfxsupervisor.com) · [GitHub](https://github.com/thevfxsupervisor)

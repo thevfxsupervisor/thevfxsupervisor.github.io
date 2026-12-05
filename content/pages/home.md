@@ -3,10 +3,10 @@ type: page
 slug: home
 title: the vfx supervisor | Geoffrey Hancock, VFX Supervisor and Producer
 description: Geoffrey Hancock, VFX supervisor and producer: VES Award for Changeling. Argo, Cloud Atlas, Invictus. Building AI into production since early 2025. Copenhagen area. Watch the 2026 reel.
-hero_eyebrow: Geoffrey Hancock
+hero_eyebrow:
 hero_h1: Award-winning VFX, and the AI that does the legwork.
 hero_h1_accent: the AI that does the legwork.
-hero_lede: I supervise and produce visual effects for film and television. Since early 2025 I have built AI into that work, and checked each piece before anyone relied on it.
+hero_lede: I am Geoffrey Hancock. I supervise and produce visual effects for film and television. Since early 2025 I have built AI into that work, and checked each piece before anyone relied on it.
 cta_primary_label: Watch the reel
 cta_secondary_href: /ai-work/
 cta_secondary_label: See my AI work

@@ -3,7 +3,7 @@ type: project
 slug: feature-vfx-production-office
 title: Case study: five vendors, a moving cut, and every VFX cost change in the client's next report | the vfx supervisor
 description: Five vendors, a moving cut and first bids over budget: how I kept every VFX cost change in the client's next report, and cut not one shot when the budget came under pressure.
-eyebrow: Case study
+eyebrow:
 h1: Five vendors, a cut that never sat still, and every VFX cost change in front of the client while there was still time to choose.
 lede: I ran the VFX money on a Nordic feature: bidding, five vendor contracts, budget control and the client's financial reporting. My AI production office did the legwork, with the footage pipeline on our own machines. I made every call and every send.
 cred: Bidding, five vendor contracts, the live forecast and the client's financial pack, run by one producer through delivery.

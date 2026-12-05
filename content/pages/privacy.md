@@ -3,7 +3,7 @@ type: page
 slug: privacy
 title: Privacy | the vfx supervisor
 description: What I collect when you join the waitlist, save a spot for The VFX Supervisor Daily, or send the work-with-me form, why, how long I keep it, and your rights.
-eyebrow: Privacy
+eyebrow:
 h1: What I do with your details.
 ---
 

@@ -3,7 +3,7 @@ type: page
 slug: contact
 title: Contact | Geoffrey Hancock, the vfx supervisor
 description: Get in touch with Geoffrey Hancock, VFX supervisor and producer building AI into production. Email geoff@thevfxsupervisor.com. Copenhagen area, Denmark or remote.
-eyebrow: Contact
+eyebrow:
 h1: Get in touch
 ---
 
