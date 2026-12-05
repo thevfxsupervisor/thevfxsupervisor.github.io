@@ -6,7 +6,7 @@ description: Geoffrey Hancock, VFX supervisor and producer: VES Award for Change
 hero_eyebrow:
 hero_h1: Award-winning VFX, and the AI that does the legwork.
 hero_h1_accent: the AI that does the legwork.
-hero_lede: I am Geoffrey Hancock. I supervise and produce visual effects for film and television. Since 2025 I also build AI tools that take the slow work off a production: logging every shot in an edit now takes an afternoon, not weeks.
+hero_lede: I am Geoffrey Hancock. I supervise and produce visual effects for film and television. Since 2025 I also build AI tools that speed up the slow work during production and incorporate 24/7 agents as specialized working partners.
 cta_primary_label: Watch the reel
 cta_secondary_href: /ai-work/
 cta_secondary_label: See my AI work
