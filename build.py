@@ -744,7 +744,7 @@ def render_shell(title, description, content_html, nav_active=None, extra_script
     html_out = html_out.replace("{{CANONICAL}}", SITE_CANONICAL.rstrip("/") + "/" + canonical_path.lstrip("/"))
     html_out = html_out.replace("{{OG_IMAGE}}", _og_image_for(canonical_path))
     html_out = _overscan_favicon(html_out, canonical_path)
-    for key in ("reel", "ai", "projects", "notes", "about"):
+    for key in ("reel", "ai", "projects", "daily", "about"):
         cls = " current" if key == nav_active else ""
         html_out = html_out.replace("{{NAV_%s}}" % key.upper(), cls)
     html_out = html_out.replace("{{EXTRA_SCRIPT}}", extra_script)
@@ -1103,7 +1103,7 @@ def render_home():
     <h1 style="margin-top:18px">{h1}</h1>
     <p class="lede">{html.escape(fm.get("hero_lede",""), quote=False)}</p>
     <div class="cta-row">
-      <a class="btn btn-a" href="{fm.get("cta_secondary_href","")}">{html.escape(fm.get("cta_secondary_label",""), quote=False)}</a>
+      <a class="btn btn-quiet" href="{fm.get("cta_secondary_href","")}">{html.escape(fm.get("cta_secondary_label",""), quote=False)}</a>
     </div>
   </div>
 </section>
@@ -1119,6 +1119,16 @@ def render_home():
 <section id="proof" class="proof-strip" aria-label="Results">
   <div class="wrap">
     <ul class="proof">{proofs_html}</ul>
+  </div>
+</section>
+
+<section id="daily" class="home-daily" aria-labelledby="home-daily-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="home-daily-h">{html.escape(DAILY_NAME, quote=False)}</h2>
+      <p class="k">Most mornings I put out a short briefing on what the day's VFX news means, with a link to every story. You can read it, and often listen to it too. I make it with LongLens, the newsletter system I built.</p>
+    </div>
+    <div class="cta-row"><a class="btn btn-quiet" href="{DAILY_PATH}">Read the latest Daily</a></div>
   </div>
 </section>
 

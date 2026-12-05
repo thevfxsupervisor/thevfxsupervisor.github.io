@@ -54,6 +54,14 @@ p{margin:0}
 .btn-a:hover{background:var(--amber-soft)}
 .btn-b{border-color:var(--line2);color:var(--txt);background:transparent}
 .btn-b:hover{border-color:var(--amber);color:var(--amber)}
+/* Quiet button (Geoff, 5 Dec 2026: the filled monospace blocks looked out of place). Body type,
+   accent text and a thin accent outline, no fill. Shared by the header Contact and the home hero
+   and Daily buttons so they read as one family. The accent passes AA on both themes as text. */
+.btn-quiet,.hdr-contact{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:0;
+  color:var(--amber);background:transparent;border:1px solid var(--amber);border-radius:10px}
+.btn.btn-quiet{padding:11px 20px}
+.btn.btn-quiet:hover{transform:none}
+.btn-quiet:hover,.hdr-contact:hover{color:var(--amber-soft);border-color:var(--amber-soft);background:rgba(5,133,248,.08)}
 .btn:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 .pill{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;
   padding:3px 8px;border-radius:20px;border:1px solid;white-space:nowrap}
@@ -75,48 +83,41 @@ header.top{position:sticky;top:0;z-index:40;backdrop-filter:blur(9px);
 .top nav a:hover{color:var(--txt)}
 .top nav a.current{color:var(--amber)}
 .top .btn{padding:9px 15px}
-.top nav a.btn-a,.top nav a.btn-a:hover{color:var(--on-accent);font-weight:600}
-/* Phone-width CTA: the in-nav "Work with me" button hides at 560px (below), and this compact
-   twin takes over right there, living in the brand row (between wordmark and theme toggle).
-   FIXED 2026-10-14 (review caught it): this swap and the two-row stacking below used to fire at
-   different breakpoints (560 vs 480), so 481-559px got a single row with brand + 4 links +
-   this button + the toggle all at once, which didn't fit and caused horizontal scroll. Both now
-   fire at 560px together, so the row that doesn't fit never renders. Geoff: the page that earns
-   must stay reachable on a phone. Hidden above 560px, where the in-nav button already does the
-   job. */
-.cta-mobile{display:none}
-/* Small screens: keep every SECTION reachable (tighten instead of hiding).
-   The in-nav CTA drops on phones (.cta-mobile replaces it, see above). */
+/* Header Contact (Geoff, 5 Dec 2026: "style looks out of place and better on the right not
+   center"). ONE link, outside the nav, sitting right next to the theme toggle at every width.
+   Same height and radius as the toggle, in the shared quiet-button style (see .btn-quiet), instead
+   of the filled accent block it used to be. It replaced the in-nav button plus the separate
+   .cta-mobile twin, so there is no swap breakpoint to keep aligned any more. */
+.hdr-contact{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+  box-sizing:border-box;height:44px;padding:0 16px;font-size:14px;
+  text-decoration:none;white-space:nowrap;transition:border-color .15s ease,color .15s ease,background .15s ease}
+.hdr-contact:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+/* Small screens: keep every SECTION reachable (tighten instead of hiding). */
 @media(max-width:820px){
   .top nav{gap:14px}
   .top nav a{font-size:11.5px}
   .top .btn{padding:7px 11px}
+  .hdr-contact{padding:0 12px}
 }
 @media(max-width:560px){
   .top .wrap{gap:10px}
   .top nav{gap:12px}
   .top nav a{font-size:11px}
-  .top nav a.btn-a{display:none}
   .top .logo{width:32px;height:32px}
   .brand{font-size:14px;gap:8px}
-  /* Compact: smaller horizontal padding, 13px text, still a real 44px touch target
-     (Geoff, 2026-10-14: the button must stay this small so the wordmark has room to live). */
-  .cta-mobile{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
-    box-sizing:border-box;padding:0 9px;font-size:13px;white-space:nowrap;flex:0 0 auto}
+  .hdr-contact{padding:0 12px}
 }
-/* 560px: the wrap breakpoint below (aligned with the CTA swap above, see its comment) moves nav
-   to its own full-width row (order:3), so this query only has brand, .cta-mobile and the toggle
-   left on row one; order:0 on all three keeps them in that DOM order, and the toggle's own
-   margin-left:auto (below) pushes it to the row's right edge. */
+/* 560px: the wrap breakpoint below moves nav to its own full-width row (order:3), so row one
+   holds brand, Contact and the toggle; Contact's margin-left:auto pushes Contact and the toggle
+   together to the right edge. */
 /* Most phones are 360-430px wide (Geoff, 2026-10-14). On a personal-brand site the NAME matters
-   more than the logo, so it stays next to the compact CTA and the toggle down to 360px by
-   tightening the row (brand text a touch smaller, less gap, a slightly smaller logo) rather than
-   dropping to the logo alone. */
+   more than the logo, so it stays next to Contact and the toggle down to 360px by tightening the
+   row rather than dropping to the logo alone. */
 @media(max-width:430px){
   .top .wrap{gap:6px}
   .brand{font-size:12px;gap:5px}
   .top .logo{width:26px;height:26px}
-  .cta-mobile{padding:0 7px}
+  .hdr-contact{padding:0 8px}
 }
 /* Only below 360px may the name drop: the wordmark would not fit next to the button and toggle
    at this width even at its smallest readable size, so the logo stands alone (accessible name
@@ -505,7 +506,7 @@ footer .mono{font-size:11.5px}
    data-theme on <html>, localStorage key "theme"). Hidden when no script ran, since then it
    could do nothing; the system preference still applies through the media query above. */
 .theme-toggle{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
-  width:44px;height:44px;margin-left:4px;padding:0;border:1px solid var(--line2);border-radius:10px;
+  width:44px;height:44px;margin-left:-8px;padding:0;border:1px solid var(--line2);border-radius:10px;
   background:transparent;color:var(--txt);cursor:pointer;transition:border-color .15s ease,color .15s ease}
 .theme-toggle:hover{border-color:var(--amber);color:var(--amber)}
 .theme-toggle:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
@@ -516,15 +517,14 @@ footer .mono{font-size:11.5px}
 /* Phones: the switch would push the header past the screen edge, so the header becomes two rows,
    brand and switch on top, every section link on a full-width row below. Nothing is hidden.
    The nav row itself may wrap to a second line at the narrowest widths (flex-wrap below) rather
-   than overflow: four links (Projects, Daily, Notes, About) fit on one row down to 320px in
-   testing, but wrapping is the deliberate fallback if a label ever doesn't.
-   This breakpoint MUST match the CTA swap above (560px): the two were split (560 vs 480) until a
-   review caught the 481-559px gap it left, where the in-nav CTA had already hidden, the compact
-   one had already shown, but the row hadn't stacked yet, so none of it fit. Keep them aligned. */
+   than overflow, as the deliberate fallback if a label ever doesn't fit.
+   Contact sits between brand and toggle on row one and takes the margin-left:auto, so Contact and
+   the toggle sit together at the right edge. */
 @media(max-width:560px){
   .top .wrap{flex-wrap:wrap;height:auto;padding-top:8px;padding-bottom:4px;row-gap:2px}
   .top .brand{white-space:nowrap}
-  .theme-toggle{margin-left:auto}
+  .hdr-contact{margin-left:auto}
+  .theme-toggle{margin-left:0}
   .top nav{order:3;width:100%;margin-left:0;flex-wrap:wrap;justify-content:space-between;
     gap:8px;min-height:40px}
   .top nav a{font-size:12px;padding:10px 0}
@@ -602,3 +602,4 @@ footer .mono{font-size:11.5px}
 .proof-src{font-size:13px;color:var(--amber);margin-top:auto;padding-top:4px}
 .proof-item:hover .proof-src{color:var(--amber-soft);text-decoration:underline}
 .proof-item:hover b{color:var(--amber-soft)}
+.home-daily{padding-top:clamp(20px,3vw,32px)}

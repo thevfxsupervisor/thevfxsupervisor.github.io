@@ -76,4 +76,6 @@ Before that I spent 20 years running visual effects on film and TV, leading team
 
 **Tools.** Claude Code every day, and before it ChatGPT, Codex, Gemini CLI and GitHub Copilot. MCP servers, Python (basic), Autodesk Flow (ShotGrid), Unreal Engine.
 
+**Notes.** [Short write-ups of what worked](/notes/), with the numbers.
+
 **Contact.** [geoff@thevfxsupervisor.com](mailto:geoff@thevfxsupervisor.com) · [GitHub](https://github.com/thevfxsupervisor)
