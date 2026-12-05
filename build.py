@@ -1057,7 +1057,7 @@ def render_home():
         f'<p>LongLens turns the news in your industry into a briefing under your name, to read and often to hear, with one line on why each story matters to your customers. LongLens is the system behind {html.escape(DAILY_NAME, quote=False)}, my own morning VFX briefing, and I set LongLens up with you.</p>'
         f'<span class="proj-more mono">Try LongLens: free during the pilot &rarr;</span></a>'
     )
-    # Course and About cards were cut 2026-12-05 (restructure): the doors below and the menu
+    # Course and About cards were cut 2026-12-05 (restructure): the hero buttons and the menu
     # cover About, and the course is reachable from the footer.
     cards_html = "".join(cards)
 
@@ -1068,25 +1068,26 @@ def render_home():
         ("GitHub", "https://github.com/thevfxsupervisor"),
     ]
 
-    # One door per visitor (restructure 2026-12-05). Each door names who it is for, then the
-    # two or three pages that person came for, so nobody hunts for the reel again.
-    doors = [
-        ("Hiring a VFX supervisor or producer",
-         "Seventy-four seconds of features and television, then the full credit list.",
-         [("Watch the reel", SITE_ROOT + "reel/"), ("Credits and awards", SITE_ROOT + "about/")]),
-        ("Hiring for AI in production",
-         "What I have built and run, and how I checked each piece before anyone relied on it.",
-         [("See my AI work", SITE_ROOT + "ai-work/"), ("Read the notes", SITE_ROOT + "notes/")]),
-        ("Buying for your business or your show",
-         "LongLens for your newsletter, Breakdown Studio for your film, or me on your show.",
-         [("LongLens", SITE_ROOT + "longlens/"), ("Breakdown Studio", SITE_ROOT + "projects/breakdown-studio/"),
-          ("Work with me", SITE_ROOT + "work-with-me/")]),
+    # Proof strip (round 2, 2026-12-05). Geoff disliked the three signposted "doors"; the hero
+    # buttons are the doors now. Each item is one real result, worded exactly as on the page
+    # that proves it, and the whole item links there. Change a figure here only after the
+    # source page changes.
+    proofs = [
+        ("Changeling, Invictus, Argo, Cloud Atlas.",
+         "I have supervised visual effects on films directed by Clint Eastwood, the Wachowskis and Ben Affleck.",
+         "Credits and awards", SITE_ROOT + "about/"),
+        ("98% agreement in 9,188 checks.",
+         "I checked Breakdown Studio, my open-source shot-logging tool, against a person's own answers on a feature film, and it turned weeks of logging into an afternoon.",
+         "Breakdown Studio", SITE_ROOT + "projects/breakdown-studio/"),
+        ("52 issues of my VFX daily.",
+         "LongLens put them out between 7 October and 2 December, and in November the AI fees for every newsletter it ran came to about 21 US dollars.",
+         "What LongLens costs to run", SITE_ROOT + "notes/fifty-two-issues-of-a-daily/"),
     ]
-    doors_html = "".join(
-        f'<div class="door"><h3>{html.escape(t, quote=False)}</h3><p>{html.escape(p, quote=False)}</p>'
-        f'<div class="door-links">' + "".join(f'<a href="{h}">{html.escape(l, quote=False)} &rarr;</a>' for l, h in links)
-        + '</div></div>'
-        for t, p, links in doors
+    proofs_html = "".join(
+        f'<li><a class="proof-item" href="{h}"><b>{html.escape(lead, quote=False)}</b>'
+        f'<span class="proof-body">{html.escape(body, quote=False)}</span>'
+        f'<span class="proof-src mono">{html.escape(label, quote=False)}</span></a></li>'
+        for lead, body, label, h in proofs
     )
     util_html = " &middot; ".join(f'<a href="{href}">{label}</a>' for label, href in utility)
 
@@ -1114,10 +1115,9 @@ def render_home():
   </div>
 </section>
 
-<section id="doors" aria-label="Find what you came for">
+<section id="proof" class="proof-strip" aria-label="Results">
   <div class="wrap">
-    <span class="eyebrow">Find what you came for</span>
-    <div class="doors">{doors_html}</div>
+    <ul class="proof">{proofs_html}</ul>
   </div>
 </section>
 

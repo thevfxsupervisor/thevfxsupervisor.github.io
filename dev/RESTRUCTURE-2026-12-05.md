@@ -80,7 +80,16 @@ current job search needs and personal branding priorities."
 
 - The site contact address stays geoff@thevfxsupervisor.com everywhere. The 4 Dec ruling says AI roles
   use geoff@geoffreyhancock.com on applications; both land in the same inbox. Swap on /ai-work/ if wanted.
-- The phone number was already on the unlisted AI page; /ai-work/ is now indexed, so it becomes more
-  findable. Remove it there if that is not wanted.
+- Phone number: removed from the whole site (Geoff, 5 Dec, commit 255e14e on main; grep for +45,
+  21 20 59 99, 21205999 and tel: is zero after build).
+
+## Round 2 (Geoff's preview notes, 5 Dec)
+
+- Home: the three "doors" blocks and their "Find what you came for" eyebrow are gone. In their place
+  a proof strip: three real results, no eyebrow, each worded as on the page that proves it and linking
+  there (credits on /about/, Breakdown Studio's 9,188 checks, LongLens's 52 issues note). The hero
+  buttons are the doors.
+- /ai-work/: LongLens, Breakdown Studio, link-session and SignalBox link to their pages on first
+  mention. storage-library is not mentioned on that page, so it has no link.
 - BRIO and Permafrost are not named on /ai-work/ (public repo; lower claim). The 2025 pipeline work is
   described in general terms only.

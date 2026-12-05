@@ -585,17 +585,20 @@ footer .mono{font-size:11.5px}
 @media(min-width:760px){.os-plans{grid-template-columns:repeat(3,1fr)}}
 
 /* Home restructure (2026-12-05): the reel sits straight under the hero, so a phone sees the
-   poster in its first screen, and three doors route each kind of visitor. */
+   poster in its first screen; the hero buttons are the doors. */
 .hero-home{padding:clamp(28px,5vw,56px) 0 18px}
 .home-reel{padding-top:0}
 .home-reel .reel-embed{margin-top:0;max-width:820px}
 .home-reel .cred{margin-top:18px}
-.doors{display:grid;gap:16px;margin-top:22px}
-@media(min-width:860px){.doors{grid-template-columns:repeat(3,1fr)}}
-.door{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:22px 24px}
-.door h3{font-size:18px;margin:0 0 8px}
-.door p{color:var(--dim);font-size:15px;margin:0 0 14px}
-.door-links{display:flex;flex-wrap:wrap;gap:8px 18px}
-.door-links a{font-family:var(--mono);font-size:13px;color:var(--amber);text-decoration:none;
-  min-height:32px;display:inline-flex;align-items:center}
-.door-links a:hover{color:var(--amber-soft);text-decoration:underline}
+/* Proof strip (round 2): three real results, each linking to the page that proves it. */
+.proof-strip{padding-top:8px}
+.proof{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+@media(min-width:860px){.proof{grid-template-columns:repeat(3,1fr);gap:32px;border-top:0}}
+.proof-item{display:flex;flex-direction:column;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);
+  color:var(--txt);text-decoration:none}
+@media(min-width:860px){.proof-item{border-bottom:0;border-top:2px solid var(--amber);padding:18px 0 0;height:100%}}
+.proof-item b{font-size:clamp(20px,2.2vw,24px);line-height:1.25;font-weight:600}
+.proof-body{color:var(--dim);font-size:15px;line-height:1.55}
+.proof-src{font-size:13px;color:var(--amber);margin-top:auto;padding-top:4px}
+.proof-item:hover .proof-src{color:var(--amber-soft);text-decoration:underline}
+.proof-item:hover b{color:var(--amber-soft)}

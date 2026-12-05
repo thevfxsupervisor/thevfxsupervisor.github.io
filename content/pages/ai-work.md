@@ -13,8 +13,8 @@ I spent 20 years trading quality against cost, speed, scale and trust in the fil
 
 I am Geoffrey Hancock, an AI product builder and a film visual effects (VFX) supervisor, in the Copenhagen area. In film I watched skilled people lose whole weeks to logging, chasing and re-checking. I build these systems to hand that work to software and give people back the part only they can do. This is my AI work since early 2025, and how I checked each piece before anyone relied on it.
 
-- **LongLens.** A customer-facing AI product I built and run. LongLens turns the news in a business's field into a checked newsletter, a podcast and short videos, under the business's own name.
-- **98% agreement in 9,188 checks.** How I evaluated Breakdown Studio, my open-source shot-logging tool, against a person's own answers on a feature film.
+- **[LongLens](https://getlonglens.com).** A customer-facing AI product I built and run. LongLens turns the news in a business's field into a checked newsletter, a podcast and short videos, under the business's own name.
+- **98% agreement in 9,188 checks.** How I evaluated [Breakdown Studio](/projects/breakdown-studio/), my open-source shot-logging tool, against a person's own answers on a feature film.
 - **Teams of 10 to 100.** Hired and led on film and TV, part of the team that won a Visual Effects Society Award (Changeling).
 
 [geoff@thevfxsupervisor.com](mailto:geoff@thevfxsupervisor.com)
@@ -39,7 +39,7 @@ I would rather spend my day on decisions than on chores, so I built agents for t
 
 **Guardrails.** Rules in code stop an agent before it does something risky, so the agents can work unattended around the clock.
 
-**Cost.** I found the agents spending about a fifth of their daily usage budget messaging each other about status, and cut it by changing the system design, not the instructions (open source as link-session).
+**Cost.** I found the agents spending about a fifth of their daily usage budget messaging each other about status, and cut it by changing the system design, not the instructions (open source as [link-session](/projects/link-session/)).
 
 [How the agents work as a team](/projects/link-session/) · [link-session on GitHub](https://github.com/thevfxsupervisor/link-session)
 
@@ -55,7 +55,7 @@ Open-source software that finds every shot in a film's edit, reads the label fil
 
 I care about the right answer, not the AI answer. I tested an AI vision model against images I already knew were correct. It was wrong too often, so I replaced it with deterministic software that compares each image with an approved one and never guesses.
 
-**Human sign-off and explainability.** In SignalBox, an AI production pipeline built inside the project-tracking software a team already used (Autodesk Flow), AI steps run automatically, the expensive step runs only after a named person approves it, and every result keeps a record of what produced it, so any output can be explained.
+**Human sign-off and explainability.** In [SignalBox](/projects/signalbox/), an AI production pipeline built inside the project-tracking software a team already used (Autodesk Flow), AI steps run automatically, the expensive step runs only after a named person approves it, and every result keeps a record of what produced it, so any output can be explained.
 
 [SignalBox](/projects/signalbox/) · [SignalBox on GitHub](https://github.com/thevfxsupervisor/signalbox)
 
