@@ -1076,11 +1076,11 @@ def render_home():
         ("Changeling, Invictus, Argo, Cloud Atlas.",
          "I have supervised visual effects on films directed by Clint Eastwood, the Wachowskis and Ben Affleck.",
          "Credits and awards", SITE_ROOT + "about/"),
-        ("98% agreement in 9,188 checks.",
-         "I checked Breakdown Studio, my open-source shot-logging tool, against a person's own answers on a feature film, and it turned weeks of logging into an afternoon.",
+        ("Weeks of shot logging, done in an afternoon.",
+         "Breakdown Studio, my open-source tool, reads every clapperboard in a film's edit. Checked against 9,188 reads a person made by hand on a feature film, it was right 98% of the time.",
          "Breakdown Studio", SITE_ROOT + "projects/breakdown-studio/"),
-        ("52 issues of my VFX daily.",
-         "LongLens put them out between 7 October and 2 December, and in November the AI fees for every newsletter it ran came to about 21 US dollars.",
+        ("A daily newsletter for the price of a lunch.",
+         "LongLens writes my VFX daily from the sources I chose. In November the AI fees for every newsletter it ran came to about 21 US dollars.",
          "What LongLens costs to run", SITE_ROOT + "notes/fifty-two-issues-of-a-daily/"),
     ]
     proofs_html = "".join(
