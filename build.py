@@ -1075,8 +1075,8 @@ def render_home():
     # that proves it, and the whole item links there. Change a figure here only after the
     # source page changes.
     proofs = [
-        ("Weeks of shot logging, done in an afternoon.",
-         "Breakdown Studio, my open-source tool, reads every clapperboard in a film's edit. Checked against 9,188 reads a person made by hand on a feature film, it was right 98% of the time.",
+        ("A film's shot list, built from the edit in an afternoon.",
+         "Breakdown Studio, my open-source tool, finds every shot in a cut and reads the slate, clip name and timecode burned into the picture, so it works even when the metadata is missing. When the edit changes, it matches the new cut to the old list. On a feature film, 9,188 of its reads were checked by hand: 98% were right.",
          "Breakdown Studio", SITE_ROOT + "projects/breakdown-studio/"),
         ("Your news, read, heard or watched.",
          "LongLens watches the sources you name, keeps only what is new, and says what each story means for you. One issue becomes an email, a podcast and a short video, so you take it in the way that fits the moment.",

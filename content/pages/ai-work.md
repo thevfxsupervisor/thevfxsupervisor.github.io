@@ -26,7 +26,7 @@ I am Geoffrey Hancock. This year I shipped LongLens, a news service that reaches
 
 ### Breakdown Studio: weeks of shot logging, done in an afternoon
 
-Logging every shot in a film's edit by hand takes weeks. So I built [Breakdown Studio](/projects/breakdown-studio/), open-source software that does it in an afternoon, and it has done that job on a real feature film. On that film, Breakdown Studio read 9,188 slates (the label filmed at the start of each shot), and its reads agreed with a person's verified answers 98 percent of the time.
+Logging every shot in a film's edit by hand takes weeks. So I built [Breakdown Studio](/projects/breakdown-studio/), open-source software that does it in an afternoon, and it has done that job on a real feature film. On that film, Breakdown Studio read 9,188 shot labels burned into the picture (slate, clip name and timecode, used when the file metadata is missing), and its reads agreed with a person's verified answers 98 percent of the time.
 
 [Case study](/projects/breakdown-studio/) · [Breakdown Studio on GitHub](https://github.com/thevfxsupervisor/breakdown-studio)
 
