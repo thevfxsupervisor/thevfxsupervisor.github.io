@@ -18,7 +18,7 @@ final_secondary_label: Full credits
 final_secondary_href: /about/
 ---
 
-<!-- Per-shot roles confirmed by Geoff on decision cards, 5 Dec 2026 (demo-reel/REEL-CARD-ANSWERS-2026-12-05.txt). Still open: Barzakh 0:40, LEGO City 0:45, Kia EV9 0:48. -->
+<!-- Per-shot roles confirmed by Geoff on decision cards, 5 Dec 2026 (demo-reel/REEL-CARD-ANSWERS-2026-12-05.txt). All 21 answered. -->
 
 ## Shot by shot: what I did on each
 
@@ -36,10 +36,13 @@ final_secondary_href: /about/
 - [0:33](https://vimeo.com/1220476123#t=33s) **Twilight**, VFX Supervisor. The storm in the forest clearing. I supervised the shot.
 - [0:34](https://vimeo.com/1220476123#t=34s) **I, Robot**, CG Supervisor. The robot machinery. I was CG supervisor and worked on the robot design.
 - [0:36](https://vimeo.com/1220476123#t=36s) **Pandora**, Creative Director at Wangle, Pandora's animation vendor. The diamond ring.
+- [0:40](https://vimeo.com/1220476123#t=40s) **Barzakh**, VFX Producer. The couple on the rock among the red roots. I built and ran an international creative hub for the VFX.
 - [0:41](https://vimeo.com/1220476123#t=41s) **Adventures of Ayuma**, Production Designer and VFX Supervisor. The lightning. I created the world and its miniature look.
 - [0:42](https://vimeo.com/1220476123#t=42s) **Adventures of Ayuma**, Production Designer and VFX Supervisor. The deer and the winged horse. Same world, same look.
-- [0:43](https://vimeo.com/1220476123#t=43s) **BRIO Flora**, VFX Supervisor and Producer. The bird in the forest. I supervised and produced the series, built in Maya and Unreal.
-- [0:44](https://vimeo.com/1220476123#t=44s) **BRIO Flora**, VFX Supervisor and Producer. The Flora characters by the pond. Same series, same job.
+- [0:43](https://vimeo.com/1220476123#t=43s) **BRIO Flora**, Creative Director. The bird in the forest. Creative director on the released episodes, built in Maya and Unreal.
+- [0:44](https://vimeo.com/1220476123#t=44s) **BRIO Flora**, Creative Director. The Flora characters by the pond. Same series, same job.
+- [0:45](https://vimeo.com/1220476123#t=45s) **LEGO City brand spot** (2018), Animation Director. The car chase.
+- [0:48](https://vimeo.com/1220476123#t=48s) **Kia EV9**, VFX on-set supervisor. The EV9 in the concrete studio.
 - [0:51](https://vimeo.com/1220476123#t=51s) **J. Edgar**, VFX Supervisor. The racetrack grandstand and the motorcade through the crowd, built on the same crowd pipeline as Invictus.
 
 
@@ -49,6 +52,6 @@ final_secondary_href: /about/
 
 - [0:00](https://youtu.be/m1zTxK_X__8?t=0) **LEGO City YouTube Shorts** (2023). Previz in Maya for a series of vertical Shorts, staged inside the YouTube Shorts frame.
 - [0:10](https://youtu.be/m1zTxK_X__8?t=10) **LEGO City brand spot** (2018). Animation director, working with live-action director Kenneth Kainz.
-- [0:22](https://youtu.be/m1zTxK_X__8?t=22) **BRIO Flora**. VFX supervisor and producer on the series.
+- [0:22](https://youtu.be/m1zTxK_X__8?t=22) **BRIO Flora**. Creative director on the released episodes.
 - [0:35](https://youtu.be/m1zTxK_X__8?t=35) **Playmobil: The Adventures of Ayuma**. Art director on 11 episodes, and [director of episode 10](https://youtu.be/GcnhfxU7KQ8).
-- [0:47](https://youtu.be/m1zTxK_X__8?t=47) **LEGO Ninjago**, seasons 4 to 7. Art director, and animation director for the season intros.
+- [0:47](https://youtu.be/m1zTxK_X__8?t=47) **LEGO Ninjago**, seasons 4 to 7. Art director on episodes, and animation director for the season intros.
