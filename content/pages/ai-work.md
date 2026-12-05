@@ -1,13 +1,15 @@
 ---
 type: page
-slug: ai-operations
+slug: ai-work
 title: AI work | Geoffrey Hancock
-description: Geoffrey Hancock, AI product builder and film visual effects supervisor. LongLens, a team of AI agents with guardrails, and Breakdown Studio, evaluated in 9,188 checks. Copenhagen area.
-eyebrow: AI product builder · Film visual effects supervisor
+description: Geoffrey Hancock, AI product builder and film visual effects supervisor, with AI in production since early 2025. LongLens, a team of AI agents with guardrails, and Breakdown Studio, evaluated in 9,188 checks. Copenhagen area.
+eyebrow: AI work · AI in production since early 2025
+final_h2: Hiring for AI in production?
+final_p: I am open to roles where AI meets production, in Denmark or remote. Tell me what the job is and I will tell you which of these systems is closest to it.
 h1: 20 years trading quality against cost, speed, scale and trust in the film industry. AI products turn on the same trade-offs.
 ---
 
-I am Geoffrey Hancock, an AI product builder and a film visual effects (VFX) supervisor, in the Copenhagen area since 2013 (Canadian citizen). In film I watched skilled people lose whole weeks to logging, chasing and re-checking. I build these systems to hand that work to software and give people back the part only they can do. This is my AI work from this year, and how I checked each piece before anyone relied on it.
+I am Geoffrey Hancock, an AI product builder and a film visual effects (VFX) supervisor, in the Copenhagen area. In film I watched skilled people lose whole weeks to logging, chasing and re-checking. I build these systems to hand that work to software and give people back the part only they can do. This is my AI work since early 2025, and how I checked each piece before anyone relied on it.
 
 - **LongLens.** A customer-facing AI product I built and run. LongLens turns the news in a business's field into a checked newsletter, a podcast and short videos, under the business's own name.
 - **98% agreement in 9,188 checks.** How an AI tool was evaluated before use on a feature film.
@@ -55,13 +57,35 @@ I care about the right answer, not the AI answer. I tested an AI vision model ag
 
 [SignalBox](/projects/signalbox/) · [SignalBox on GitHub](https://github.com/thevfxsupervisor/signalbox)
 
+### Data I can trust: a company cash-flow model
+
+My company's four partners planned our runway from one cash-flow model. I turned the monthly update into a shared Claude skill that checks every bank row against the running balance, so the numbers were checked before anyone relied on them. August, September and October each closed exactly on the bank's balance.
+
+[A cash-flow sheet that ties to the bank](/notes/a-cash-flow-sheet-that-ties-to-the-bank/)
+
+## Before the agents
+
+AI has been part of my production work since early 2025. In 2025 I used Gemini CLI on a client pipeline, with MCP servers I built connecting Autodesk Flow, Unreal Engine and the render farm, and I used AI in previz on another production later that year. Breakdown Studio started in early 2025. The team of Claude agents has run every day since March 2026.
+
+## Proof, one real result each
+
+Each note is one thing I built or ran, and what it actually did.
+
+- [Fifty-two issues of a daily newsletter, and what it costs to run](/notes/fifty-two-issues-of-a-daily/)
+- [Several AI agents, one team, no server](/notes/running-ai-agents-as-a-coordinated-team/)
+- [My own decisions were the bottleneck](/notes/my-decisions-were-the-bottleneck/)
+- [A ninety-minute talk, turned into a content pack overnight](/notes/a-ninety-minute-talk-overnight/)
+- [My agent sold my old furniture and saved me more than 50 hours](/notes/selling-stuff-with-an-agent/)
+
+[All notes](/notes/)
+
 ## How I work
 
 I direct AI coding agents to write most of the code, and I own the architecture, the points where a person signs off, the acceptance checks and the go or no-go decisions. It is the job I loved on film sets: decide what good looks like, then build the checks that hold everyone to it, me included.
 
 ## Film
 
-Visual Effects Society Award for Changeling (team win) and a nomination for Invictus. Lead VFX supervisor on Atlantic Crossing, a series that won an International Emmy. Robert Award nomination for Skammerens datter II. [VFX reel](https://youtu.be/AzzxfJvV7d8)
+Visual Effects Society Award for Changeling (team win) and a nomination for Invictus. Lead VFX supervisor on Atlantic Crossing, a series that won an International Emmy. Robert Award nomination for Skammerens datter II. [Watch the reel](/reel/)
 
 ## 3D and tools
 

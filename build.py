@@ -742,7 +742,7 @@ def render_shell(title, description, content_html, nav_active=None, extra_script
     html_out = html_out.replace("{{CANONICAL}}", SITE_CANONICAL.rstrip("/") + "/" + canonical_path.lstrip("/"))
     html_out = html_out.replace("{{OG_IMAGE}}", _og_image_for(canonical_path))
     html_out = _overscan_favicon(html_out, canonical_path)
-    for key in ("projects", "daily", "notes", "about"):
+    for key in ("reel", "ai", "projects", "notes", "about"):
         cls = " current" if key == nav_active else ""
         html_out = html_out.replace("{{NAV_%s}}" % key.upper(), cls)
     html_out = html_out.replace("{{EXTRA_SCRIPT}}", extra_script)
@@ -1057,43 +1057,67 @@ def render_home():
         f'<p>LongLens turns the news in your industry into a briefing under your name, to read and often to hear, with one line on why each story matters to your customers. LongLens is the system behind {html.escape(DAILY_NAME, quote=False)}, my own morning VFX briefing, and I set LongLens up with you.</p>'
         f'<span class="proj-more mono">Try LongLens: free during the pilot &rarr;</span></a>'
     )
-    cards.append(
-        f'<a class="proj-card" href="{SITE_ROOT}course/">'
-        f'<span class="eyebrow">Course &middot; free waitlist</span>'
-        f'<h2>A course teaching the method</h2>'
-        f'<p>Break down and budget a whole film solo, with an AI pair doing the grunt work. Founding cohort 325 USD.</p>'
-        f'<span class="proj-more mono">See the course &rarr;</span></a>'
-    )
-    cards.append(
-        f'<a class="proj-card" href="{SITE_ROOT}about/">'
-        f'<span class="eyebrow">About &middot; Full credits</span>'
-        f'<h2>Credits, awards and how I work</h2>'
-        f'<p>VFX for Eastwood, the Wachowskis and Affleck: Changeling (VES Award), J. Edgar, Invictus, Argo, Cloud Atlas. Work for Netflix, Pandora, LEGO, Kia. Copenhagen.</p>'
-        f'<span class="proj-more mono">More about me &rarr;</span></a>'
-    )
+    # Course and About cards were cut 2026-12-05 (restructure): the doors below and the menu
+    # cover About, and the course is reachable from the footer.
     cards_html = "".join(cards)
 
     utility = [
+        ("All projects", SITE_ROOT + "projects/"),
         ("Notes", SITE_ROOT + "notes/"),
+        ("Course", SITE_ROOT + "course/"),
         ("GitHub", "https://github.com/thevfxsupervisor"),
-        ("Contact", "mailto:geoff@thevfxsupervisor.com"),
     ]
+
+    # One door per visitor (restructure 2026-12-05). Each door names who it is for, then the
+    # two or three pages that person came for, so nobody hunts for the reel again.
+    doors = [
+        ("Hiring a VFX supervisor or producer",
+         "Seventy-four seconds of features and television, then the full credit list.",
+         [("Watch the reel", SITE_ROOT + "reel/"), ("Credits and awards", SITE_ROOT + "about/")]),
+        ("Hiring for AI in production",
+         "What I have built and run, and how I checked each piece before anyone relied on it.",
+         [("See my AI work", SITE_ROOT + "ai-work/"), ("Read the notes", SITE_ROOT + "notes/")]),
+        ("Buying for your business or your show",
+         "LongLens for your newsletter, Breakdown Studio for your film, or me on your show.",
+         [("LongLens", SITE_ROOT + "longlens/"), ("Breakdown Studio", SITE_ROOT + "projects/breakdown-studio/"),
+          ("Work with me", SITE_ROOT + "work-with-me/")]),
+    ]
+    doors_html = "".join(
+        f'<div class="door"><h3>{html.escape(t, quote=False)}</h3><p>{html.escape(p, quote=False)}</p>'
+        f'<div class="door-links">' + "".join(f'<a href="{h}">{html.escape(l, quote=False)} &rarr;</a>' for l, h in links)
+        + '</div></div>'
+        for t, p, links in doors
+    )
     util_html = " &middot; ".join(f'<a href="{href}">{label}</a>' for label, href in utility)
 
     proof_h2 = fm.get("proof_h2", "").strip()
     proof_head = f'<div class="sec-head"><h2>{html.escape(proof_h2, quote=False)}</h2></div>' if proof_h2 else ""
 
     content = f'''
-<section class="hero">
+<section class="hero hero-home">
   <div class="wrap">
     <span class="eyebrow">{html.escape(fm.get("hero_eyebrow",""), quote=False)}</span>
     <h1 style="margin-top:18px">{h1}</h1>
     <p class="lede">{html.escape(fm.get("hero_lede",""), quote=False)}</p>
     <div class="cta-row">
-      <a class="btn btn-a" href="{fm.get("cta_primary_href","")}">{html.escape(fm.get("cta_primary_label",""), quote=False)}</a>
+      <a class="btn btn-a" href="#reel" data-play-reel>{html.escape(fm.get("cta_primary_label",""), quote=False)}</a>
       <a class="btn btn-b" href="{fm.get("cta_secondary_href","")}">{html.escape(fm.get("cta_secondary_label",""), quote=False)}</a>
     </div>
+  </div>
+</section>
+
+<section id="reel" class="home-reel" aria-label="Reel 2026, 74 seconds">
+  <div class="wrap">
+    {reel_facade('Nine shots from the reel of Geoffrey Hancock, VFX supervisor and producer', eager=True)}
+    <p class="reel-alt mono">Reel 2026, 74 seconds. <a href="{SITE_ROOT}reel/">Open the reel page</a>.</p>
     <div class="cred"><span class="dot"></span><b>{html.escape(fm.get("cred",""), quote=False)}</b></div>
+  </div>
+</section>
+
+<section id="doors" aria-label="Find what you came for">
+  <div class="wrap">
+    <span class="eyebrow">Find what you came for</span>
+    <div class="doors">{doors_html}</div>
   </div>
 </section>
 
@@ -1103,32 +1127,36 @@ def render_home():
 
 <section id="projects-links">
   <div class="wrap">
-    <span class="eyebrow">Projects &amp; links</span>
+    <span class="eyebrow">Products and case studies</span>
     <div class="proj-grid">{cards_html}</div>
     <div class="ql-row" style="margin-top:22px">{util_html}</div>
   </div>
 </section>
-
-<hr class="rule">
-
-<section id="reel">
-  <div class="wrap wrap-wide">
-    <span class="eyebrow">Reel 2026, 74 seconds</span>
-    <h2 style="margin-top:12px">Features, television, and the brands in between.</h2>
-    {reel_facade('Nine shots from the reel of Geoffrey Hancock, VFX supervisor and producer')}
-    <p class="reel-alt mono">Press play, or <a href="{SITE_ROOT}reel/">open the reel page</a>.</p>
-  </div>
-</section>
 '''
     content += final_cta(
-        fm.get("final_h2", "Get the launch notice"),
+        fm.get("final_h2", "Get in touch"),
         fm.get("final_p", ""),
-        fm.get("final_primary_label", "See Breakdown Studio"),
-        fm.get("final_primary_href", SITE_ROOT + "projects/breakdown-studio/"),
-        fm.get("final_secondary_label", "Join the waitlist"),
-        fm.get("final_secondary_href", SITE_ROOT + "course/"),
+        fm.get("final_primary_label", "Email me"),
+        fm.get("final_primary_href", "mailto:geoff@thevfxsupervisor.com"),
+        fm.get("final_secondary_label", "Work with me"),
+        fm.get("final_secondary_href", SITE_ROOT + "work-with-me/"),
     )
-    return render_shell(fm.get("title", SITE_NAME), fm.get("description", ""), content, nav_active=None, extra_script=REEL_SCRIPT + CREDIT_SCRIPT, canonical_path="")
+    return render_shell(fm.get("title", SITE_NAME), fm.get("description", ""), content, nav_active=None, extra_script=REEL_SCRIPT + PLAY_REEL_SCRIPT + CREDIT_SCRIPT, canonical_path="")
+
+
+# The hero's "Watch the reel" button: without JS it is a plain #reel anchor to the player
+# directly below; with JS it scrolls there and presses play, so one tap starts the reel.
+PLAY_REEL_SCRIPT = """<script>
+document.querySelectorAll('[data-play-reel]').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    var b = document.querySelector('#reel .reel-play');
+    if (!b) return;
+    e.preventDefault();
+    document.getElementById('reel').scrollIntoView({behavior: 'smooth', block: 'start'});
+    b.click();
+  });
+});
+</script>"""
 
 
 PROJECT_ORDER = ["breakdown-studio", "feature-vfx-production-office", "feature-vfx-shot-pipeline", "signalbox", "link-session", "storage-library"]  # flagship first
@@ -1543,10 +1571,11 @@ def render_about():
     )
     content += related_section(
         [
+            ("Watch the reel", SITE_ROOT + "reel/"),
+            ("AI work", SITE_ROOT + "ai-work/"),
             ("Breakdown Studio", SITE_ROOT + "projects/breakdown-studio/"),
-            ("link-session", SITE_ROOT + "projects/link-session/"),
-            ("The course", SITE_ROOT + "course/"),
             ("Notes", SITE_ROOT + "notes/"),
+            ("The course", SITE_ROOT + "course/"),
         ]
     )
     return render_shell(fm.get("title", ""), fm.get("description", ""), content, nav_active="about", canonical_path="about/")
@@ -1802,9 +1831,9 @@ OLD_OVERSCAN_REDIRECTS = [("overscan", "https://getlonglens.com/"),
                           ("longlens/thanks", "https://getlonglens.com/contact/")]
 
 
-def redirect_stub(url):
+def redirect_stub(url, title="Moved to LongLens"):
     return ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
-            '<title>Moved to LongLens</title>\n'
+            f'<title>{title}</title>\n'
             '<meta name="robots" content="noindex">\n'
             f'<link rel="canonical" href="{url}">\n'
             f'<meta http-equiv="refresh" content="0; url={url}">\n</head>\n'
@@ -1941,14 +1970,46 @@ def render_simple_page(slug, nav_active=None, robots="index, follow", path=None)
     return render_shell(fm.get("title", ""), fm.get("description", ""), content, nav_active=nav_active, canonical_path=(path or slug) + "/", robots=robots)
 
 
+def render_ai_work():
+    """/ai-work/ (restructure 2026-12-05): the door for AI-in-production hirers, built from the
+    AI one-pager. Was the unlisted /ai-operations/, which now redirects here because that URL is
+    printed on the one-pager PDF."""
+    fm, body = parse_frontmatter((CONTENT_DIR / "pages" / "ai-work.md").read_text(encoding="utf-8"))
+    content = f'''
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">{html.escape(fm.get("eyebrow",""), quote=False)}</span>
+    <h1 style="margin-top:18px">{html.escape(fm["h1"], quote=False)}</h1>
+  </div>
+</section>
+<hr class="rule">
+<section>
+  <div class="wrap prose">
+    {markdown_to_html(body)}
+  </div>
+</section>
+'''
+    content += final_cta(
+        fm.get("final_h2", "Get in touch"),
+        fm.get("final_p", ""),
+        "Email me",
+        "mailto:geoff@thevfxsupervisor.com",
+        "Watch the reel",
+        SITE_ROOT + "reel/",
+    )
+    return render_shell(fm.get("title", ""), fm.get("description", ""), content, nav_active="ai",
+                        canonical_path="ai-work/")
+
+
 def render_404():
     """docs/404.html: GitHub Pages serves it for any missing path, at that path, so every link
     here is root-absolute (SITE_ROOT is "/"). Replaces GitHub's default page, which scrolled
     sideways on a phone."""
     links = [
-        ("Read the latest Daily", DAILY_PATH, "btn btn-a"),
-        ("LongLens: your name on your industry\u2019s news", SITE_ROOT + "longlens/", "btn btn-b"),
-        ("Work with me", SITE_ROOT + "work-with-me/", "btn btn-b"),
+        ("Watch the reel", SITE_ROOT + "reel/", "btn btn-a"),
+        ("See my AI work", SITE_ROOT + "ai-work/", "btn btn-b"),
+        ("Read the latest Daily", DAILY_PATH, "btn btn-b"),
+        ("Contact", SITE_ROOT + "contact/", "btn btn-b"),
         ("Home", SITE_ROOT, "btn btn-b"),
     ]
     btns = "".join(f'<a class="{cls}" href="{href}">{html.escape(label, quote=False)}</a>'
@@ -2885,7 +2946,10 @@ def main():
     write_page("about", render_about())
     write_page("thanks", render_simple_page("thanks", robots="noindex, follow"))
     write_page("privacy", render_simple_page("privacy"))
-    write_page("ai-operations", render_simple_page("ai-operations", robots="noindex, nofollow"))  # UNLISTED: not in nav, sitemap or related links
+    write_page("ai-work", render_ai_work())
+    # /ai-operations/ is printed on the AI one-pager PDF, so it must keep working (2026-12-05).
+    write_page("ai-operations", redirect_stub(SITE_ROOT + "ai-work/", title="Moved to AI work"))
+    write_page("contact", render_simple_page("contact"))
     write_page("work-with-me", render_work_with_me())
     write_page("work-with-me/thanks", render_simple_page("work-with-me-thanks", robots="noindex, follow", path="work-with-me/thanks"))
     write_page("longlens", render_overscan())
@@ -2942,6 +3006,8 @@ def main():
     sitemap_entries = [
         ("", [CONTENT_DIR / "pages" / "home.md"]),
         ("reel/", [CONTENT_DIR / "pages" / "reel.md"]),
+        ("ai-work/", [CONTENT_DIR / "pages" / "ai-work.md"]),
+        ("contact/", [CONTENT_DIR / "pages" / "contact.md"]),
         ("projects/", list(proj_paths.values())),
         ("course/", [CONTENT_DIR / "pages" / "course.md"]),
         ("about/", [CONTENT_DIR / "pages" / "about.md"]),
@@ -2958,7 +3024,9 @@ def main():
     base = SITE_CANONICAL.rstrip('/')
     llms_pages = [
         ('Reel', base + '/reel/', 'The 2026 demo reel, 74 seconds, with what is in it'),
+        ('AI work', base + '/ai-work/', 'AI in production since early 2025: LongLens, a team of AI agents with guardrails, Breakdown Studio, and how each was checked'),
         ('About', base + '/about/', 'Career, credits and how I work'),
+        ('Contact', base + '/contact/', 'How to reach Geoffrey Hancock'),
         ('Projects', base + '/projects/', 'Case studies for the open-source tools'),
         ('Course', base + '/course/', 'Breakdown and Budget the VFX of a Whole Film'),
         ('Work with me', base + '/work-with-me/', 'VES Award-winning VFX supervisor and producer: bid review, supervision and AI-assisted pipelines, built to land on budget and on time'),
