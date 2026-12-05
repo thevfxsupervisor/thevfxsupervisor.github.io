@@ -88,7 +88,7 @@ Directed by Dan Bradley. My role: VFX Supervisor.
 Directed by Ask Hasselbalch. My role: VFX Supervisor.
 
 ### Atlantic Crossing
-Directed by Alexander Eik. My role: VFX Supervisor & Producer.
+Directed by Alexander Eik. My role: Lead VFX Supervisor.
 
 ### Barzakh
 Directed by Asim Abbasi. My role: VFX Producer.

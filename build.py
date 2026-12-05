@@ -1003,7 +1003,7 @@ def credit_carousel():
         ("Cloud Atlas", "The Wachowskis", "VFX Supervisor", "cloud_atlas.jpg"),
         ("Red Dawn", "Dan Bradley", "VFX Supervisor", "red_dawn.jpg"),
         ("Skammerens datter II", "Ask Hasselbalch", "VFX Supervisor", "skammerens_datter_ii.jpg"),
-        ("Atlantic Crossing", "Alexander Eik", "VFX Supervisor & Producer", "atlantic_crossing.jpg"),
+        ("Atlantic Crossing", "Alexander Eik", "Lead VFX Supervisor", "atlantic_crossing.jpg"),
         ("Barzakh", "Asim Abbasi", "VFX Producer", "barzakh.jpg"),
     ]
 
@@ -1980,6 +1980,10 @@ def render_ai_work():
   <div class="wrap">
     <span class="eyebrow">{html.escape(fm.get("eyebrow",""), quote=False)}</span>
     <h1 style="margin-top:18px">{html.escape(fm["h1"], quote=False)}</h1>
+    <div class="cta-row">
+      <a class="btn btn-a" href="mailto:geoff@thevfxsupervisor.com">Email me</a>
+      <a class="btn btn-b" href="{SITE_ROOT}reel/">Watch the reel</a>
+    </div>
   </div>
 </section>
 <hr class="rule">

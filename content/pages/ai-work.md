@@ -6,13 +6,15 @@ description: Geoffrey Hancock, AI product builder and film visual effects superv
 eyebrow: AI work · AI in production since early 2025
 final_h2: Hiring for AI in production?
 final_p: I am open to roles where AI meets production, in Denmark or remote. Tell me what the job is and I will tell you which of these systems is closest to it.
-h1: 20 years trading quality against cost, speed, scale and trust in the film industry. AI products turn on the same trade-offs.
+h1: AI in production for film and TV
 ---
+
+I spent 20 years trading quality against cost, speed, scale and trust in the film industry. AI products turn on the same trade-offs.
 
 I am Geoffrey Hancock, an AI product builder and a film visual effects (VFX) supervisor, in the Copenhagen area. In film I watched skilled people lose whole weeks to logging, chasing and re-checking. I build these systems to hand that work to software and give people back the part only they can do. This is my AI work since early 2025, and how I checked each piece before anyone relied on it.
 
 - **LongLens.** A customer-facing AI product I built and run. LongLens turns the news in a business's field into a checked newsletter, a podcast and short videos, under the business's own name.
-- **98% agreement in 9,188 checks.** How an AI tool was evaluated before use on a feature film.
+- **98% agreement in 9,188 checks.** How I evaluated Breakdown Studio, my open-source shot-logging tool, against a person's own answers on a feature film.
 - **Teams of 10 to 100.** Hired and led on film and TV, part of the team that won a Visual Effects Society Award (Changeling).
 
 [geoff@thevfxsupervisor.com](mailto:geoff@thevfxsupervisor.com)
@@ -89,7 +91,7 @@ Visual Effects Society Award for Changeling (team win) and a nomination for Invi
 
 ## 3D and tools
 
-Rhino (CAD), Maya, Houdini, Unreal Engine, Autodesk Flow (ShotGrid). Claude Code daily, Python (basic).
+Rhino (CAD), Maya, Houdini, Unreal Engine, Autodesk Flow (ShotGrid). Claude Code daily, and before it ChatGPT, Codex, Gemini CLI and GitHub Copilot. Python (basic).
 
 ## Contact
 
