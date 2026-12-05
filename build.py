@@ -1111,7 +1111,7 @@ def render_home():
 <section id="reel" class="home-reel" aria-label="Reel 2026, 74 seconds">
   <div class="wrap">
     {reel_facade('Nine shots from the reel of Geoffrey Hancock, VFX supervisor and producer', eager=True)}
-    <p class="reel-alt mono">Reel 2026, 74 seconds. <a href="{SITE_ROOT}reel/">Open the reel page</a>.</p>
+    <p class="reel-alt mono"><a href="{SITE_ROOT}reel/">Shot-by-shot breakdown of the reel</a></p>
     <div class="cred"><span class="dot"></span><b>{html.escape(fm.get("cred",""), quote=False)}</b></div>
   </div>
 </section>
