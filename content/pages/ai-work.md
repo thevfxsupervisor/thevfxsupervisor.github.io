@@ -9,7 +9,7 @@ email: geoff@thevfxsupervisor.com
 hero_secondary_label: Try LongLens
 hero_secondary_href: https://getlonglens.com
 final_h2: Hiring for AI work?
-final_p: I am open to AI product, AI operations, solutions and forward-deployed roles, in Denmark or remote. Tell me what the job is and I will tell you which of these systems is closest to it.
+final_p: I am open to AI product, AI operations, solutions and forward-deployed roles, in Denmark, Canada or remote. Tell me what the job is and I will tell you which of these systems is closest to it.
 final_secondary_label: Read the notes
 final_secondary_href: /notes/
 ---

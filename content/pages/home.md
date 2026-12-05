@@ -12,7 +12,7 @@ cta_secondary_href: /ai-work/
 cta_secondary_label: See my AI work
 cred: VES Award for Changeling. Two further award nominations. 20+ years on features and television. Copenhagen area.
 final_h2: Tell me what you are hiring for
-final_p: I am open to roles in AI in production and in VFX supervision and production, in Denmark or remote, and to a show that needs a supervisor now. I read every message myself.
+final_p: I am open to roles in AI in production and in VFX supervision and production, in Denmark, Canada or remote, and to a show that needs a supervisor now. I read every message myself.
 final_primary_label: Email me
 final_primary_href: mailto:geoff@thevfxsupervisor.com
 final_secondary_label: Work with me

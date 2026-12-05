@@ -6,7 +6,7 @@ description: Geoffrey Hancock, VFX supervisor and producer: VES Award for Change
 eyebrow:
 h1: Geoffrey Hancock
 contact_email: geoff@thevfxsupervisor.com
-final_p: Copenhagen area. Open to roles in AI in production and in VFX supervision and production, in Denmark or remote, and to freelance supervision on site, remote or hybrid. I read everything myself.
+final_p: Copenhagen area. Open to roles in AI in production and in VFX supervision and production, in Denmark, Canada or remote, and to freelance supervision on site, remote or hybrid. I read everything myself.
 ---
 
 I am a VFX supervisor and producer. I run VFX departments on film and television productions, and build the tooling that makes that work efficient even when there is no large department to hand it to.
