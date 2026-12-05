@@ -1102,9 +1102,6 @@ def render_home():
     <span class="eyebrow">{html.escape(fm.get("hero_eyebrow",""), quote=False)}</span>
     <h1 style="margin-top:18px">{h1}</h1>
     <p class="lede">{html.escape(fm.get("hero_lede",""), quote=False)}</p>
-    <div class="cta-row">
-      <a class="btn btn-quiet" href="{fm.get("cta_secondary_href","")}">{html.escape(fm.get("cta_secondary_label",""), quote=False)}</a>
-    </div>
   </div>
 </section>
 
@@ -1116,9 +1113,16 @@ def render_home():
   </div>
 </section>
 
+<section class="home-credits" aria-label="Selected credits">
+  <div class="wrap">{credit_carousel()}</div>
+</section>
+
 <section id="proof" class="proof-strip" aria-label="Results">
   <div class="wrap">
     <ul class="proof">{proofs_html}</ul>
+    <div class="cta-row">
+      <a class="btn btn-quiet" href="{fm.get("cta_secondary_href","")}">{html.escape(fm.get("cta_secondary_label",""), quote=False)}</a>
+    </div>
   </div>
 </section>
 
@@ -1130,10 +1134,6 @@ def render_home():
     </div>
     <div class="cta-row"><a class="btn btn-quiet" href="{DAILY_PATH}">Read the latest Daily</a></div>
   </div>
-</section>
-
-<section class="home-credits" aria-label="Selected credits">
-  <div class="wrap">{credit_carousel()}</div>
 </section>
 
 <section id="projects-links">
