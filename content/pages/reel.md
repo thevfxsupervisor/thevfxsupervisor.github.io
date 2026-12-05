@@ -18,20 +18,29 @@ final_secondary_label: Full credits
 final_secondary_href: /about/
 ---
 
-<!-- DRAFT: awaiting Geoff's per-shot confirmation. Built from REEL-BREAKDOWN-DRAFT-2026-12-05 (job scratch, not in this repo). Only sourced shots are listed; the other 18 wait on his answers. -->
+<!-- Per-shot roles confirmed by Geoff on decision cards, 5 Dec 2026 (demo-reel/REEL-CARD-ANSWERS-2026-12-05.txt). Still open: Barzakh 0:40, LEGO City 0:45, Kia EV9 0:48. -->
 
 ## Shot by shot: what I did on each
 
-- [0:09](https://vimeo.com/1220476123#t=9s) **Skammerens datter II**, VFX Director and VFX Producer. The serpent in the fog. On this film I storyboarded and designed the shots, supervised the shoot and the post, and did compositing.
-- [0:11](https://vimeo.com/1220476123#t=11s) **Invictus**, VFX Supervisor. The Springboks run out to a full stadium, built on the Houdini crowd pipeline I co-designed.
-- [0:13](https://vimeo.com/1220476123#t=13s) **Invictus**, VFX Supervisor. The tackle, with the breakdown from grey CG crowd to final. I co-designed the custom Houdini crowd pipeline and led the digital people, from cloth-simulated figures up close to sprite cards in the far stands.
-- [0:16](https://vimeo.com/1220476123#t=16s) **Atlantic Crossing**, Lead VFX Supervisor. A car in the snow. I ran prep, shot design, the shoot and post supervision of vendors across Europe.
-- [0:19](https://vimeo.com/1220476123#t=19s) **Atlantic Crossing**, Lead VFX Supervisor. The arrival at the steps. Same job: shot design through delivery.
-- [0:26](https://vimeo.com/1220476123#t=26s) **Atlantic Crossing**, Lead VFX Supervisor. The ship and the plane at sea. Same job: shot design through delivery.
-- [0:41](https://vimeo.com/1220476123#t=41s) **Adventures of Ayuma**, Production Designer and VFX Supervisor. The lightning. I created the world and its miniature look, and directed episode 10.
+- [0:00](https://vimeo.com/1220476123#t=0s) **Changeling**, VFX Supervisor. The 1920s Los Angeles streets. I supervised the shots.
+- [0:06](https://vimeo.com/1220476123#t=6s) **Cloud Atlas**, VFX Supervisor. The flying craft over the future city at night. I supervised the shot.
+- [0:09](https://vimeo.com/1220476123#t=9s) **Skammerens datter II**, VFX Director and VFX Producer. The serpent in the fog. I supervised and produced the shots.
+- [0:11](https://vimeo.com/1220476123#t=11s) **Invictus**, VFX Supervisor. The Springboks run out to a full stadium. The crowd comes from the custom Houdini crowd pipeline I co-designed.
+- [0:13](https://vimeo.com/1220476123#t=13s) **Invictus**, VFX Supervisor. The tackle, with the breakdown from grey CG crowd to final. I led the digital people, from cloth-simulated figures up close to sprite cards in the far stands.
+- [0:16](https://vimeo.com/1220476123#t=16s) **Atlantic Crossing**, Lead VFX Supervisor and VFX Producer. A car in the snow. I was the production company's own VFX supervisor: prep, shot design, the shoot, and post supervision of vendors across Europe.
+- [0:19](https://vimeo.com/1220476123#t=19s) **Atlantic Crossing**, Lead VFX Supervisor and VFX Producer. The arrival at the steps. Same job, shot design through delivery.
+- [0:21](https://vimeo.com/1220476123#t=21s) **J. Edgar**, VFX Supervisor. The Capitol, then 1930s Times Square at night with the breakdown from grey model to final. I supervised the shots.
+- [0:26](https://vimeo.com/1220476123#t=26s) **Atlantic Crossing**, Lead VFX Supervisor and VFX Producer. The ship and the plane at sea. Same job, shot design through delivery.
+- [0:27](https://vimeo.com/1220476123#t=27s) **Argo**, VFX Supervisor. The airliner over Tehran and the aerial of the Azadi tower. I supervised the shots.
+- [0:30](https://vimeo.com/1220476123#t=30s) **J. Edgar**, VFX Supervisor. The city burning at night. I supervised the shot.
+- [0:33](https://vimeo.com/1220476123#t=33s) **Twilight**, VFX Supervisor. The storm in the forest clearing. I supervised the shot.
+- [0:34](https://vimeo.com/1220476123#t=34s) **I, Robot**, CG Supervisor. The robot machinery. I was CG supervisor and worked on the robot design.
+- [0:36](https://vimeo.com/1220476123#t=36s) **Pandora**, Creative Director at Wangle, Pandora's animation vendor. The diamond ring.
+- [0:41](https://vimeo.com/1220476123#t=41s) **Adventures of Ayuma**, Production Designer and VFX Supervisor. The lightning. I created the world and its miniature look.
 - [0:42](https://vimeo.com/1220476123#t=42s) **Adventures of Ayuma**, Production Designer and VFX Supervisor. The deer and the winged horse. Same world, same look.
 - [0:43](https://vimeo.com/1220476123#t=43s) **BRIO Flora**, VFX Supervisor and Producer. The bird in the forest. I supervised and produced the series, built in Maya and Unreal.
 - [0:44](https://vimeo.com/1220476123#t=44s) **BRIO Flora**, VFX Supervisor and Producer. The Flora characters by the pond. Same series, same job.
+- [0:51](https://vimeo.com/1220476123#t=51s) **J. Edgar**, VFX Supervisor. The racetrack grandstand and the motorcade through the crowd, built on the same crowd pipeline as Invictus.
 
 
 ## Animation reel
