@@ -1101,8 +1101,7 @@ def render_home():
     <h1 style="margin-top:18px">{h1}</h1>
     <p class="lede">{html.escape(fm.get("hero_lede",""), quote=False)}</p>
     <div class="cta-row">
-      <a class="btn btn-a" href="#reel" data-play-reel>{html.escape(fm.get("cta_primary_label",""), quote=False)}</a>
-      <a class="btn btn-b" href="{fm.get("cta_secondary_href","")}">{html.escape(fm.get("cta_secondary_label",""), quote=False)}</a>
+      <a class="btn btn-a" href="{fm.get("cta_secondary_href","")}">{html.escape(fm.get("cta_secondary_label",""), quote=False)}</a>
     </div>
   </div>
 </section>
