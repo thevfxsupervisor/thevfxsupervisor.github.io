@@ -85,10 +85,10 @@ Directed by The Wachowskis. My role: VFX Supervisor.
 Directed by Dan Bradley. My role: VFX Supervisor.
 
 ### Skammerens datter II
-Directed by Ask Hasselbalch. My role: VFX Supervisor.
+Directed by Ask Hasselbalch. My role: VFX Director and VFX Producer.
 
 ### Atlantic Crossing
-Directed by Alexander Eik. My role: Lead VFX Supervisor.
+Directed by Alexander Eik. My role: Lead VFX Supervisor and VFX Producer.
 
 ### Barzakh
 Directed by Asim Abbasi. My role: VFX Producer.

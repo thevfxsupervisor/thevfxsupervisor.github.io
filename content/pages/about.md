@@ -17,7 +17,7 @@ Twenty-plus years of it. I hold a **VES Award for Changeling**, a further VES no
 
 Through [Wangle Media](https://wangle.media/) in Copenhagen I have delivered animation, VFX and real time work for **Netflix, Pandora, LEGO, Kia, BRIO, Novo Nordisk, Mint Copenhagen and M2**, and collaborated with Larissa Sansour on In Vitro, which won at the Venice Biennale and went to Netflix.
 
-Work under a live NDA stays unnamed here, so the feature I am on this year is just that: a feature in production.
+Work under a live NDA stays unnamed here, so the feature I am on in 2026 is just that: a feature in production.
 
 I work through [Wangle Media](https://wangle.media/), whose corporate communications work (presentations and decks, conference film, product visualization) lives at [wangle.media](https://wangle.media/). I build production tooling as a matter of course, because the tools that exist rarely fit the job in front of me. Breakdown Studio, an open-source shot-breakdown pipeline, is the first of that tooling I've shipped publicly, released under the MIT license.
 

@@ -14,7 +14,7 @@ final_secondary_label: Read the notes
 final_secondary_href: /notes/
 ---
 
-I am Geoffrey Hancock. This year I shipped LongLens, a news service that reaches each reader as email, podcast and video, and Breakdown Studio, open-source software that turns weeks of shot logging into an afternoon. A team of AI agents runs under all of it, every day. And I directed AI builders to ship a Windows app to a real user in five days, and built a company cash-flow sheet that ties to the bank.
+I am Geoffrey Hancock. In 2026 I shipped LongLens, a news service that reaches each reader as email, podcast and video, and Breakdown Studio, open-source software that turns weeks of shot logging into an afternoon. A team of AI agents runs under all of it, every day. And I directed AI builders to ship a Windows app to a real user in five days, and built a company cash-flow sheet that ties to the bank.
 
 ## Results from 2026
 

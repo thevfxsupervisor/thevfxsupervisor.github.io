@@ -9,6 +9,7 @@
 .daily{max-width:760px;margin:0 auto;padding:28px 16px 64px;font-family:var(--dj-sans);display:flex;flex-direction:column;gap:28px}
 .daily a{color:var(--amber-soft)}
 .daily-eyebrow{font-family:var(--dj-mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber-soft)}
+.daily-meta{display:block;margin:0;font-family:var(--dj-mono);font-size:13px;color:var(--dim)}
 .daily-head{display:flex;flex-direction:column;gap:12px}
 .daily-head h1{margin:0;font-family:var(--dj-serif);font-weight:600;font-size:34px;line-height:1.1;letter-spacing:0}
 .daily-lede,.daily-lede p{margin:0;font-size:18px;line-height:1.55;color:var(--dim)}

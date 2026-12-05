@@ -28,4 +28,4 @@ My field is visual effects for film and TV, so my own [VFX Supervisor Daily](/da
 
 ## Start your own
 
-The pilot is free and invite only: I set up every account myself, on a short call. After the pilot, plans start at $19 a month. [Ask for a free week at getlonglens.com](https://getlonglens.com/contact/), or email me at [geoff@wanglemedia.com](mailto:geoff@wanglemedia.com).
+The pilot is free and invite only: I set up every account myself, on a short call. After the pilot, plans start at $19 a month. [Ask for a free week at getlonglens.com](https://getlonglens.com/contact/), or email me at [geoff@thevfxsupervisor.com](mailto:geoff@thevfxsupervisor.com).

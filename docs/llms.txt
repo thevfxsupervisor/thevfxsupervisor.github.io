@@ -26,7 +26,7 @@ https://www.youtube.com/watch?v=m1zTxK_X__8.
 
 - [Reel](https://thevfxsupervisor.com/reel/): The 2026 demo reel, 74 seconds, with what is in it
 - [AI work](https://thevfxsupervisor.com/ai-work/): AI in production since early 2025: LongLens, a team of AI agents with guardrails, Breakdown Studio, and how each was checked
-- [About](https://thevfxsupervisor.com/about/): Career, credits and how I work
+- [About](https://thevfxsupervisor.com/about/): Career and how I work
 - [Contact](https://thevfxsupervisor.com/contact/): How to reach Geoffrey Hancock
 - [Projects](https://thevfxsupervisor.com/projects/): Case studies for the open-source tools
 - [Course](https://thevfxsupervisor.com/course/): Breakdown and Budget the VFX of a Whole Film

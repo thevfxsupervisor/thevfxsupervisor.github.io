@@ -14,11 +14,10 @@ final_h2: Ask me about a shot
 final_p: Pick any shot in it and I will tell you how it was scoped, what it took, and how it got delivered. Available now for supervision and production work.
 final_primary_label: Get in touch
 final_primary_href: mailto:geoff@thevfxsupervisor.com
-final_secondary_label: Full credits
-final_secondary_href: /about/
+final_secondary_label: Full credits and awards
+final_secondary_href: /work-with-me/#record
 ---
 
-<!-- Per-shot roles confirmed by Geoff on decision cards, 5 Dec 2026 (demo-reel/REEL-CARD-ANSWERS-2026-12-05.txt). All 21 answered. -->
 
 ## Shot by shot: what I did on each
 

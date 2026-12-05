@@ -980,19 +980,19 @@ def render_reel():
     prose_html = prose_html.replace(
         "<h2>Animation reel</h2>",
         '<h2>Animation reel</h2>\n<div id="anim-reel" class="anim-stage">' + anim_facade() + '</div>', 1)
-    alt = ("Nine shots from the reel: Changeling, Cloud Atlas, Invictus, Atlantic Crossing, "
-           "J. Edgar, Argo, Night at the Museum, BRIO Flora and Kia EV9")
+    alt = ("Shots from the reel: Changeling, Cloud Atlas, Invictus, Atlantic Crossing, "
+           "J. Edgar, Argo, BRIO Flora and Kia EV9")
 
     video_ld = reel_video_ld(fm) + "\n</script>\n" + '<script type="application/ld+json">\n' + anim_video_ld()
 
+    # The h1 is present but not shown: no headline, let the work argue and let the contact
+    # block be the call to action. Deleting the h1 outright would leave the page with no
+    # heading for a screen reader and nothing for search to title it against, so it is
+    # hidden, not removed. (Kept as a Python comment so it does not ship in page source.)
     content = f'''
 <section class="reel-top">
   <div class="wrap">
     <span class="eyebrow">{html.escape(fm.get("eyebrow", ""), quote=False)}</span>
-    <!-- The h1 is present but not shown. Geoff's call: no headline, let the work
-         argue and let the contact block be the call to action. Deleting the h1
-         outright would leave the page with no heading for a screen reader and
-         nothing for search to title it against, so it is hidden, not removed. -->
     <h1 class="sr">{html.escape(fm["h1"], quote=False)}</h1>
   </div>
 </section>
@@ -1012,13 +1012,13 @@ def render_reel():
         fm.get("final_p", ""),
         fm.get("final_primary_label", "Get in touch"),
         fm.get("final_primary_href", "mailto:geoff@thevfxsupervisor.com"),
-        fm.get("final_secondary_label", "Full credits"),
-        fm.get("final_secondary_href", SITE_ROOT + "about/"),
+        fm.get("final_secondary_label", "Full credits and awards"),
+        fm.get("final_secondary_href", SITE_ROOT + "work-with-me/#record"),
     )
     # after the contact block, not before it: the strip is an exit route, so it
     # should not sit between the reel and the reason to get in touch
     content += related_section([
-        ("About and full credits", SITE_ROOT + "about/"),
+        ("Credits and awards", SITE_ROOT + "work-with-me/#record"), ("About", SITE_ROOT + "about/"),
         ("AI work", SITE_ROOT + "ai-work/"),
         ("Projects", SITE_ROOT + "projects/"),
         ("Notes", SITE_ROOT + "notes/"),
@@ -1118,8 +1118,8 @@ def credit_carousel():
         ("Argo", "Ben Affleck", "VFX Supervisor", "argo.jpg"),
         ("Cloud Atlas", "The Wachowskis", "VFX Supervisor", "cloud_atlas.jpg"),
         ("Red Dawn", "Dan Bradley", "VFX Supervisor", "red_dawn.jpg"),
-        ("Skammerens datter II", "Ask Hasselbalch", "VFX Supervisor", "skammerens_datter_ii.jpg"),
-        ("Atlantic Crossing", "Alexander Eik", "Lead VFX Supervisor", "atlantic_crossing.jpg"),
+        ("Skammerens datter II", "Ask Hasselbalch", "VFX Director and VFX Producer", "skammerens_datter_ii.jpg"),
+        ("Atlantic Crossing", "Alexander Eik", "Lead VFX Supervisor and VFX Producer", "atlantic_crossing.jpg"),
         ("Barzakh", "Asim Abbasi", "VFX Producer", "barzakh.jpg"),
     ]
 
@@ -1225,7 +1225,7 @@ def render_home():
 
 <section class="home-credits" aria-label="Selected credits">
   <div class="wrap">{credit_carousel()}
-    <p class="reel-alt mono"><a href="{SITE_ROOT}about/">VES Award for Changeling. All credits and awards</a></p>
+    <p class="reel-alt mono"><a href="{SITE_ROOT}work-with-me/#record">VES Award for Changeling. All credits and awards</a></p>
   </div>
 </section>
 
@@ -1424,8 +1424,7 @@ def render_projects():
     content = f'''
 <section class="hero">
   <div class="wrap">
-    <span class="eyebrow">Projects</span>
-    <h1 style="margin-top:18px">Tools I built on real productions, then open-sourced</h1>
+    <h1>Tools I built on real productions, then open-sourced</h1>
     <p class="lede">I build the tooling a one-person VFX department needs to survive a real film, then release it. Here is what has shipped.</p>
     <div class="proj-grid">{''.join(cards)}</div>
   </div>
@@ -1989,8 +1988,8 @@ def render_overscan():
     content = f'''
 <section class="hero">
   <div class="wrap">
-    <span class="eyebrow os-brand"><img class="os-mark" src="{SITE_ROOT}static/overscan/mark-e1.svg" alt="" width="40" height="40">{e("eyebrow")}</span>
-    <h1 style="margin-top:18px">{e("h1")}</h1>
+    <h1>{e("h1")}</h1>
+    <p class="page-meta os-brand"><img class="os-mark os-mark-sm" src="{SITE_ROOT}static/overscan/mark-e1.svg" alt="" width="22" height="22">LongLens</p>
     <div class="cta-row" style="margin-top:22px">
       <a class="btn btn-a" href="{html.escape(fm.get("cta_href", ""))}">{e("cta_label")}</a>
       <a class="btn btn-b" href="{DAILY_PATH}">{e("daily_label")}</a>
@@ -2158,7 +2157,7 @@ def render_ai_work():
         ("LongLens case study", SITE_ROOT + "longlens/"),
         (DAILY_NAME, SITE_ROOT + "daily/"),
         ("Notes", SITE_ROOT + "notes/"),
-        ("About and full credits", SITE_ROOT + "about/"),
+        ("Credits and awards", SITE_ROOT + "work-with-me/#record"),
     ])
     return render_shell(fm.get("title", ""), fm.get("description", ""), content, nav_active="ai",
                         canonical_path="ai-work/")
@@ -2180,8 +2179,8 @@ def render_404():
     content = f'''
 <section class="hero">
   <div class="wrap">
-    <span class="eyebrow">404 &middot; page not found</span>
-    <h1 style="margin-top:18px">That page is not here.</h1>
+    <h1>That page is not here.</h1>
+    <p class="page-meta">404 &middot; page not found</p>
     <p class="lede">The link may be old, or the address mistyped. Pick up from one of these.</p>
     <div class="cta-row cta-404">{btns}</div>
   </div>
@@ -2212,8 +2211,7 @@ def render_notes():
     content = f'''
 <section class="hero">
   <div class="wrap">
-    <span class="eyebrow">Notes</span>
-    <h1 style="margin-top:18px">Writing on pipeline, production, and orchestrating AI</h1>
+    <h1>Writing on pipeline, production, and orchestrating AI</h1>
     <p class="lede">Short, practical notes from running a one-person VFX department. No client names,
       no show names, ever.</p>
     <div class="postlist">{''.join(rows)}</div>
@@ -2239,8 +2237,8 @@ def render_note(md_path):
     content = f'''
 <section class="hero">
   <div class="wrap">
-    <span class="eyebrow">Notes &middot; {html.escape(fm.get("date",""), quote=False)}</span>
-    <h1 style="margin-top:18px">{html.escape(fm.get("title",""), quote=False)}</h1>
+    <h1>{html.escape(fm.get("title",""), quote=False)}</h1>
+    <p class="page-meta">Notes &middot; <time datetime="{html.escape(fm.get("date",""))}">{html.escape(fm.get("date",""), quote=False)}</time></p>
   </div>
 </section>
 <hr class="rule">
@@ -2373,6 +2371,7 @@ DAILY_CSS = """
 .daily{max-width:760px;margin:0 auto;padding:28px 16px 64px;font-family:var(--dj-sans);display:flex;flex-direction:column;gap:28px}
 .daily a{color:var(--amber-soft)}
 .daily-eyebrow{font-family:var(--dj-mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber-soft)}
+.daily-meta{display:block;margin:0;font-family:var(--dj-mono);font-size:13px;color:var(--dim)}
 .daily-head{display:flex;flex-direction:column;gap:12px}
 .daily-head h1{margin:0;font-family:var(--dj-serif);font-weight:600;font-size:34px;line-height:1.1;letter-spacing:0}
 .daily-lede,.daily-lede p{margin:0;font-size:18px;line-height:1.55;color:var(--dim)}
@@ -2824,8 +2823,8 @@ def render_daily_thanks():
     content = f"""{_daily_css_link()}
 <main class="daily">
   <header class="daily-head">
-    <span class="daily-eyebrow">You're on the list</span>
     <h1>Your spot is saved.</h1>
+    <p class="daily-meta">You're on the list</p>
     <p class="daily-lede">When email opens, I'll send you one email to confirm. Nothing else arrives until you say yes.</p>
   </header>
   <div class="prose">
@@ -2856,8 +2855,8 @@ def render_daily_post(fm, body, slug, newer=None, older=None):
     content = f"""{_daily_css_link()}
 <main class="daily">
   <header class="daily-head">
-    <span class="daily-eyebrow">{" &middot; ".join(bits)}</span>
     <h1>{esc(fm.get("headline") or fm.get("title", ""))}</h1>
+    <p class="daily-meta">{" &middot; ".join(bits)}</p>
     {head_html}
   </header>
   {_daily_issue_html(fm, rest)}
@@ -2948,8 +2947,8 @@ def render_daily_index(posts):
         latest = f"""
   <section class="daily-latest" aria-labelledby="latest-h">
     <header class="daily-head">
-      <span class="daily-eyebrow">Latest issue &middot; {_daily_issue_name(fm)}</span>
       <h1 id="latest-h"><a href="{url}">{html.escape(fm.get("headline") or fm.get("title", ""), quote=False)}</a></h1>
+      <p class="daily-meta">{html.escape(DAILY_TITLE, quote=False)} &middot; Latest issue &middot; {_daily_issue_name(fm)}</p>
       {head_html}
     </header>
     {_daily_issue_html(fm, rest, base=url)}
@@ -2966,11 +2965,10 @@ def render_daily_index(posts):
   </section>"""
     content = f"""{_daily_css_link()}
 <main class="daily daily-index">
-  <header class="daily-head daily-masthead">
-    <span class="daily-eyebrow">{html.escape(DAILY_TITLE, quote=False)}</span>
-    <p>{html.escape(DAILY_PROMISE, quote=False)}</p>
-  </header>
   {latest}
+  <header class="daily-head daily-masthead">
+    <p>{html.escape(DAILY_TITLE, quote=False)}: {html.escape(DAILY_PROMISE, quote=False)}</p>
+  </header>
   {_daily_join("daily", compact=True)}
   {earlier}
   {_daily_samples(posts)}
@@ -3200,7 +3198,7 @@ def main():
     llms_pages = [
         ('Reel', base + '/reel/', 'The 2026 demo reel, 74 seconds, with what is in it'),
         ('AI work', base + '/ai-work/', 'AI in production since early 2025: LongLens, a team of AI agents with guardrails, Breakdown Studio, and how each was checked'),
-        ('About', base + '/about/', 'Career, credits and how I work'),
+        ('About', base + '/about/', 'Career and how I work'),
         ('Contact', base + '/contact/', 'How to reach Geoffrey Hancock'),
         ('Projects', base + '/projects/', 'Case studies for the open-source tools'),
         ('Course', base + '/course/', 'Breakdown and Budget the VFX of a Whole Film'),
