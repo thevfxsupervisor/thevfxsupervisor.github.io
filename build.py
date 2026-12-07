@@ -3166,6 +3166,13 @@ def main():
         (DOCS_DIR / "CNAME").write_text(DOMAIN + "\n", encoding="utf-8")
         print(f"  wrote docs/CNAME ({DOMAIN})")
 
+    # Photo Sorter update notice (owner card ws14-projects-pf-update-host): the app reads
+    # photo-finder/latest.json; its Download button opens photo-finder/ (a noindex page). Copied as-is.
+    pf_src = CONTENT_DIR / "photo-finder"
+    if pf_src.is_dir():
+        shutil.copytree(pf_src, DOCS_DIR / "photo-finder", dirs_exist_ok=True)
+        print("  copied photo-finder/ (update notice)")
+
     # .nojekyll so Pages serves the docs/ tree as-is (no Jekyll processing)
     (DOCS_DIR / ".nojekyll").write_text("", encoding="utf-8")
     print("  wrote docs/.nojekyll")
