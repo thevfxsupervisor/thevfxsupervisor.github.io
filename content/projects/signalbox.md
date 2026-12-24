@@ -15,11 +15,11 @@ programming_language: Python
 stats_eyebrow: The shape of it
 stats_h2: In short
 final_h2: Doing something similar?
-final_p: If you are wiring a tracker to generative work and want to compare notes, I am always happy to. The course covers the same ground in more depth.
+final_p: If you are wiring a tracker to generative work and want to compare notes, I am always happy to.
 final_primary_label: Get in touch
 final_primary_href: /about/
-final_secondary_label: Join the course waitlist
-final_secondary_href: /course/
+final_secondary_label: See the code
+final_secondary_href: https://github.com/thevfxsupervisor/signalbox
 soon: Open source · MIT · on GitHub
 card_title: SignalBox
 card_eyebrow: Case study · open source

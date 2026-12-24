@@ -1170,8 +1170,8 @@ def render_home():
         f'<a class="proj-card" href="https://getlonglens.com/">'
         f'<span class="eyebrow os-brand"><img class="os-mark os-mark-sm" src="{SITE_ROOT}static/overscan/mark-e1.svg" alt="" width="22" height="22">LongLens &middot; for your business</span>'
         f'<h2>Your customers hear what changed in your industry from you, not from a competitor.</h2>'
-        f'<p>LongLens turns the news in your industry into a briefing under your name, to read and often to hear, with one line on why each story matters to your customers. LongLens is the system behind {html.escape(DAILY_NAME, quote=False)}, my own morning VFX briefing, and I set LongLens up with you.</p>'
-        f'<span class="proj-more mono">Try LongLens: free during the pilot &rarr;</span></a>'
+        f'<p>LongLens turns the news in your industry into a briefing under your name, to read and often to hear, with one line on why each story matters to your customers. LongLens is the system behind {html.escape(DAILY_NAME, quote=False)}, my own morning VFX briefing. Start on your own: no card, no call.</p>'
+        f'<span class="proj-more mono">Try LongLens: free for a week &rarr;</span></a>'
     )
     # Course and About cards were cut 2026-12-05 (restructure): the hero buttons and the menu
     # cover About, and the course is reachable from the footer.
@@ -2449,7 +2449,7 @@ DAILY_CSS = """
 .daily-pick input:focus-visible+span{outline:2px solid var(--amber-soft);outline-offset:2px}
 .daily-row{display:flex;flex-wrap:wrap;gap:10px}
 .daily-row input[type=email],.daily-row select{flex:1 1 240px;min-height:48px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--txt);padding:0 14px;font-size:16px;font-family:var(--dj-sans)}
-.daily-row select{flex:0 1 auto;font-family:var(--dj-mono);font-size:14px}
+.daily-row select{flex:0 1 auto;font-family:var(--dj-mono)}
 .daily-send{min-height:48px;padding:0 22px;border-radius:8px;border:0;background:var(--dj-btn);color:var(--dj-btn-ink);font-family:var(--dj-mono);font-size:14px;font-weight:600;cursor:pointer;flex:1 1 auto}
 .daily-send:hover{background:var(--dj-btn-hover)}
 .daily-send:disabled{opacity:.6}
@@ -2493,7 +2493,7 @@ if not DAILY_SHORT:
 # What each way IS, in a few words, on its card, so a visitor can tell them apart at a glance.
 DAILY_WAY_NOTES = {"read": "The stories, with what each one means",
                    "listen": "Listen on the go",
-                   "watch": "A few minutes on the week's stories",
+                   "watch": "A few minutes on the day's stories",
                    "short": "A 60-second vertical video",
                    "slides": "Swipeable slides",
                    "picture": "The whole issue on one image"}
@@ -2636,7 +2636,9 @@ def _daily_panel(fm, f, base="", note=""):
     elif f in ("watch", "short"):
         cls = ' class="daily-short"' if f == "short" else ""
         poster = f' poster="{pic}"' if pic else ""
-        inner += (f'<video{cls} controls preload="metadata" playsinline{poster} src="{src}#t=0.1">'
+        # preload="none": the privacy page promises that nothing is fetched from the media server until
+        # the visitor presses play (customer read 24 Dec 2026, point 29). Older issues with no poster show a plain player.
+        inner += (f'<video{cls} controls preload="none" playsinline{poster} src="{src}">'
                   f'<a href="{src}">Play the video</a></video>')
     elif f == "slides" and _daily_media_src(fm, "slides_cover"):
         # The app's cover picture: the first slides stacked, with the page count.
@@ -3210,7 +3212,7 @@ def main():
         ('Projects', base + '/projects/', 'Case studies for the open-source tools'),
         ('Course', base + '/course/', 'Breakdown and Budget the VFX of a Whole Film'),
         ('Work with me', base + '/work-with-me/', 'VES Award-winning VFX supervisor and producer: bid review, supervision and AI-assisted pipelines, built to land on budget and on time'),
-        ('LongLens', base + '/longlens/', 'Case study: I built LongLens, which puts the news in your field under your name so your audience hears it from you; my own VFX Supervisor Daily runs on it. Free pilot at getlonglens.com'),
+        ('LongLens', base + '/longlens/', 'Case study: I built LongLens, which puts the news in your field under your name so your audience hears it from you; my own VFX Supervisor Daily runs on it. Free for a week at getlonglens.com'),
         ('Notes', base + '/notes/', 'Writing on VFX production and AI orchestration'),
     ]
     # Real frontmatter, not the slug: card_title/card_summary (falling back to

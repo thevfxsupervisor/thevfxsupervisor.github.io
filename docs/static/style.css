@@ -209,6 +209,8 @@ section{padding:clamp(46px,7vw,80px) 0}
 .prose strong{color:var(--txt)}
 .prose a{color:var(--amber-soft);text-decoration:underline;text-decoration-color:rgba(5,133,248,.35)}
 .prose a:hover{color:var(--amber)}
+/* a button inside running text keeps the button's ink: the link colour made it blue on blue */
+.prose a.btn-a,.prose a.btn-a:hover{color:var(--on-accent);text-decoration:none}
 .prose code{font-family:var(--mono);font-size:.9em;background:var(--field);border:1px solid var(--line);border-radius:4px;padding:2px 6px;color:var(--amber-soft)}
 .prose ul,.prose ol{color:var(--dim);font-size:16px;padding-left:22px;margin:16px 0}
 .prose li{margin:8px 0}
@@ -229,8 +231,9 @@ section{padding:clamp(46px,7vw,80px) 0}
 .form-card{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:clamp(22px,3.4vw,36px);max-width:520px}
 .field{margin-bottom:16px}
 .field label{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+/* 16px: an iPhone zooms the page in when a field with smaller text is tapped */
 .field input,.field textarea{width:100%;background:var(--field);border:1px solid var(--line2);border-radius:7px;
-  color:var(--txt);font-family:var(--sans);font-size:14.5px;padding:11px 13px}
+  color:var(--txt);font-family:var(--sans);font-size:16px;padding:11px 13px}
 .field input:focus,.field textarea:focus{outline:2px solid var(--amber);outline-offset:1px;border-color:var(--amber)}
 .field textarea{resize:vertical;min-height:70px}
 #wl-status,.wl-status{margin-top:14px;font-family:var(--mono);font-size:13px}
@@ -298,6 +301,9 @@ footer .mono{font-size:11.5px}
 @media(max-width:600px){
   .cred{gap:6px 9px}
   footer .wrap{flex-direction:column;align-items:flex-start}
+  /* thumbs: every footer link is a 44px target (they were 17px high) */
+  footer nav{gap:0 20px}
+  footer nav a{display:inline-flex;align-items:center;min-height:44px;font-size:13px}
 }
 
 /* ---------------------------------------------------------------- reel ----
@@ -418,7 +424,7 @@ footer .mono{font-size:11.5px}
   border-color:var(--line2); color:var(--txt); background:var(--raise)
 }
 .prose figure.diagram.live .diagram-open a:hover{background:var(--line); border-color:var(--amber)}
-.prose figure.diagram.live .diagram-open a::after{content:" 97"; font-size:15px; line-height:1}
+.prose figure.diagram.live .diagram-open a::after{content:" \2197"; font-size:15px; line-height:1}
 @media(max-width:720px){.prose figure.diagram.live .diagram-open{text-align:left}}
 @media(max-width:720px){
   .prose figure.diagram.live iframe{height:70vh; min-height:420px}
@@ -426,7 +432,7 @@ footer .mono{font-size:11.5px}
 
 /* front door: /work-with-me/ and /overscan/ (one inquiry form) */
 .field select{width:100%;background:var(--field);border:1px solid var(--line2);border-radius:7px;
-  color:var(--txt);font-family:var(--sans);font-size:14.5px;padding:11px 13px}
+  color:var(--txt);font-family:var(--sans);font-size:16px;padding:11px 13px}
 .field select:focus{outline:2px solid var(--amber);outline-offset:1px;border-color:var(--amber)}
 .inquiry-form{margin-top:28px;max-width:600px}
 .inquiry-form .field input,.inquiry-form .field textarea,.inquiry-form .field select{font-size:16px}

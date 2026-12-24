@@ -2,15 +2,15 @@
 type: page
 slug: longlens
 title: I built LongLens | the vfx supervisor
-description: I built LongLens, which writes a newsletter under your name on what changed in your field and what it means for your clients. My own VFX Supervisor Daily runs on it. Free pilot at getlonglens.com.
+description: I built LongLens, which writes a newsletter under your name on what changed in your field and what it means for your clients. My own VFX Supervisor Daily runs on it. Free for a week at getlonglens.com.
 eyebrow:
 h1: I built LongLens so your clients hear the news from you.
-cta_label: Ask for a free week
+cta_label: Start your free week
 cta_href: https://getlonglens.com/contact/
 daily_label: Read the latest Daily
 ---
 
-LongLens follows the news sites, forums and videos your field watches and writes a short newsletter under your name: what changed, and what it means for the people who read it. A letter, often with audio, a picture or a short video. You read every issue first, change any line, and send it yourself.
+LongLens follows the news sites, forums and videos your field watches and writes a short newsletter under your name: what changed, and what it means for the people who read it. A letter, often with audio, a picture or a short video. You read every issue first and change any line before anyone else sees it.
 
 ## Why I built LongLens
 
@@ -28,4 +28,6 @@ My field is visual effects for film and TV, so my own [VFX Supervisor Daily](/da
 
 ## Start your own
 
-The pilot is free and invite only: I set up every account myself, on a short call. After the pilot, plans start at $19 a month. [Ask for a free week at getlonglens.com](https://getlonglens.com/contact/), or email me at [geoff@thevfxsupervisor.com](mailto:geoff@thevfxsupervisor.com).
+LongLens is open to any business. The first week is free: no card and no call, and your first issue arrives by email in about 5 minutes. After that, Solo is $19 a month and is for you alone. Business is £99 a month +VAT with the first month free: LongLens sends each issue to your clients, and we set it up with you, live.
+
+[Start your free week at getlonglens.com](https://getlonglens.com/contact/), [compare the plans](https://getlonglens.com/pricing/), or email me at [geoff@thevfxsupervisor.com](mailto:geoff@thevfxsupervisor.com).
