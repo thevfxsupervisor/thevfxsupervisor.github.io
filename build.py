@@ -2417,7 +2417,6 @@ DAILY_CSS = """
 .daily .prose h2{font-family:var(--dj-serif);font-size:26px;line-height:1.2;font-weight:600;letter-spacing:0;margin:32px 0 12px}
 .daily .prose>h2:first-child{margin-top:0}
 .daily .prose h2+p{background:var(--raise);border-radius:10px;padding:14px 16px;margin:0 0 8px;font-size:15px;line-height:1.55;color:var(--txt)}
-.daily .prose h2+p::before{content:"So what: ";font-weight:700;color:var(--amber-soft)}
 .daily .prose ul{list-style:none;padding:0;margin:4px 0 0}
 .daily .prose li{margin:0;padding:12px 2px;border-bottom:1px solid var(--line);line-height:1.5;color:var(--mute);font-size:14px}
 .daily .prose li:last-child{border-bottom:0}
