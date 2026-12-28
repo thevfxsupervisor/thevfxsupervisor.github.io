@@ -2696,6 +2696,13 @@ def _daily_issue_html(fm, rest, base=""):
   {_daily_media(fm, base)}"""
 
 
+def _daily_signup(source):
+    """The link near the top to the form, which sits under the whole issue (about five phone screens down)."""
+    if not DAILY_JOIN_URL:
+        return ""
+    return f'<p class="daily-more daily-signup"><a href="#join-{source}">Sign up for the morning email</a></p>'
+
+
 def _daily_join(source, compact=False):
     """The sign-up block, or "" when DAILY_JOIN_URL is empty. It posts to the app, which
     only queues the address; nothing is emailed until sending opens, then one confirmation.
@@ -2862,6 +2869,7 @@ def render_daily_post(fm, body, slug, newer=None, older=None):
     <h1>{esc(fm.get("headline") or fm.get("title", ""))}</h1>
     <p class="daily-meta">{" &middot; ".join(bits)}</p>
     {head_html}
+    {_daily_signup("daily-issue")}
   </header>
   {_daily_issue_html(fm, rest)}
   {_daily_join("daily-issue")}
@@ -2948,9 +2956,7 @@ def render_daily_index(posts):
         fm, body, slug = posts[0]
         url = f"{SITE_ROOT}{DAILY_SECTION}/{slug}/"
         head_html, rest = _daily_head_html(body)
-        # The form is under the whole issue, about five phone screens down.
-        signup = ('<p class="daily-more daily-signup"><a href="#join-daily">Sign up for the morning email</a></p>'
-                  if DAILY_JOIN_URL else "")
+        signup = _daily_signup("daily")
         latest = f"""
   <section class="daily-latest" aria-labelledby="latest-h">
     <header class="daily-head">
