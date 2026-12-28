@@ -2406,6 +2406,9 @@ DAILY_CSS = """
 .daily-section-h{margin:0}
 .daily-panel h2{margin:0;font-family:var(--dj-sans);font-size:16px;font-weight:600;letter-spacing:0}
 .daily-panel audio,.daily-panel video,.daily-panel img{display:block;width:100%;max-width:100%;border-radius:12px}
+.daily-panel img{height:auto}
+.daily-join{scroll-margin-top:120px}
+.daily-signup{margin:0}
 .daily-panel video{background:#000;aspect-ratio:16/9;height:auto}
 .daily-pdf{width:100%;height:480px;border:1px solid var(--line);border-radius:12px;background:var(--raise)}
 .daily-panel a.daily-cover{display:block;max-width:340px}
@@ -2645,14 +2648,14 @@ def _daily_panel(fm, f, base="", note=""):
         n = fm.get("slides_pages", "").strip()
         alt = (f"Slides: {n} pages, tap to flip through" if n.isdigit() and int(n) > 1
                else "Slides for this issue, tap to open")
-        inner += (f'<a class="daily-cover" href="{src}"><img src="{cover}" loading="lazy" '
+        inner += (f'<a class="daily-cover" href="{src}"><img src="{cover}" width="628" height="711" loading="lazy" '
                   f'decoding="async" alt="{e(alt)}"></a>'
                   f'<p class="daily-note"><a href="{src}">Open the carousel (PDF)</a></p>')
     elif f == "slides":
         inner += (f'<iframe class="daily-pdf" src="{src}" loading="lazy" title="Carousel for this issue"></iframe>'
                   f'<p class="daily-note"><a href="{src}">Open the carousel (PDF)</a></p>')
     else:
-        inner += (f'<a href="{src}"><img src="{src}" loading="lazy" decoding="async" '
+        inner += (f'<a href="{src}"><img src="{src}" width="1080" height="1350" loading="lazy" decoding="async" '
                   f'alt="This issue as an infographic"></a>'
                   '<p class="daily-note">Tap the infographic to open it full size.</p>')
     if note:
@@ -2945,12 +2948,16 @@ def render_daily_index(posts):
         fm, body, slug = posts[0]
         url = f"{SITE_ROOT}{DAILY_SECTION}/{slug}/"
         head_html, rest = _daily_head_html(body)
+        # The form is under the whole issue, about five phone screens down.
+        signup = ('<p class="daily-more daily-signup"><a href="#join-daily">Sign up for the morning email</a></p>'
+                  if DAILY_JOIN_URL else "")
         latest = f"""
   <section class="daily-latest" aria-labelledby="latest-h">
     <header class="daily-head">
       <h1 id="latest-h"><a href="{url}">{html.escape(fm.get("headline") or fm.get("title", ""), quote=False)}</a></h1>
       <p class="daily-meta">{html.escape(DAILY_TITLE, quote=False)} &middot; Latest issue &middot; {_daily_issue_name(fm)}</p>
       {head_html}
+      {signup}
     </header>
     {_daily_issue_html(fm, rest, base=url)}
     <p class="daily-more"><a href="{url}">This issue on its own page</a></p>
