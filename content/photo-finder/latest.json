@@ -1,4 +1,4 @@
-{"latest": "0.2.15",
+{"latest": "0.2.19",
  "download_url": "https://thevfxsupervisor.com/photo-finder/",
- "notes": "Works while it gets your photos ready, sorts while iCloud downloads, Explorer-style selection and a new Settings page.",
+ "notes": "You can choose other folders at any time, and search finds the photos you have already sorted.",
  "min_supported": "0.1.0"}
