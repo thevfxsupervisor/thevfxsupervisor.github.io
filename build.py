@@ -1068,6 +1068,86 @@ def render_animation():
                         nav_active="reel", extra_script=extra, canonical_path="animation/")
 
 
+DESIGN_ID = "xCfBh-MCcI8"
+DESIGN_SECONDS = 55
+DESIGN_UPLOAD_DATE = "2026-12-31"
+
+
+def design_video_ld():
+    """VideoObject JSON-LD for the design reel on /design/."""
+    return json.dumps({
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        "name": "Geoffrey Hancock, Design Reel 2026",
+        "description": ("Design reel by Geoffrey Hancock: CG product films for Pandora, "
+                        "animation for Playmobil, BRIO and LEGO, and feature film visual effects."),
+        "thumbnailUrl": [SITE_CANONICAL.rstrip("/") + SITE_ROOT + "static/design-reel-poster.jpg"],
+        "uploadDate": DESIGN_UPLOAD_DATE,
+        "duration": "PT%dS" % DESIGN_SECONDS,
+        "embedUrl": "https://www.youtube.com/embed/" + DESIGN_ID,
+        "contentUrl": "https://www.youtube.com/watch?v=" + DESIGN_ID,
+        "creator": {"@type": "Person", "name": "Geoffrey Hancock"},
+    }, indent=1)
+
+
+def design_facade():
+    """Same facade as the animation reel, for the design reel."""
+    return f'''<div class="reel-embed">
+  <button class="reel-play" type="button" data-yt="{DESIGN_ID}" data-title="Geoffrey Hancock, design reel"
+          data-src="https://www.youtube-nocookie.com/embed/{DESIGN_ID}?enablejsapi=1&amp;rel=0&amp;playsinline=1&amp;modestbranding=1"
+          aria-label="Play the design reel with sound, {DESIGN_SECONDS} seconds">
+    <img src="{SITE_ROOT}static/design-reel-poster.jpg" alt="Nine frames from the design reel: Pandora jewellery in close-up, Playmobil Ayuma, Kia EV9 and Cloud Atlas"
+         width="1600" height="900">
+    <span class="reel-play-btn" aria-hidden="true"></span>
+    <span class="reel-hint mono" aria-hidden="true">Play the design reel &middot; 0:55</span>
+  </button>
+  <noscript>
+    <p class="mono" style="margin-top:10px"><a href="https://youtu.be/{DESIGN_ID}">Watch the design reel on YouTube</a></p>
+  </noscript>
+</div>'''
+
+
+def render_design():
+    """/design/: product, animation and film in one reel, for design and motion studios
+    (Geoff, 31 Dec 2026). Built like /animation/; the animation reel plays lower on the page."""
+    fm, body = parse_frontmatter((CONTENT_DIR / "pages" / "design.md").read_text(encoding="utf-8"))
+    prose_html = markdown_to_html(body.replace("DESIGN_ID", DESIGN_ID))
+    prose_html, n = re.subn(
+        r'<a href="https://youtu\.be/' + DESIGN_ID + r'\?t=(\d+)">([^<]*)</a>',
+        r'<a href="#design-reel" data-seek="\1" data-target="design-reel" data-kind="yt" title="Play the design reel from \2">\2</a>',
+        prose_html)
+    assert n >= 10, "design.md lost its time links"
+    anim_h2 = "<h2>Animation reel</h2>"
+    assert prose_html.count(anim_h2) == 1, "design.md needs the heading: Animation reel"
+    prose_html = prose_html.replace(
+        anim_h2, anim_h2 + '\n<div id="anim-reel" class="anim-stage">' + anim_facade() + '</div>', 1)
+    content = f"""
+<section class="reel-top">
+  <div class="wrap wrap-wide">
+    <span class="eyebrow">{html.escape(fm["eyebrow"], quote=False)}</span>
+    <h1 class="sr">{html.escape(fm["h1"], quote=False)}</h1>
+  </div>
+</section>
+<section class="reel-stage" id="design-reel">
+  <div class="wrap wrap-wide">
+    {design_facade()}
+  </div>
+</section>
+<section class="reel-note">
+  <div class="wrap wrap-wide prose">
+    {prose_html}
+  </div>
+</section>
+"""
+    content += final_cta(fm["final_h2"], fm["final_p"], fm["final_primary_label"], fm["final_primary_href"],
+                         fm["final_secondary_label"], fm["final_secondary_href"])
+    seek = SEEK_SCRIPT.replace("f.title = 'Geoffrey Hancock, animation reel';",
+                               "f.title = b.getAttribute('data-title') || 'Geoffrey Hancock, animation reel';")
+    extra = '<script type="application/ld+json">\n' + design_video_ld() + '\n</script>\n' + seek
+    return render_shell(fm["title"], fm["description"], content,
+                        nav_active="reel", extra_script=extra, canonical_path="design/")
+
+
 CREDIT_SCRIPT = """<script>
 /* Credit strip. Was a CSS animation that paused on hover; it now drifts under
    rAF so the scroll wheel can push it, and it does NOT pause on hover, because
@@ -3162,6 +3242,7 @@ def main():
     write_page("projects", render_projects())
     write_page("reel", render_reel())
     write_page("animation", render_animation())
+    write_page("design", render_design())
     write_page("course", render_course())
     write_page("about", render_about())
     write_page("thanks", render_simple_page("thanks", robots="noindex, follow"))
@@ -3242,6 +3323,7 @@ def main():
         ("", [CONTENT_DIR / "pages" / "home.md"]),
         ("reel/", [CONTENT_DIR / "pages" / "reel.md"]),
         ("animation/", [CONTENT_DIR / "pages" / "animation.md"]),
+        ("design/", [CONTENT_DIR / "pages" / "design.md"]),
         ("ai-work/", [CONTENT_DIR / "pages" / "ai-work.md"]),
         ("contact/", [CONTENT_DIR / "pages" / "contact.md"]),
         ("projects/", list(proj_paths.values())),
@@ -3261,6 +3343,7 @@ def main():
     llms_pages = [
         ('Reel', base + '/reel/', 'The 2026 demo reel, 74 seconds, with what is in it'),
         ('Animation reel', base + '/animation/', 'The 2026 animation reel, 66 seconds, with what he did on each piece'),
+        ('Design reel', base + '/design/', 'The 2026 design reel, 55 seconds: CG product films, animation and film, with what he did on each piece'),
         ('AI work', base + '/ai-work/', 'AI in production since early 2025: LongLens, a team of AI agents with guardrails, Breakdown Studio, and how each was checked'),
         ('About', base + '/about/', 'Career and how I work'),
         ('Contact', base + '/contact/', 'How to reach Geoffrey Hancock'),
