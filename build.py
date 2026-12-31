@@ -1028,6 +1028,46 @@ def render_reel():
     return render_shell(fm.get("title", ""), fm.get("description", ""), content,
                         nav_active="reel", extra_script=extra, canonical_path="reel/")
 
+def render_animation():
+    """/animation/: the animation reel first, for animation studios (Geoff, 31 Dec 2026).
+    /reel/ opens on the film reel; this page is the link to give for an animation job."""
+    fm, body = parse_frontmatter((CONTENT_DIR / "pages" / "animation.md").read_text(encoding="utf-8"))
+    prose_html = markdown_to_html(body)
+    prose_html = re.sub(
+        r'<a href="https://youtu\.be/' + ANIM_ID + r'\?t=(\d+)">([^<]*)</a>',
+        r'<a href="#anim-reel" data-seek="\1" data-target="anim-reel" data-kind="yt" title="Play the animation reel from \2">\2</a>',
+        prose_html)
+    alt = ("Shots from the film reel: Changeling, Cloud Atlas, Invictus, Atlantic Crossing, "
+           "J. Edgar, Argo, Night at the Museum, BRIO Flora and Kia EV9")
+    film_h2 = "<h2>Feature film reel</h2>"
+    assert prose_html.count(film_h2) == 1, "animation.md needs the heading: Feature film reel"
+    prose_html = prose_html.replace(
+        film_h2, film_h2 + '\n<div id="reel" class="anim-stage">' + reel_facade(alt) + '</div>', 1)
+    content = f"""
+<section class="reel-top">
+  <div class="wrap wrap-wide">
+    <span class="eyebrow">{html.escape(fm["eyebrow"], quote=False)}</span>
+    <h1 class="sr">{html.escape(fm["h1"], quote=False)}</h1>
+  </div>
+</section>
+<section class="reel-stage" id="anim-reel">
+  <div class="wrap wrap-wide">
+    {anim_facade().replace(' loading="lazy"', '')}
+  </div>
+</section>
+<section class="reel-note">
+  <div class="wrap wrap-wide prose">
+    {prose_html}
+  </div>
+</section>
+"""
+    content += final_cta(fm["final_h2"], fm["final_p"], fm["final_primary_label"], fm["final_primary_href"],
+                         fm["final_secondary_label"], fm["final_secondary_href"])
+    extra = '<script type="application/ld+json">\n' + anim_video_ld() + '\n</script>\n' + REEL_SCRIPT + SEEK_SCRIPT
+    return render_shell(fm["title"], fm["description"], content,
+                        nav_active="reel", extra_script=extra, canonical_path="animation/")
+
+
 CREDIT_SCRIPT = """<script>
 /* Credit strip. Was a CSS animation that paused on hover; it now drifts under
    rAF so the scroll wheel can push it, and it does NOT pause on hover, because
@@ -3121,6 +3161,7 @@ def main():
         proj_fms.append(pfm)
     write_page("projects", render_projects())
     write_page("reel", render_reel())
+    write_page("animation", render_animation())
     write_page("course", render_course())
     write_page("about", render_about())
     write_page("thanks", render_simple_page("thanks", robots="noindex, follow"))
@@ -3200,6 +3241,7 @@ def main():
     sitemap_entries = [
         ("", [CONTENT_DIR / "pages" / "home.md"]),
         ("reel/", [CONTENT_DIR / "pages" / "reel.md"]),
+        ("animation/", [CONTENT_DIR / "pages" / "animation.md"]),
         ("ai-work/", [CONTENT_DIR / "pages" / "ai-work.md"]),
         ("contact/", [CONTENT_DIR / "pages" / "contact.md"]),
         ("projects/", list(proj_paths.values())),
@@ -3218,6 +3260,7 @@ def main():
     base = SITE_CANONICAL.rstrip('/')
     llms_pages = [
         ('Reel', base + '/reel/', 'The 2026 demo reel, 74 seconds, with what is in it'),
+        ('Animation reel', base + '/animation/', 'The 2026 animation reel, 66 seconds, with what he did on each piece'),
         ('AI work', base + '/ai-work/', 'AI in production since early 2025: LongLens, a team of AI agents with guardrails, Breakdown Studio, and how each was checked'),
         ('About', base + '/about/', 'Career and how I work'),
         ('Contact', base + '/contact/', 'How to reach Geoffrey Hancock'),
